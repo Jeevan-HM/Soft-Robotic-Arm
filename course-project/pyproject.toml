@@ -1,0 +1,43 @@
+[project]
+name = "course-project"
+version = "0.1.0"
+description = "Simulation control and Cartesian tip tracking for a multisegment pneumatic soft arm"
+readme = "README.md"
+authors = [
+    { name = "Jeevan Hebbal Manjunath" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "imageio>=2.31",
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "soft-robotic-arm==0.4.2",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2",
+    "stable-baselines3>=2.7,<3",
+]
+
+[project.scripts]
+course-project = "course_project.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["example.py"]
