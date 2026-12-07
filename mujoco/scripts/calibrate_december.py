@@ -141,7 +141,8 @@ def main():
     trials = [load_tip_only(DATA / f"{s}.csv", previous["rest_tip_m"], mount) for s in train_stems]
     print(f"train {len(trials)} runs, test {len(TEST)} runs", flush=True)
 
-    refine_robot.pressure_trace = njit(refine_robot.pressure_trace)
+    if not hasattr(refine_robot.pressure_trace, "py_func"):   # already compiled when numba is installed
+        refine_robot.pressure_trace = njit(refine_robot.pressure_trace)
     # Cap optimiser budgets: one objective call is ~1 s (coarse) / ~10 s (native
     # timestep) on these long recordings, so the original budgets take >15 h.
     from scipy.optimize import minimize as _minimize
