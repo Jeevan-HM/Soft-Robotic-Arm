@@ -22,6 +22,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import time
 
 import numpy as np
 
@@ -130,6 +131,8 @@ def main():
     ap.add_argument("--maxiter", type=int, default=600)
     ap.add_argument("--mech-maxiter", type=int, default=500)
     ap.add_argument("--lbfgs-iter", type=int, default=6)
+    ap.add_argument("--progress-every", type=int, default=10,
+                    help="print the objective every N evaluations (0 = quiet)")
     args = ap.parse_args()
     previous = json.loads(args.previous.read_text())
     previous.pop("fallback_calibration", None)
@@ -143,16 +146,38 @@ def main():
     # timestep) on these long recordings, so the original budgets take >15 h.
     from scipy.optimize import minimize as _minimize
     caps = {"L-BFGS-B": args.lbfgs_iter, "Powell": 5}
+    t_start = time.time()
+    stage = {"n": 0}
+
     def capped(fun, x0, method=None, **kw):
         opts = dict(kw.pop("options", {}))
         if method in caps:
             opts["maxiter"] = min(opts.get("maxiter", caps[method]), caps[method])
-        return _minimize(fun, x0, method=method, options=opts, **kw)
+        stage["n"] += 1
+        calls = {"n": 0, "best": np.inf}
+        tag = f"[optimiser {stage['n']}: {method}, {len(np.atleast_1d(x0))} parameters, maxiter {opts.get('maxiter', 'default')}]"
+        print(f"{tag} start  (elapsed {(time.time() - t_start) / 60:.1f} min)", flush=True)
+
+        def watched(x, *a):
+            value = fun(x, *a)
+            calls["n"] += 1
+            v = float(value[0] if isinstance(value, tuple) else value)
+            calls["best"] = min(calls["best"], v)
+            if args.progress_every and calls["n"] % args.progress_every == 0:
+                print(f"{tag} eval {calls['n']:5d}  objective {v:.6g}  best {calls['best']:.6g}  "
+                      f"elapsed {(time.time() - t_start) / 60:.1f} min", flush=True)
+            return value
+        res = _minimize(watched, x0, method=method, options=opts, **kw)
+        print(f"{tag} done after {calls['n']} evaluations, best {calls['best']:.6g}  "
+              f"(elapsed {(time.time() - t_start) / 60:.1f} min)", flush=True)
+        return res
     refine_robot.minimize = capped
     CA.minimize = capped
     CA.command_feature_trace = command_feature_trace_queued
+    print("stage 1/2: mechanics (measured pressure -> tip)", flush=True)
     mechanics, (centers, records, _, _, _) = refine_robot.fit_model(trials, previous, args.mech_maxiter)
     print("mechanics fitted:", mechanics["fit"]["training_position_mse_mm2_per_axis"], flush=True)
+    print("stage 2/2: command response (command -> pressure -> tip)", flush=True)
     result, coef, loss = CA.fit_motion(records, centers, previous, args.maxiter)
     command = CA.build_command_response(mechanics, centers, result.x, coef)
     payload = dict(mechanics)
