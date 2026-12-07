@@ -1,0 +1,3964 @@
+{
+  "models": {
+    "previous": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 6.504898392035849,
+          "orientation_rmse_deg": 2.3963463318553675,
+          "pressure_rmse_psi": 0.418422841296579
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 13.51875144351874,
+          "orientation_rmse_deg": 6.785657171092382,
+          "pressure_rmse_psi": 0.7794562404629826
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.8226957439418956,
+          "orientation_rmse_deg": 1.458578153068807,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 14.74908931651563,
+          "orientation_rmse_deg": 6.421204144310833,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    },
+    "mujoco": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.084324696430537,
+          "orientation_rmse_deg": 0.977210082387243,
+          "pressure_rmse_psi": 0.22352896722149349
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 3.2359800547413218,
+          "orientation_rmse_deg": 1.1647343602354228,
+          "pressure_rmse_psi": 0.11801567406599309
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 4.396746442012531,
+          "orientation_rmse_deg": 1.4807652480223539,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 2.091944439100075,
+          "orientation_rmse_deg": 0.7742148173523873,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    },
+    "sofa": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.091857046520827,
+          "orientation_rmse_deg": 0.9803550926120105,
+          "pressure_rmse_psi": 0.22352896722149349
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 3.2456114541131074,
+          "orientation_rmse_deg": 1.1665780615454322,
+          "pressure_rmse_psi": 0.11801567406599309
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 4.39549600545823,
+          "orientation_rmse_deg": 1.4812862448868387,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 2.097806702050263,
+          "orientation_rmse_deg": 0.7751158235346945,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    }
+  },
+  "per_trial": [
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 1.7718427645918704,
+        "tip_rmse_xyz_mm": [
+          0.4222140360814641,
+          1.0945636836648778,
+          1.3278149090043903
+        ],
+        "tip_p95_error_mm": 2.549798083810531,
+        "tip_max_error_mm": 4.010656730321083,
+        "orientation_rmse_deg": 0.6147402295023154,
+        "pressure_rmse_psi": 0.16743699082708488
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 2.135849143558014,
+          "tip_rmse_xyz_mm": [
+            1.0433842279585255,
+            1.5771455866371915,
+            0.9928810177638203
+          ],
+          "tip_p95_error_mm": 2.135862045855454,
+          "tip_max_error_mm": 2.1358634794494042,
+          "orientation_rmse_deg": 0.6425179986097063,
+          "pressure_rmse_psi": 0.11830537756567601
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 2.130915716970238,
+          "tip_rmse_xyz_mm": [
+            0.7936008147929048,
+            1.7793767277549948,
+            0.8630283890549297
+          ],
+          "tip_p95_error_mm": 2.4472526519839257,
+          "tip_max_error_mm": 3.5469626373690506,
+          "orientation_rmse_deg": 0.7034353509333117,
+          "pressure_rmse_psi": 0.18530123217479794
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.7053517525277295,
+          "tip_rmse_xyz_mm": [
+            0.282484514614299,
+            1.4195455770813654,
+            0.9018411464561015
+          ],
+          "tip_p95_error_mm": 3.066659049527228,
+          "tip_max_error_mm": 4.010656730321083,
+          "orientation_rmse_deg": 0.6180496087706921,
+          "pressure_rmse_psi": 0.20684599577529236
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.4328168959790506,
+          "tip_rmse_xyz_mm": [
+            0.4095426666347414,
+            1.218438960459825,
+            0.6329656872551056
+          ],
+          "tip_p95_error_mm": 2.521754782466199,
+          "tip_max_error_mm": 2.854636223176367,
+          "orientation_rmse_deg": 0.5719800332527293,
+          "pressure_rmse_psi": 0.13464351304953345
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.6947224004211336,
+          "tip_rmse_xyz_mm": [
+            0.41638722316720106,
+            1.6318770182395803,
+            0.1888996882310148
+          ],
+          "tip_p95_error_mm": 2.420237659737392,
+          "tip_max_error_mm": 2.7158059980323017,
+          "orientation_rmse_deg": 0.6246157816672696,
+          "pressure_rmse_psi": 0.18595855010937407
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 1.7775314706595022,
+          "tip_rmse_xyz_mm": [
+            0.34955090180583337,
+            0.6982719454557759,
+            1.5968245321327794
+          ],
+          "tip_p95_error_mm": 2.8239747202290424,
+          "tip_max_error_mm": 3.4930135510387386,
+          "orientation_rmse_deg": 0.6040594273799669,
+          "pressure_rmse_psi": 0.15905805381577576
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.923020402966927,
+        "tip_rmse_xyz_mm": [
+          5.549705934017568,
+          4.330606603893499,
+          5.483329608915396
+        ],
+        "tip_p95_error_mm": 11.693214359668705,
+        "tip_max_error_mm": 12.797132929772584,
+        "orientation_rmse_deg": 3.3383648862297703,
+        "pressure_rmse_psi": 0.7065088780698358
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.923020402966927,
+          "tip_rmse_xyz_mm": [
+            5.549705934017568,
+            4.330606603893499,
+            5.483329608915396
+          ],
+          "tip_p95_error_mm": 11.693214359668705,
+          "tip_max_error_mm": 12.797132929772584,
+          "orientation_rmse_deg": 3.3383648862297703,
+          "pressure_rmse_psi": 0.7065088780698358
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.67991492284332,
+        "tip_rmse_xyz_mm": [
+          3.671319224291085,
+          6.386425710658076,
+          4.590850124257423
+        ],
+        "tip_p95_error_mm": 15.908547226763284,
+        "tip_max_error_mm": 25.231348286466392,
+        "orientation_rmse_deg": 3.100160238376836,
+        "pressure_rmse_psi": 0.42674796830904177
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.67991492284332,
+          "tip_rmse_xyz_mm": [
+            3.671319224291085,
+            6.386425710658076,
+            4.590850124257423
+          ],
+          "tip_p95_error_mm": 15.908547226763284,
+          "tip_max_error_mm": 25.231348286466392,
+          "orientation_rmse_deg": 3.100160238376836,
+          "pressure_rmse_psi": 0.42674796830904177
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 5.948743825842673,
+        "tip_rmse_xyz_mm": [
+          3.922655788836574,
+          3.4923048766995684,
+          2.793587535050349
+        ],
+        "tip_p95_error_mm": 7.006677304861612,
+        "tip_max_error_mm": 9.64039851265997,
+        "orientation_rmse_deg": 2.2706337850226603,
+        "pressure_rmse_psi": 0.2860060740180171
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 5.948743825842673,
+          "tip_rmse_xyz_mm": [
+            3.922655788836574,
+            3.4923048766995684,
+            2.793587535050349
+          ],
+          "tip_p95_error_mm": 7.006677304861612,
+          "tip_max_error_mm": 9.64039851265997,
+          "orientation_rmse_deg": 2.2706337850226603,
+          "pressure_rmse_psi": 0.2860060740180171
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 20.06425855659722,
+        "tip_rmse_xyz_mm": [
+          8.271154941255077,
+          11.944817565871546,
+          13.837767185560791
+        ],
+        "tip_p95_error_mm": 23.44721015447899,
+        "tip_max_error_mm": 27.59603306035145,
+        "orientation_rmse_deg": 10.407457835459658,
+        "pressure_rmse_psi": 0.772669482077768
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 13.178183196779319,
+          "tip_rmse_xyz_mm": [
+            6.66993649866393,
+            8.298930540653918,
+            7.765578623197969
+          ],
+          "tip_p95_error_mm": 26.1938403824217,
+          "tip_max_error_mm": 27.59603306035145,
+          "orientation_rmse_deg": 5.882647754920146,
+          "pressure_rmse_psi": 1.1172364970310056
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 21.845532800364253,
+          "tip_rmse_xyz_mm": [
+            8.730072041713187,
+            12.913119173118245,
+            15.305701509539965
+          ],
+          "tip_p95_error_mm": 23.4352930394011,
+          "tip_max_error_mm": 23.462015184505972,
+          "orientation_rmse_deg": 11.504503248977523,
+          "pressure_rmse_psi": 0.6201991520944024
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 6.885027021268069,
+        "tip_rmse_xyz_mm": [
+          1.481182266256281,
+          5.717264128799787,
+          3.5387267567952434
+        ],
+        "tip_p95_error_mm": 10.946696687877713,
+        "tip_max_error_mm": 21.20865488953578,
+        "orientation_rmse_deg": 5.200416798265106,
+        "pressure_rmse_psi": 0.8090677097894872
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.320777279274829,
+          "tip_rmse_xyz_mm": [
+            1.1122243178670779,
+            7.018506913782627,
+            4.328839601928767
+          ],
+          "tip_p95_error_mm": 17.064919196068157,
+          "tip_max_error_mm": 20.752559572454324,
+          "orientation_rmse_deg": 4.069507629274338,
+          "pressure_rmse_psi": 1.209178686997416
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 6.346949076119627,
+          "tip_rmse_xyz_mm": [
+            1.5830206635001285,
+            5.223264205437979,
+            3.2396480046415177
+          ],
+          "tip_p95_error_mm": 6.484586401420976,
+          "tip_max_error_mm": 21.20865488953578,
+          "orientation_rmse_deg": 5.519350319316339,
+          "pressure_rmse_psi": 0.6254908335723844
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.914224793968705,
+        "tip_rmse_xyz_mm": [
+          2.2321729624308477,
+          4.699910416608364,
+          8.439200152087441
+        ],
+        "tip_p95_error_mm": 11.342611022834344,
+        "tip_max_error_mm": 12.430504997048194,
+        "orientation_rmse_deg": 1.6661081172132415,
+        "pressure_rmse_psi": 0.7556767859552976
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 9.262107040783512,
+          "tip_rmse_xyz_mm": [
+            3.5864011065188057,
+            2.9415927200155916,
+            8.016943694927852
+          ],
+          "tip_p95_error_mm": 12.284666400601772,
+          "tip_max_error_mm": 12.430504997048194,
+          "orientation_rmse_deg": 2.6885078525234243,
+          "pressure_rmse_psi": 1.0872411042091894
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 10.117810871264412,
+          "tip_rmse_xyz_mm": [
+            1.5533355399928424,
+            5.144998571440449,
+            8.57241128427394
+          ],
+          "tip_p95_error_mm": 11.187656989114403,
+          "tip_max_error_mm": 11.24712524055944,
+          "orientation_rmse_deg": 1.150636560490403,
+          "pressure_rmse_psi": 0.609730458968849
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 2.7492491295157078,
+        "tip_rmse_xyz_mm": [
+          0.8580143711255528,
+          1.2187823242897171,
+          2.3101410695201836
+        ],
+        "tip_p95_error_mm": 4.308051720538169,
+        "tip_max_error_mm": 5.287059084391776,
+        "orientation_rmse_deg": 0.7337850776090467,
+        "pressure_rmse_psi": 0.10573211752937034
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 1.798515505950973,
+          "tip_rmse_xyz_mm": [
+            0.4137056411794669,
+            0.6957163567883204,
+            1.6060773388911123
+          ],
+          "tip_p95_error_mm": 1.7999057198720663,
+          "tip_max_error_mm": 1.8000602618600385,
+          "orientation_rmse_deg": 0.17920551750334668,
+          "pressure_rmse_psi": 0.02089828043165268
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 1.9226189437720236,
+          "tip_rmse_xyz_mm": [
+            0.41499048193445454,
+            1.1826048574364247,
+            1.457975395547756
+          ],
+          "tip_p95_error_mm": 2.283943825158329,
+          "tip_max_error_mm": 2.751687990278088,
+          "orientation_rmse_deg": 0.47822236684297215,
+          "pressure_rmse_psi": 0.15404188912940978
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.955955126855651,
+          "tip_rmse_xyz_mm": [
+            0.46041518952718086,
+            1.1757783848037127,
+            1.4937615276053695
+          ],
+          "tip_p95_error_mm": 2.9085703283999056,
+          "tip_max_error_mm": 3.2508562235481495,
+          "orientation_rmse_deg": 0.5970416120638078,
+          "pressure_rmse_psi": 0.1402303649069469
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.7232345864909737,
+          "tip_rmse_xyz_mm": [
+            0.4434467550988132,
+            1.240244556980627,
+            1.1111641887457402
+          ],
+          "tip_p95_error_mm": 1.9642379791501845,
+          "tip_max_error_mm": 2.252822166903224,
+          "orientation_rmse_deg": 0.6426375474815899,
+          "pressure_rmse_psi": 0.12932655944997015
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.4673259895020079,
+          "tip_rmse_xyz_mm": [
+            0.4428416318377056,
+            1.370951529881713,
+            0.2782602222639004
+          ],
+          "tip_p95_error_mm": 1.820024407646614,
+          "tip_max_error_mm": 2.146717540126213,
+          "orientation_rmse_deg": 0.5360087725011409,
+          "pressure_rmse_psi": 0.1614229476738493
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.209495436359854,
+          "tip_rmse_xyz_mm": [
+            1.036317751495463,
+            1.2039451011091336,
+            2.7888030886861555
+          ],
+          "tip_p95_error_mm": 4.497989516149324,
+          "tip_max_error_mm": 5.287059084391776,
+          "orientation_rmse_deg": 0.8218715696519302,
+          "pressure_rmse_psi": 0.06925919149221842
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 4.753800554189769,
+        "tip_rmse_xyz_mm": [
+          2.8985210026317136,
+          3.151473525736414,
+          2.0652869831818275
+        ],
+        "tip_p95_error_mm": 9.685750555594531,
+        "tip_max_error_mm": 12.340526792593659,
+        "orientation_rmse_deg": 1.9089021881691337,
+        "pressure_rmse_psi": 0.062483400533757005
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 4.753800554189769,
+          "tip_rmse_xyz_mm": [
+            2.8985210026317136,
+            3.151473525736414,
+            2.0652869831818275
+          ],
+          "tip_p95_error_mm": 9.685750555594531,
+          "tip_max_error_mm": 12.340526792593659,
+          "orientation_rmse_deg": 1.9089021881691337,
+          "pressure_rmse_psi": 0.062483400533757005
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 5.316949403719731,
+        "tip_rmse_xyz_mm": [
+          0.8793340397794128,
+          4.745660018901226,
+          2.2305679978882607
+        ],
+        "tip_p95_error_mm": 12.978971010677093,
+        "tip_max_error_mm": 16.806986579916394,
+        "orientation_rmse_deg": 2.1537948366594537,
+        "pressure_rmse_psi": 0.0445240632628001
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 5.316949403719731,
+          "tip_rmse_xyz_mm": [
+            0.8793340397794128,
+            4.745660018901226,
+            2.2305679978882607
+          ],
+          "tip_p95_error_mm": 12.978971010677093,
+          "tip_max_error_mm": 16.806986579916394,
+          "orientation_rmse_deg": 2.1537948366594537,
+          "pressure_rmse_psi": 0.0445240632628001
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.0896273187683074,
+        "tip_rmse_xyz_mm": [
+          1.7680508696807815,
+          1.0433935037606554,
+          0.38970302779670857
+        ],
+        "tip_p95_error_mm": 3.2079082470129485,
+        "tip_max_error_mm": 3.4647380094416644,
+        "orientation_rmse_deg": 0.8177023315080353,
+        "pressure_rmse_psi": 0.03078002298079864
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.0896273187683074,
+          "tip_rmse_xyz_mm": [
+            1.7680508696807815,
+            1.0433935037606554,
+            0.38970302779670857
+          ],
+          "tip_p95_error_mm": 3.2079082470129485,
+          "tip_max_error_mm": 3.4647380094416644,
+          "orientation_rmse_deg": 0.8177023315080353,
+          "pressure_rmse_psi": 0.03078002298079864
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 18.010925305710813,
+        "tip_rmse_xyz_mm": [
+          7.988278532770438,
+          11.161780924625747,
+          11.661710125081742
+        ],
+        "tip_p95_error_mm": 21.282338886803064,
+        "tip_max_error_mm": 21.464361957976053,
+        "orientation_rmse_deg": 9.731239370457546,
+        "pressure_rmse_psi": 0.042928727826895045
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 12.818570330743977,
+          "tip_rmse_xyz_mm": [
+            6.944528958231546,
+            7.585450727143258,
+            7.651810252390936
+          ],
+          "tip_p95_error_mm": 17.100227867269666,
+          "tip_max_error_mm": 20.65981968860183,
+          "orientation_rmse_deg": 4.3411949282957325,
+          "pressure_rmse_psi": 0.062191626183489834
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 19.40614505141374,
+          "tip_rmse_xyz_mm": [
+            8.300336459652867,
+            12.101681678727001,
+            12.6985109741194
+          ],
+          "tip_p95_error_mm": 21.31544949854212,
+          "tip_max_error_mm": 21.464361957976053,
+          "orientation_rmse_deg": 10.928577225285673,
+          "pressure_rmse_psi": 0.0343875202580941
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.339156718719536,
+        "tip_rmse_xyz_mm": [
+          4.3663065446852025,
+          4.267858103694974,
+          7.066866532018882
+        ],
+        "tip_p95_error_mm": 15.06256148183146,
+        "tip_max_error_mm": 15.87075724193867,
+        "orientation_rmse_deg": 4.804694240502723,
+        "pressure_rmse_psi": 0.1004162424626299
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.93588639041385,
+          "tip_rmse_xyz_mm": [
+            2.6682603067947954,
+            6.517640963708378,
+            9.636707276255745
+          ],
+          "tip_p95_error_mm": 15.753841002536397,
+          "tip_max_error_mm": 15.87075724193867,
+          "orientation_rmse_deg": 3.9970529925498126,
+          "pressure_rmse_psi": 0.1505849883346102
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 8.318834130876564,
+          "tip_rmse_xyz_mm": [
+            4.791678208874339,
+            3.209552149393467,
+            5.995131044435926
+          ],
+          "tip_p95_error_mm": 9.820597943872706,
+          "tip_max_error_mm": 15.410928193385537,
+          "orientation_rmse_deg": 5.040176907895481,
+          "pressure_rmse_psi": 0.07730940007700372
+        }
+      }
+    },
+    {
+      "model": "previous",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 15.523969479967683,
+        "tip_rmse_xyz_mm": [
+          1.9335221312532218,
+          8.558786806766122,
+          12.806337844178882
+        ],
+        "tip_p95_error_mm": 18.314386459133978,
+        "tip_max_error_mm": 19.689116626905292,
+        "orientation_rmse_deg": 2.4317651117821466,
+        "pressure_rmse_psi": 0.07605276044557964
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 14.614380279816135,
+          "tip_rmse_xyz_mm": [
+            2.8696926500465176,
+            3.1880486751638517,
+            13.970730857837529
+          ],
+          "tip_p95_error_mm": 19.47454137340958,
+          "tip_max_error_mm": 19.689116626905292,
+          "orientation_rmse_deg": 1.697459185176821,
+          "pressure_rmse_psi": 0.11360516437963764
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 15.809295065851135,
+          "tip_rmse_xyz_mm": [
+            1.5073332142112883,
+            9.68646847093646,
+            12.402986963712989
+          ],
+          "tip_p95_error_mm": 17.026580103411472,
+          "tip_max_error_mm": 17.102348442728555,
+          "orientation_rmse_deg": 2.6272274397423305,
+          "pressure_rmse_psi": 0.0588331305685482
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 3.2792691521335127,
+        "tip_rmse_xyz_mm": [
+          1.1054484250869343,
+          1.671692709676396,
+          2.5955795953933007
+        ],
+        "tip_p95_error_mm": 4.1985941263751485,
+        "tip_max_error_mm": 6.666488620859218,
+        "orientation_rmse_deg": 0.8532598146232767,
+        "pressure_rmse_psi": 0.139936704532519
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 3.406726844318525,
+          "tip_rmse_xyz_mm": [
+            0.6745138625791716,
+            2.2041409673070933,
+            2.5085018312186924
+          ],
+          "tip_p95_error_mm": 3.408038397286354,
+          "tip_max_error_mm": 3.4081841600423033,
+          "orientation_rmse_deg": 0.9838379931234242,
+          "pressure_rmse_psi": 0.06597392511539622
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 3.976848489080309,
+          "tip_rmse_xyz_mm": [
+            1.3205590681266153,
+            2.2518547128764084,
+            3.000099665808656
+          ],
+          "tip_p95_error_mm": 4.981113705203103,
+          "tip_max_error_mm": 6.666488620859218,
+          "orientation_rmse_deg": 1.1327008746767802,
+          "pressure_rmse_psi": 0.18973346733584173
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 4.037757152684755,
+          "tip_rmse_xyz_mm": [
+            1.7190181467968093,
+            1.5827751070578788,
+            3.292913967220838
+          ],
+          "tip_p95_error_mm": 4.675465347747897,
+          "tip_max_error_mm": 5.343416136361774,
+          "orientation_rmse_deg": 1.0539310907521662,
+          "pressure_rmse_psi": 0.19154467349178483
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 3.4695338929172546,
+          "tip_rmse_xyz_mm": [
+            1.248310380931294,
+            1.3170230347907965,
+            2.9571670485096315
+          ],
+          "tip_p95_error_mm": 3.9064489005444583,
+          "tip_max_error_mm": 3.9261269387695745,
+          "orientation_rmse_deg": 0.9857995676893815,
+          "pressure_rmse_psi": 0.13647515845653058
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 2.5512008104179853,
+          "tip_rmse_xyz_mm": [
+            0.6848659452226704,
+            1.3074865863898553,
+            2.0808803518132044
+          ],
+          "tip_p95_error_mm": 3.018800874884118,
+          "tip_max_error_mm": 3.126571937199972,
+          "orientation_rmse_deg": 0.7181269247951325,
+          "pressure_rmse_psi": 0.1588211042073773
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.0963440839192424,
+          "tip_rmse_xyz_mm": [
+            0.9718116335642055,
+            1.6768834868279574,
+            2.414744418462268
+          ],
+          "tip_p95_error_mm": 3.47185477411801,
+          "tip_max_error_mm": 5.9388463789934995,
+          "orientation_rmse_deg": 0.7609450981515467,
+          "pressure_rmse_psi": 0.11717071779401542
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 2.7109086478880675,
+        "tip_rmse_xyz_mm": [
+          1.4430644826539212,
+          1.0899604417501987,
+          2.019548670252042
+        ],
+        "tip_p95_error_mm": 3.2343622891361243,
+        "tip_max_error_mm": 8.717870616974206,
+        "orientation_rmse_deg": 0.9526721849290021,
+        "pressure_rmse_psi": 0.39715550106348074
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 2.7109086478880675,
+          "tip_rmse_xyz_mm": [
+            1.4430644826539212,
+            1.0899604417501987,
+            2.019548670252042
+          ],
+          "tip_p95_error_mm": 3.2343622891361243,
+          "tip_max_error_mm": 8.717870616974206,
+          "orientation_rmse_deg": 0.9526721849290021,
+          "pressure_rmse_psi": 0.39715550106348074
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 3.536344228899788,
+        "tip_rmse_xyz_mm": [
+          0.6654741058362615,
+          2.4394580581541208,
+          2.4722295812163537
+        ],
+        "tip_p95_error_mm": 4.163441286934702,
+        "tip_max_error_mm": 22.03855025917322,
+        "orientation_rmse_deg": 1.2993487651620939,
+        "pressure_rmse_psi": 0.16496230096943346
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 3.536344228899788,
+          "tip_rmse_xyz_mm": [
+            0.6654741058362615,
+            2.4394580581541208,
+            2.4722295812163537
+          ],
+          "tip_p95_error_mm": 4.163441286934702,
+          "tip_max_error_mm": 22.03855025917322,
+          "orientation_rmse_deg": 1.2993487651620939,
+          "pressure_rmse_psi": 0.16496230096943346
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.5823993840910444,
+        "tip_rmse_xyz_mm": [
+          1.6089716982998643,
+          0.9857539393046019,
+          1.7630331318977845
+        ],
+        "tip_p95_error_mm": 2.716245314683046,
+        "tip_max_error_mm": 10.702261781829149,
+        "orientation_rmse_deg": 0.7971622697566901,
+        "pressure_rmse_psi": 0.11854082630100823
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.5823993840910444,
+          "tip_rmse_xyz_mm": [
+            1.6089716982998643,
+            0.9857539393046019,
+            1.7630331318977845
+          ],
+          "tip_p95_error_mm": 2.716245314683046,
+          "tip_max_error_mm": 10.702261781829149,
+          "orientation_rmse_deg": 0.7971622697566901,
+          "pressure_rmse_psi": 0.11854082630100823
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 4.119386930326653,
+        "tip_rmse_xyz_mm": [
+          2.39662383363666,
+          2.8553729103330374,
+          1.7528229872770957
+        ],
+        "tip_p95_error_mm": 7.482588270706097,
+        "tip_max_error_mm": 24.610458977350685,
+        "orientation_rmse_deg": 1.4054871840916345,
+        "pressure_rmse_psi": 0.12604329184223112
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 5.191596789525886,
+          "tip_rmse_xyz_mm": [
+            3.1786866919876773,
+            3.5076385784032142,
+            2.1319239532622647
+          ],
+          "tip_p95_error_mm": 7.536107677348356,
+          "tip_max_error_mm": 7.698500710054985,
+          "orientation_rmse_deg": 1.8945381566026973,
+          "pressure_rmse_psi": 0.07743143925112819
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 3.7031816520618204,
+          "tip_rmse_xyz_mm": [
+            2.0789010607063196,
+            2.607608391803083,
+            1.6100009947076392
+          ],
+          "tip_p95_error_mm": 3.9036019017546044,
+          "tip_max_error_mm": 24.610458977350685,
+          "orientation_rmse_deg": 1.2037734148301207,
+          "pressure_rmse_psi": 0.13824864476095797
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.974984176889672,
+        "tip_rmse_xyz_mm": [
+          1.1773350570305443,
+          2.206699758484158,
+          1.6108659758455266
+        ],
+        "tip_p95_error_mm": 3.7245381510310795,
+        "tip_max_error_mm": 23.12174932534558,
+        "orientation_rmse_deg": 1.1387442909082286,
+        "pressure_rmse_psi": 0.11683976572253368
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 2.8976220695877783,
+          "tip_rmse_xyz_mm": [
+            1.3698276827819382,
+            1.7447790023784866,
+            1.8642778791010628
+          ],
+          "tip_p95_error_mm": 4.052562152901641,
+          "tip_max_error_mm": 4.405847317448239,
+          "orientation_rmse_deg": 1.050056621823598,
+          "pressure_rmse_psi": 0.08456154412115521
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 2.999782358338607,
+          "tip_rmse_xyz_mm": [
+            1.1073465542522916,
+            2.3376883035877594,
+            1.5191086865178847
+          ],
+          "tip_p95_error_mm": 2.3816532231803964,
+          "tip_max_error_mm": 23.12174932534558,
+          "orientation_rmse_deg": 1.1662098730086858,
+          "pressure_rmse_psi": 0.12558509826643557
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.3653374409502304,
+        "tip_rmse_xyz_mm": [
+          1.405541588336198,
+          1.0787000246542044,
+          1.5670610421516336
+        ],
+        "tip_p95_error_mm": 4.15567172548438,
+        "tip_max_error_mm": 9.827864261169307,
+        "orientation_rmse_deg": 0.8931324677880333,
+        "pressure_rmse_psi": 0.1106555724002625
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 3.4045115535618247,
+          "tip_rmse_xyz_mm": [
+            2.3345261992274238,
+            1.691549923863296,
+            1.8108962417915564
+          ],
+          "tip_p95_error_mm": 4.195935107457157,
+          "tip_max_error_mm": 4.345781403070661,
+          "orientation_rmse_deg": 1.3093754453650581,
+          "pressure_rmse_psi": 0.08852364653197406
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.9077281817259792,
+          "tip_rmse_xyz_mm": [
+            0.9178472780210424,
+            0.7809731428023442,
+            1.4788725907941853
+          ],
+          "tip_p95_error_mm": 3.0236562162541345,
+          "tip_max_error_mm": 9.827864261169307,
+          "orientation_rmse_deg": 0.7061890316962889,
+          "pressure_rmse_psi": 0.1169712704206178
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 3.405139560205337,
+        "tip_rmse_xyz_mm": [
+          2.662271564191482,
+          1.5368134873794999,
+          1.464749073384684
+        ],
+        "tip_p95_error_mm": 5.433022486284529,
+        "tip_max_error_mm": 7.062045619934135,
+        "orientation_rmse_deg": 1.285440782370586,
+        "pressure_rmse_psi": 0.10573211752937034
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 2.02603593389226,
+          "tip_rmse_xyz_mm": [
+            1.911643195647519,
+            0.3560498511570344,
+            0.5689203823456128
+          ],
+          "tip_p95_error_mm": 2.032196811273184,
+          "tip_max_error_mm": 2.0328826429876203,
+          "orientation_rmse_deg": 1.1279475831282757,
+          "pressure_rmse_psi": 0.02089828043165268
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 2.6227290348563956,
+          "tip_rmse_xyz_mm": [
+            2.0453242396979876,
+            1.0429443073590263,
+            1.2679209425394034
+          ],
+          "tip_p95_error_mm": 3.665936043000357,
+          "tip_max_error_mm": 4.274926835179062,
+          "orientation_rmse_deg": 1.1988135441274081,
+          "pressure_rmse_psi": 0.15404188912940978
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 3.192158507563395,
+          "tip_rmse_xyz_mm": [
+            2.1973583951556943,
+            1.0273632247488351,
+            2.0750944135344365
+          ],
+          "tip_p95_error_mm": 3.4888659629023206,
+          "tip_max_error_mm": 3.695421511008419,
+          "orientation_rmse_deg": 1.2244778489581243,
+          "pressure_rmse_psi": 0.1402303649069469
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 3.1495773048885614,
+          "tip_rmse_xyz_mm": [
+            1.3064921343987173,
+            1.5193408065746905,
+            2.4299216069042933
+          ],
+          "tip_p95_error_mm": 3.528262395006754,
+          "tip_max_error_mm": 3.5696333879158906,
+          "orientation_rmse_deg": 1.0501201752788363,
+          "pressure_rmse_psi": 0.12932655944997015
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 2.308113853633129,
+          "tip_rmse_xyz_mm": [
+            0.5228200556896813,
+            1.4847732683240027,
+            1.6880453466575691
+          ],
+          "tip_p95_error_mm": 2.818995867592935,
+          "tip_max_error_mm": 3.0114661822055826,
+          "orientation_rmse_deg": 0.7713545913052501,
+          "pressure_rmse_psi": 0.1614229476738493
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.7173892725774254,
+          "tip_rmse_xyz_mm": [
+            3.1291942315050196,
+            1.674734485561151,
+            1.1056178671953767
+          ],
+          "tip_p95_error_mm": 5.85849909661988,
+          "tip_max_error_mm": 7.062045619934135,
+          "orientation_rmse_deg": 1.4004696967190393,
+          "pressure_rmse_psi": 0.06925919149221842
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 7.74686258381886,
+        "tip_rmse_xyz_mm": [
+          1.4520829929848098,
+          7.096456583229972,
+          2.746932623197906
+        ],
+        "tip_p95_error_mm": 17.922048900127496,
+        "tip_max_error_mm": 22.39171961819023,
+        "orientation_rmse_deg": 2.5644136988268897,
+        "pressure_rmse_psi": 0.062483400533757005
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 7.74686258381886,
+          "tip_rmse_xyz_mm": [
+            1.4520829929848098,
+            7.096456583229972,
+            2.746932623197906
+          ],
+          "tip_p95_error_mm": 17.922048900127496,
+          "tip_max_error_mm": 22.39171961819023,
+          "orientation_rmse_deg": 2.5644136988268897,
+          "pressure_rmse_psi": 0.062483400533757005
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 2.318239477655562,
+        "tip_rmse_xyz_mm": [
+          0.6965847253915056,
+          1.4490520577296608,
+          1.6701054248464118
+        ],
+        "tip_p95_error_mm": 4.346878003551535,
+        "tip_max_error_mm": 5.872138812992631,
+        "orientation_rmse_deg": 0.7660833026318788,
+        "pressure_rmse_psi": 0.0445240632628001
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 2.318239477655562,
+          "tip_rmse_xyz_mm": [
+            0.6965847253915056,
+            1.4490520577296608,
+            1.6701054248464118
+          ],
+          "tip_p95_error_mm": 4.346878003551535,
+          "tip_max_error_mm": 5.872138812992631,
+          "orientation_rmse_deg": 0.7660833026318788,
+          "pressure_rmse_psi": 0.0445240632628001
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.2574215667873685,
+        "tip_rmse_xyz_mm": [
+          1.2790228631675704,
+          1.0398317278667222,
+          1.5423367412511042
+        ],
+        "tip_p95_error_mm": 2.6805824427270664,
+        "tip_max_error_mm": 3.031819288580042,
+        "orientation_rmse_deg": 0.5337588046349812,
+        "pressure_rmse_psi": 0.03078002298079864
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.2574215667873685,
+          "tip_rmse_xyz_mm": [
+            1.2790228631675704,
+            1.0398317278667222,
+            1.5423367412511042
+          ],
+          "tip_p95_error_mm": 2.6805824427270664,
+          "tip_max_error_mm": 3.031819288580042,
+          "orientation_rmse_deg": 0.5337588046349812,
+          "pressure_rmse_psi": 0.03078002298079864
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.4085557638604063,
+        "tip_rmse_xyz_mm": [
+          1.527516938584246,
+          1.5121043524710591,
+          1.0869099765856776
+        ],
+        "tip_p95_error_mm": 5.181316219724479,
+        "tip_max_error_mm": 5.553853794687224,
+        "orientation_rmse_deg": 0.8183634206240957,
+        "pressure_rmse_psi": 0.042928727826895045
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 4.095606845831222,
+          "tip_rmse_xyz_mm": [
+            2.7316696389742323,
+            2.673060284198209,
+            1.4719800053561036
+          ],
+          "tip_p95_error_mm": 5.431178449461028,
+          "tip_max_error_mm": 5.553853794687224,
+          "orientation_rmse_deg": 1.5250955167645857,
+          "pressure_rmse_psi": 0.062191626183489834
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.490851840897416,
+          "tip_rmse_xyz_mm": [
+            0.8128448295817985,
+            0.8377918723348206,
+            0.9273765541456542
+          ],
+          "tip_p95_error_mm": 2.833795842518828,
+          "tip_max_error_mm": 4.905082301935817,
+          "orientation_rmse_deg": 0.35999212599482733,
+          "pressure_rmse_psi": 0.0343875202580941
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 1.7218386430529793,
+        "tip_rmse_xyz_mm": [
+          1.2216055998754016,
+          0.6826483890660059,
+          1.003194521500776
+        ],
+        "tip_p95_error_mm": 3.2700702407154703,
+        "tip_max_error_mm": 4.528907883569286,
+        "orientation_rmse_deg": 0.6738474290099984,
+        "pressure_rmse_psi": 0.1004162424626299
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 2.255282615363714,
+          "tip_rmse_xyz_mm": [
+            1.5040473588295133,
+            0.6432305334034222,
+            1.5525449102867548
+          ],
+          "tip_p95_error_mm": 4.198023820220664,
+          "tip_max_error_mm": 4.528907883569286,
+          "orientation_rmse_deg": 0.8149827264100397,
+          "pressure_rmse_psi": 0.1505849883346102
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.5075923930089763,
+          "tip_rmse_xyz_mm": [
+            1.1141176753438118,
+            0.6950202121364152,
+            0.7406237463563297
+          ],
+          "tip_p95_error_mm": 2.2089368372150178,
+          "tip_max_error_mm": 3.97663068734122,
+          "orientation_rmse_deg": 0.6209212916459663,
+          "pressure_rmse_psi": 0.07730940007700372
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "mujoco",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.0887377596312744,
+        "tip_rmse_xyz_mm": [
+          1.3725452062870855,
+          1.0101596082289146,
+          1.207693111312068
+        ],
+        "tip_p95_error_mm": 3.9989760600662367,
+        "tip_max_error_mm": 4.732750160529259,
+        "orientation_rmse_deg": 0.8212409539380119,
+        "pressure_rmse_psi": 0.07605276044557964
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 3.096140250049622,
+          "tip_rmse_xyz_mm": [
+            2.2821207069074645,
+            1.5445377931533903,
+            1.411528438467453
+          ],
+          "tip_p95_error_mm": 4.23226962245006,
+          "tip_max_error_mm": 4.410433888317706,
+          "orientation_rmse_deg": 1.199199778559014,
+          "pressure_rmse_psi": 0.11360516437963764
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.6307666473473932,
+          "tip_rmse_xyz_mm": [
+            0.8943062166717681,
+            0.7584243113428389,
+            1.133317613419568
+          ],
+          "tip_p95_error_mm": 3.347713154491097,
+          "tip_max_error_mm": 4.732750160529259,
+          "orientation_rmse_deg": 0.6522230665890989,
+          "pressure_rmse_psi": 0.0588331305685482
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 3.279619796087001,
+        "tip_rmse_xyz_mm": [
+          1.1055315913237875,
+          1.6703086969703618,
+          2.5968778878291534
+        ],
+        "tip_p95_error_mm": 4.198139503019277,
+        "tip_max_error_mm": 6.666369688870547,
+        "orientation_rmse_deg": 0.8531010091268693,
+        "pressure_rmse_psi": 0.139936704532519
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 3.4064430581431675,
+          "tip_rmse_xyz_mm": [
+            0.674042663371304,
+            2.2037391621032376,
+            2.508596121686314
+          ],
+          "tip_p95_error_mm": 3.4077543275225586,
+          "tip_max_error_mm": 3.4079000587565824,
+          "orientation_rmse_deg": 0.9837453047102943,
+          "pressure_rmse_psi": 0.06597392511539622
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 3.980541099707839,
+          "tip_rmse_xyz_mm": [
+            1.324933412393058,
+            2.248101385562043,
+            3.0058774192275046
+          ],
+          "tip_p95_error_mm": 5.077724732909934,
+          "tip_max_error_mm": 6.666369688870547,
+          "orientation_rmse_deg": 1.1335885371006376,
+          "pressure_rmse_psi": 0.18973346733584173
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 4.039921267681135,
+          "tip_rmse_xyz_mm": [
+            1.721420110268814,
+            1.579836810844853,
+            3.295723335494656
+          ],
+          "tip_p95_error_mm": 4.677096659178131,
+          "tip_max_error_mm": 5.343750107129369,
+          "orientation_rmse_deg": 1.0545599037882634,
+          "pressure_rmse_psi": 0.19154467349178483
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 3.4686372965884233,
+          "tip_rmse_xyz_mm": [
+            1.2460266056997145,
+            1.3141472919483705,
+            2.9583575321852935
+          ],
+          "tip_p95_error_mm": 3.9060104015385875,
+          "tip_max_error_mm": 3.925890873599024,
+          "orientation_rmse_deg": 0.9846969520626043,
+          "pressure_rmse_psi": 0.13647515845653058
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 2.5457287481641777,
+          "tip_rmse_xyz_mm": [
+            0.6780856043360225,
+            1.3049200036237525,
+            2.0780083148448636
+          ],
+          "tip_p95_error_mm": 3.016690970869942,
+          "tip_max_error_mm": 3.123540123781451,
+          "orientation_rmse_deg": 0.7152509514272692,
+          "pressure_rmse_psi": 0.1588211042073773
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.0966458110611907,
+          "tip_rmse_xyz_mm": [
+            0.9715863912896281,
+            1.676507645314118,
+            2.415482825156685
+          ],
+          "tip_p95_error_mm": 3.4709972955317494,
+          "tip_max_error_mm": 5.940522985289355,
+          "orientation_rmse_deg": 0.7609623772726604,
+          "pressure_rmse_psi": 0.11717071779401542
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 2.719136105337726,
+        "tip_rmse_xyz_mm": [
+          1.4517063020192902,
+          1.0901054834972865,
+          2.0243319902816928
+        ],
+        "tip_p95_error_mm": 3.3059463471821275,
+        "tip_max_error_mm": 8.748170712156929,
+        "orientation_rmse_deg": 0.9555432398420747,
+        "pressure_rmse_psi": 0.39715550106348074
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 2.719136105337726,
+          "tip_rmse_xyz_mm": [
+            1.4517063020192902,
+            1.0901054834972865,
+            2.0243319902816928
+          ],
+          "tip_p95_error_mm": 3.3059463471821275,
+          "tip_max_error_mm": 8.748170712156929,
+          "orientation_rmse_deg": 0.9555432398420747,
+          "pressure_rmse_psi": 0.39715550106348074
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 3.556189866228389,
+        "tip_rmse_xyz_mm": [
+          0.6657843147201451,
+          2.4587291625939027,
+          2.4815052923474497
+        ],
+        "tip_p95_error_mm": 4.349484308941999,
+        "tip_max_error_mm": 22.036702411798537,
+        "orientation_rmse_deg": 1.3063682986096783,
+        "pressure_rmse_psi": 0.16496230096943346
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 3.556189866228389,
+          "tip_rmse_xyz_mm": [
+            0.6657843147201451,
+            2.4587291625939027,
+            2.4815052923474497
+          ],
+          "tip_p95_error_mm": 4.349484308941999,
+          "tip_max_error_mm": 22.036702411798537,
+          "orientation_rmse_deg": 1.3063682986096783,
+          "pressure_rmse_psi": 0.16496230096943346
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.5873660236832134,
+        "tip_rmse_xyz_mm": [
+          1.6145348694505417,
+          0.9847756394907046,
+          1.765773778178927
+        ],
+        "tip_p95_error_mm": 2.716197282656506,
+        "tip_max_error_mm": 10.749131541681232,
+        "orientation_rmse_deg": 0.8003572458931588,
+        "pressure_rmse_psi": 0.11854082630100823
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.5873660236832134,
+          "tip_rmse_xyz_mm": [
+            1.6145348694505417,
+            0.9847756394907046,
+            1.765773778178927
+          ],
+          "tip_p95_error_mm": 2.716197282656506,
+          "tip_max_error_mm": 10.749131541681232,
+          "orientation_rmse_deg": 0.8003572458931588,
+          "pressure_rmse_psi": 0.11854082630100823
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 4.129399904682759,
+        "tip_rmse_xyz_mm": [
+          2.40278446255923,
+          2.8623910477505574,
+          1.7564987586205127
+        ],
+        "tip_p95_error_mm": 7.472553388979997,
+        "tip_max_error_mm": 24.663700757392544,
+        "orientation_rmse_deg": 1.4077200013262914,
+        "pressure_rmse_psi": 0.12604329184223112
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 5.177753999364926,
+          "tip_rmse_xyz_mm": [
+            3.1718327670522344,
+            3.4987123121895984,
+            2.1231169379773136
+          ],
+          "tip_p95_error_mm": 7.523958263617592,
+          "tip_max_error_mm": 7.688883492510491,
+          "orientation_rmse_deg": 1.8898015254968612,
+          "pressure_rmse_psi": 0.07743143925112819
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 3.7242311019725403,
+          "tip_rmse_xyz_mm": [
+            2.091706104612355,
+            2.621684989708745,
+            1.6190832861724163
+          ],
+          "tip_p95_error_mm": 3.98686223570609,
+          "tip_max_error_mm": 24.663700757392544,
+          "orientation_rmse_deg": 1.209647088267034,
+          "pressure_rmse_psi": 0.13824864476095797
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.9886194711498164,
+        "tip_rmse_xyz_mm": [
+          1.1780986684259858,
+          2.216777391367166,
+          1.6216744025580823
+        ],
+        "tip_p95_error_mm": 3.7707356255586046,
+        "tip_max_error_mm": 23.123229250518012,
+        "orientation_rmse_deg": 1.142521374417902,
+        "pressure_rmse_psi": 0.11683976572253368
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 2.904583890350014,
+          "tip_rmse_xyz_mm": [
+            1.3718259807812796,
+            1.7479043468078348,
+            1.8707034636586781
+          ],
+          "tip_p95_error_mm": 4.0729261028783466,
+          "tip_max_error_mm": 4.428974324667766,
+          "orientation_rmse_deg": 1.04841138338575,
+          "pressure_rmse_psi": 0.08456154412115521
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 3.0155190530452964,
+          "tip_rmse_xyz_mm": [
+            1.1076167624712665,
+            2.3495409873511583,
+            1.5317302032436435
+          ],
+          "tip_p95_error_mm": 2.495639534213691,
+          "tip_max_error_mm": 23.123229250518012,
+          "orientation_rmse_deg": 1.171579268550647,
+          "pressure_rmse_psi": 0.12558509826643557
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "command",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.370272393013261,
+        "tip_rmse_xyz_mm": [
+          1.4039677917329152,
+          1.0783468442842468,
+          1.5761452154797224
+        ],
+        "tip_p95_error_mm": 4.156241979284944,
+        "tip_max_error_mm": 9.831418461366184,
+        "orientation_rmse_deg": 0.8920103294813512,
+        "pressure_rmse_psi": 0.1106555724002625
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 3.4029825089123746,
+          "tip_rmse_xyz_mm": [
+            2.3386272925056137,
+            1.6921288687312748,
+            1.8021687585566557
+          ],
+          "tip_p95_error_mm": 4.194700312605981,
+          "tip_max_error_mm": 4.344709746910654,
+          "orientation_rmse_deg": 1.3092070956951751,
+          "pressure_rmse_psi": 0.08852364653197406
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.9167193133573968,
+          "tip_rmse_xyz_mm": [
+            0.9112243863965535,
+            0.7799166048973069,
+            1.495062919491664
+          ],
+          "tip_p95_error_mm": 3.0453326861336327,
+          "tip_max_error_mm": 9.831418461366184,
+          "orientation_rmse_deg": 0.7044077344065983,
+          "pressure_rmse_psi": 0.1169712704206178
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 3.4054549256830864,
+        "tip_rmse_xyz_mm": [
+          2.661796125675231,
+          1.537485294437964,
+          1.4656410220741403
+        ],
+        "tip_p95_error_mm": 5.4251131619249415,
+        "tip_max_error_mm": 7.053020699697577,
+        "orientation_rmse_deg": 1.2856038029330328,
+        "pressure_rmse_psi": 0.10573211752937034
+      },
+      "setup_supported": true,
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 2.027618880610879,
+          "tip_rmse_xyz_mm": [
+            1.909777840359264,
+            0.3655535744857354,
+            0.5747673526420243
+          ],
+          "tip_p95_error_mm": 2.0339677293656955,
+          "tip_max_error_mm": 2.0346745257772674,
+          "orientation_rmse_deg": 1.127913305810204,
+          "pressure_rmse_psi": 0.02089828043165268
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 2.6316098376476535,
+          "tip_rmse_xyz_mm": [
+            2.049529657429014,
+            1.0488571403391849,
+            1.274636112811152
+          ],
+          "tip_p95_error_mm": 3.702656092784565,
+          "tip_max_error_mm": 4.279579201435949,
+          "orientation_rmse_deg": 1.2017839452781145,
+          "pressure_rmse_psi": 0.15404188912940978
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 3.195892877899495,
+          "tip_rmse_xyz_mm": [
+            2.1986277487863863,
+            1.0266666411416672,
+            2.079837233353156
+          ],
+          "tip_p95_error_mm": 3.4891601356856072,
+          "tip_max_error_mm": 3.7125004264471007,
+          "orientation_rmse_deg": 1.224754216899368,
+          "pressure_rmse_psi": 0.1402303649069469
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 3.1481859679098756,
+          "tip_rmse_xyz_mm": [
+            1.304033279216374,
+            1.5157055921573597,
+            2.4317089984502127
+          ],
+          "tip_p95_error_mm": 3.5257816454876663,
+          "tip_max_error_mm": 3.5679643407694717,
+          "orientation_rmse_deg": 1.048589163752561,
+          "pressure_rmse_psi": 0.12932655944997015
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 2.3041654192698124,
+          "tip_rmse_xyz_mm": [
+            0.5204286819731966,
+            1.4824909499510972,
+            1.685393974609962
+          ],
+          "tip_p95_error_mm": 2.8181491755250487,
+          "tip_max_error_mm": 3.0119374286568785,
+          "orientation_rmse_deg": 0.7694152030819232,
+          "pressure_rmse_psi": 0.1614229476738493
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.7169574362880153,
+          "tip_rmse_xyz_mm": [
+            3.1282004107936148,
+            1.6760417337408495,
+            1.1049972306962594
+          ],
+          "tip_p95_error_mm": 5.852724374749124,
+          "tip_max_error_mm": 7.053020699697577,
+          "orientation_rmse_deg": 1.400626683816083,
+          "pressure_rmse_psi": 0.06925919149221842
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 7.738715922059478,
+        "tip_rmse_xyz_mm": [
+          1.4415110741496369,
+          7.0936075601963084,
+          2.736878098740714
+        ],
+        "tip_p95_error_mm": 17.92174131071974,
+        "tip_max_error_mm": 22.290222327146324,
+        "orientation_rmse_deg": 2.563220045326619,
+        "pressure_rmse_psi": 0.062483400533757005
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 7.738715922059478,
+          "tip_rmse_xyz_mm": [
+            1.4415110741496369,
+            7.0936075601963084,
+            2.736878098740714
+          ],
+          "tip_p95_error_mm": 17.92174131071974,
+          "tip_max_error_mm": 22.290222327146324,
+          "orientation_rmse_deg": 2.563220045326619,
+          "pressure_rmse_psi": 0.062483400533757005
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 2.3345411020975817,
+        "tip_rmse_xyz_mm": [
+          0.6964914157577032,
+          1.4664439952510542,
+          1.6776542772427663
+        ],
+        "tip_p95_error_mm": 4.44945909993217,
+        "tip_max_error_mm": 5.964190555295486,
+        "orientation_rmse_deg": 0.7744023068756165,
+        "pressure_rmse_psi": 0.0445240632628001
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 2.3345411020975817,
+          "tip_rmse_xyz_mm": [
+            0.6964914157577032,
+            1.4664439952510542,
+            1.6776542772427663
+          ],
+          "tip_p95_error_mm": 4.44945909993217,
+          "tip_max_error_mm": 5.964190555295486,
+          "orientation_rmse_deg": 0.7744023068756165,
+          "pressure_rmse_psi": 0.0445240632628001
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "group": "single_reserved",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.256549981053679,
+        "tip_rmse_xyz_mm": [
+          1.2759565493839424,
+          1.0388435738888737,
+          1.5442657575907635
+        ],
+        "tip_p95_error_mm": 2.677063012151977,
+        "tip_max_error_mm": 2.917202029756873,
+        "orientation_rmse_deg": 0.533524964732984,
+        "pressure_rmse_psi": 0.03078002298079864
+      },
+      "setup_supported": true,
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.256549981053679,
+          "tip_rmse_xyz_mm": [
+            1.2759565493839424,
+            1.0388435738888737,
+            1.5442657575907635
+          ],
+          "tip_p95_error_mm": 2.677063012151977,
+          "tip_max_error_mm": 2.917202029756873,
+          "orientation_rmse_deg": 0.533524964732984,
+          "pressure_rmse_psi": 0.03078002298079864
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.409885188577978,
+        "tip_rmse_xyz_mm": [
+          1.5292309473644556,
+          1.5158507542245008,
+          1.0822180106925512
+        ],
+        "tip_p95_error_mm": 5.168711599432905,
+        "tip_max_error_mm": 5.5341190392041835,
+        "orientation_rmse_deg": 0.8186962382555687,
+        "pressure_rmse_psi": 0.042928727826895045
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 4.081520343658828,
+          "tip_rmse_xyz_mm": [
+            2.7245464081459017,
+            2.6639583893796304,
+            1.4625255160898993
+          ],
+          "tip_p95_error_mm": 5.4142608705928215,
+          "tip_max_error_mm": 5.5341190392041835,
+          "orientation_rmse_deg": 1.5203449570325853,
+          "pressure_rmse_psi": 0.062191626183489834
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.5062201746666435,
+          "tip_rmse_xyz_mm": [
+            0.8248270901572631,
+            0.8560261416531132,
+            0.924974989241331
+          ],
+          "tip_p95_error_mm": 2.8884918763666856,
+          "tip_max_error_mm": 5.029048701435466,
+          "orientation_rmse_deg": 0.36747116951230735,
+          "pressure_rmse_psi": 0.0343875202580941
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 1.7340476079634966,
+        "tip_rmse_xyz_mm": [
+          1.221932841947054,
+          0.6987960946292288,
+          1.01266245836708
+        ],
+        "tip_p95_error_mm": 3.288148846907189,
+        "tip_max_error_mm": 4.552704076683265,
+        "orientation_rmse_deg": 0.6771044063328042,
+        "pressure_rmse_psi": 0.1004162424626299
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 2.2678282614809038,
+          "tip_rmse_xyz_mm": [
+            1.5057449001750502,
+            0.6531404273796058,
+            1.5649871888583338
+          ],
+          "tip_p95_error_mm": 4.221540493326179,
+          "tip_max_error_mm": 4.552704076683265,
+          "orientation_rmse_deg": 0.8133874738756366,
+          "pressure_rmse_psi": 0.1505849883346102
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.5199610826784444,
+          "tip_rmse_xyz_mm": [
+            1.113845750955082,
+            0.7130536190474432,
+            0.7491220676896944
+          ],
+          "tip_p95_error_mm": 2.295782803221916,
+          "tip_max_error_mm": 4.010126959880482,
+          "orientation_rmse_deg": 0.626278991813951,
+          "pressure_rmse_psi": 0.07730940007700372
+        }
+      }
+    },
+    {
+      "model": "refined",
+      "engine": "sofa",
+      "mode": "measured",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "group": "combined_reserved",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 2.0947341474968995,
+        "tip_rmse_xyz_mm": [
+          1.373923393942252,
+          1.0100193758597897,
+          1.2165962833477537
+        ],
+        "tip_p95_error_mm": 3.9988241582952853,
+        "tip_max_error_mm": 4.79524687425068,
+        "orientation_rmse_deg": 0.8207799413195261,
+        "pressure_rmse_psi": 0.07605276044557964
+      },
+      "setup_supported": true,
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 3.0958747693956137,
+          "tip_rmse_xyz_mm": [
+            2.2858560687502605,
+            1.5454213087127417,
+            1.4039143846098834
+          ],
+          "tip_p95_error_mm": 4.232490122850709,
+          "tip_max_error_mm": 4.409558762103713,
+          "orientation_rmse_deg": 1.1991606673428379,
+          "pressure_rmse_psi": 0.11360516437963764
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 1.6410980204261554,
+          "tip_rmse_xyz_mm": [
+            0.8940014144199071,
+            0.7575892209768599,
+            1.1489224325086203
+          ],
+          "tip_p95_error_mm": 3.4304027781680126,
+          "tip_max_error_mm": 4.79524687425068,
+          "orientation_rmse_deg": 0.651476518982035,
+          "pressure_rmse_psi": 0.0588331305685482
+        }
+      }
+    }
+  ],
+  "calibration": {
+    "schema_version": 2,
+    "regulators": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B",
+      "C",
+      "D"
+    ],
+    "model": "six native tip-pose modes with pressure hysteresis, creep, pair loading and baseline setup registration",
+    "calibration_date": "2026-11-19",
+    "timestep_s": 0.005,
+    "command_max_psi": 10.0,
+    "pressure_zero_psi": [
+      0.1069,
+      0.2503,
+      0.0,
+      1.305,
+      0.1509,
+      0.1144,
+      0.0731,
+      0.0
+    ],
+    "pressure_gain": [
+      0.8276484319793123,
+      0.8985923144969369,
+      0.8818781891270377,
+      0.8839134208474209,
+      0.8963357080576042,
+      0.857259071932828,
+      1.0938237075637784,
+      0.8035269098152359
+    ],
+    "pressure_delay_s": [
+      0.43313068205560834,
+      0.69718947212181,
+      0.7931843956872354,
+      0.7555234323082292,
+      0.6730414259360383,
+      0.9877289686220739,
+      1.3467480822843427,
+      1.2353757306567281
+    ],
+    "pressure_tau_fill_s": [
+      0.13795719024212058,
+      0.20636246363176575,
+      0.2135752621190435,
+      0.3118305889342669,
+      0.16616200656005867,
+      1.4577872725220737,
+      0.9902529251619611,
+      0.9287286420531536
+    ],
+    "pressure_tau_vent_s": [
+      0.2075505583036586,
+      0.26877187037508543,
+      0.2135752621190435,
+      0.3118305889342669,
+      0.2772235716524739,
+      2.069308697941259,
+      1.5059880288874157,
+      1.179807382039268
+    ],
+    "pressure_power": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.5369193297218126,
+      0.26854583746319344,
+      0.42448156730823655
+    ],
+    "pressure_softening_psi": 0.015,
+    "pressure_deadband_psi": 0.0,
+    "modal_omega_rad_s": 30.0,
+    "compliance": [
+      [
+        0.0016773195840736339,
+        -0.014811782619718316,
+        -0.003770845399844334,
+        -0.10211214054056306,
+        0.047173935364285456,
+        -0.018639987859456458
+      ],
+      [
+        -0.0055402993486815145,
+        -0.014840469157361775,
+        -0.005495725215627884,
+        -0.1212220363840724,
+        0.03133147179081484,
+        0.008683478651137073
+      ],
+      [
+        -0.0039047997836306795,
+        -0.00825026107297569,
+        -0.002517574910161138,
+        -0.06827903495268882,
+        0.016301003918314218,
+        -0.0009673039990125864
+      ],
+      [
+        0.0028379674874072685,
+        -0.005286478910214742,
+        -0.000805261434828141,
+        -0.05500200623867396,
+        0.003592484860059383,
+        -0.0008323491048856232
+      ],
+      [
+        -0.010759529319143231,
+        -0.0050194481950874125,
+        0.0029367293421366084,
+        -0.0706112635040242,
+        0.04847798029857068,
+        -0.0011333200105112494
+      ],
+      [
+        0.03338900031672643,
+        -0.004994852926994201,
+        -0.0166610774613235,
+        -0.08992246682779441,
+        -0.2676354295424951,
+        0.016874690398899127
+      ],
+      [
+        0.010959030080951093,
+        0.06072494689733477,
+        -0.03633319661909749,
+        0.4749633515487347,
+        -0.06657324480505672,
+        0.005245738743333793
+      ],
+      [
+        -0.036783605401913715,
+        0.0035816210673342698,
+        -0.01936849739611246,
+        0.07120122531486817,
+        0.3142579087504227,
+        -0.031160392930812388
+      ],
+      [
+        -0.003976728111572314,
+        0.002394929240274276,
+        0.0002915426627517914,
+        -0.001072520708357515,
+        0.040664656958388466,
+        0.0031114533950959682
+      ],
+      [
+        -0.003827327244617524,
+        -0.0010664430262055274,
+        0.0008513219218386531,
+        0.013370001075217559,
+        0.03113293516565086,
+        0.0022246300458354444
+      ],
+      [
+        0.008200423989847046,
+        0.0013968168623909164,
+        0.003147027602469938,
+        0.02627390610544353,
+        -0.06066722929380747,
+        -0.016427316422899105
+      ],
+      [
+        0.006892597202969683,
+        0.00014477040859202245,
+        0.006587998270956397,
+        0.022354727010023213,
+        -0.03778683990519734,
+        0.006286164585109586
+      ],
+      [
+        -0.005395533232891666,
+        -0.0068765914076373575,
+        -0.0140242696071824,
+        -0.062096624467108646,
+        0.01566393643255924,
+        0.004338108198487659
+      ],
+      [
+        0.0022274166991972616,
+        0.002091628711431079,
+        0.00114304950041198,
+        -0.004684739648050443,
+        -0.01492182919250803,
+        -0.0014242614072238187
+      ],
+      [
+        0.0044156114109872024,
+        -0.0010953935345394785,
+        0.002716083318072064,
+        0.021358424815922167,
+        -0.021575618433629748,
+        -0.0020376243001941643
+      ],
+      [
+        -0.004596452620880192,
+        -0.0011947179505631298,
+        -0.0005630530021483969,
+        -0.0006334821167630448,
+        0.05011396602561691,
+        -0.004978605570068445
+      ],
+      [
+        -0.0003105632786865468,
+        0.000730143226020029,
+        -0.005119445648280561,
+        0.015602879899528204,
+        -0.021249618157738077,
+        0.012294500281955683
+      ],
+      [
+        -0.00639542755581889,
+        -0.002907917713121004,
+        -0.0016975303264881482,
+        -0.16963728289577293,
+        0.06442580193788532,
+        -0.0031702720899181823
+      ],
+      [
+        -0.003134018659279755,
+        -0.002307446563735561,
+        0.0011192684516607727,
+        0.003492255512910406,
+        0.004115133568738846,
+        0.00033308448182296985
+      ],
+      [
+        -0.014198273015787773,
+        0.002108463477818811,
+        0.026403001795312176,
+        -0.03445946069396587,
+        0.1826873900758128,
+        -0.02720064471331145
+      ],
+      [
+        -0.001980322259874632,
+        0.009132666170623548,
+        -0.008042504019699697,
+        0.07019928023317856,
+        -0.0015672384915160424,
+        -0.007733344854936772
+      ],
+      [
+        -0.016990515392134788,
+        -0.019275870779955663,
+        0.029779762368286687,
+        -0.106558152928581,
+        0.14497774806429775,
+        -0.010034387642615276
+      ]
+    ],
+    "rest_tip_m": [
+      0.03142476576577574,
+      -0.016039714259684413,
+      -0.30633536673759615
+    ],
+    "source": {
+      "training": [
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.046074,
+            10.046074
+          ],
+          "base_mount_vector_m": [
+            -0.08537226389048644,
+            0.028556302197527555,
+            -0.12555268334461459
+          ],
+          "base_to_tip_distance_m": 0.3087904666160798,
+          "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.043984,
+            10.043984
+          ],
+          "base_mount_vector_m": [
+            -0.08535885049979162,
+            0.028591438064546733,
+            -0.1255519051456741
+          ],
+          "base_to_tip_distance_m": 0.3282816336314592,
+          "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.04367,
+            10.04367
+          ],
+          "base_mount_vector_m": [
+            -0.08534478564692032,
+            0.028598196438393876,
+            -0.12553693417568823
+          ],
+          "base_to_tip_distance_m": 0.332885244351141,
+          "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.045919,
+            10.045919
+          ],
+          "base_mount_vector_m": [
+            -0.08541077728104322,
+            0.028574855419018108,
+            -0.12553725136332122
+          ],
+          "base_to_tip_distance_m": 0.31705004100505974,
+          "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.048558,
+            10.048558
+          ],
+          "base_mount_vector_m": [
+            -0.08506552791167678,
+            0.028843488134766282,
+            -0.12475358186432035
+          ],
+          "base_to_tip_distance_m": 0.3104081933775347,
+          "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.044708,
+            10.044708
+          ],
+          "base_mount_vector_m": [
+            -0.08497030338386272,
+            0.02885581448947344,
+            -0.12466835518063642
+          ],
+          "base_to_tip_distance_m": 0.3284805130101828,
+          "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.078928,
+            10.078928
+          ],
+          "base_mount_vector_m": [
+            -0.0848486290705237,
+            0.028797654879301297,
+            -0.1249640099225785
+          ],
+          "base_to_tip_distance_m": 0.33387154944022296,
+          "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.043578,
+            10.043578
+          ],
+          "base_mount_vector_m": [
+            -0.08508818283938635,
+            0.028874555440493048,
+            -0.12474604057794397
+          ],
+          "base_to_tip_distance_m": 0.3176670856019888,
+          "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.048636,
+            10.048636
+          ],
+          "base_mount_vector_m": [
+            -0.08512091436906306,
+            0.028869124032587824,
+            -0.12476720033805176
+          ],
+          "base_to_tip_distance_m": 0.3107362339030377,
+          "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.047234,
+            10.047234
+          ],
+          "base_mount_vector_m": [
+            -0.08509985209356015,
+            0.02885205310934231,
+            -0.12475388191394797
+          ],
+          "base_to_tip_distance_m": 0.3287438264625111,
+          "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.079615,
+            10.079615
+          ],
+          "base_mount_vector_m": [
+            -0.08491213680695842,
+            0.028727543425995393,
+            -0.1250238189535055
+          ],
+          "base_to_tip_distance_m": 0.3339941515661711,
+          "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.075306,
+            10.075306
+          ],
+          "base_mount_vector_m": [
+            -0.08507632866317093,
+            0.028883969336759456,
+            -0.1247460423961805
+          ],
+          "base_to_tip_distance_m": 0.318272024346017,
+          "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.018046,
+            10.018046
+          ],
+          "base_mount_vector_m": [
+            -0.1766674797658848,
+            0.12971608392918973,
+            -0.1080258773468412
+          ],
+          "base_to_tip_distance_m": 0.3552749871305839,
+          "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 17,
+          "stale_or_invalid_pressure_rows": 10,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.016169,
+            10.016169
+          ],
+          "base_mount_vector_m": [
+            -0.1647404928088654,
+            -0.05995188955702346,
+            -0.11896353058682123
+          ],
+          "base_to_tip_distance_m": 0.3334755894960849,
+          "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.016545,
+            10.016545
+          ],
+          "base_mount_vector_m": [
+            -0.16514049555905577,
+            -0.05982731503797973,
+            -0.11879036037847608
+          ],
+          "base_to_tip_distance_m": 0.3366251688653792,
+          "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.016783,
+            10.016783
+          ],
+          "base_mount_vector_m": [
+            -0.16529579598995947,
+            -0.06001071489462295,
+            -0.11874126145744363
+          ],
+          "base_to_tip_distance_m": 0.33645584014588353,
+          "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.017671,
+            10.017671
+          ],
+          "base_mount_vector_m": [
+            -0.1654208839649628,
+            -0.0599968578363316,
+            -0.11873543088474797
+          ],
+          "base_to_tip_distance_m": 0.34435413275655313,
+          "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+        },
+        {
+          "path": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+          "rows": 1000,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "mm",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": true,
+          "baseline_window_s": [
+            8.019581,
+            10.019581
+          ],
+          "base_mount_vector_m": [
+            -0.16451749021914805,
+            -0.0600421545702924,
+            -0.11881641923467992
+          ],
+          "base_to_tip_distance_m": 0.3446820985985904,
+          "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+        }
+      ],
+      "fit_script_sha256": "00cfbaa1eddca01f6eace0660bf529e2a5af6672f4bfb129c19f79c07a207799",
+      "setup_registration": "nearest baseline RB002-minus-RB001 vector; no filename, future tracking, scale or time-shift fitting",
+      "validation": [
+        "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+        "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+        "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+        "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+        "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+        "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+        "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv"
+      ]
+    },
+    "fit": {
+      "optimizer": "bounded Nelder-Mead plus L-BFGS-B with regularized variable projection",
+      "initial_iterations": 700,
+      "iterations": 20,
+      "optimizer_success": true,
+      "training_position_mse_mm2_per_axis": 0.8105693844898798,
+      "final_coefficients_fit_at_native_timestep_s": 0.005,
+      "theta": [
+        0.2,
+        0.5369193297218126,
+        0.26854583746319344,
+        0.42448156730823655,
+        -3.912023005428146,
+        -3.912023005428146,
+        0.465376461135595,
+        -0.14021573777710766,
+        3.4011973816621555,
+        0.5752580611230362
+      ],
+      "feature_order": [
+        "8 fast",
+        "8 creep",
+        "6 column pairs"
+      ]
+    },
+    "limitations": [
+      "Combined Run-01 and Run-02 recordings are now calibration data, not holdouts.",
+      "Reserved repeats test the same three combinations, not unseen pressure patterns or hardware setups.",
+      "All recordings were inspected during development; this is retrospective repeat validation, not a blinded external experiment.",
+      "A3/A4 have no observed exhaust intervals; their vent time constants remain fill-time assumptions.",
+      "Pressure gains are calibrated per measured static recording setup; an unsupported setup uses the prior model with baseline sensor-offset registration instead of extrapolating a fitted rest pose.",
+      "Only zero and 10 psi commands and the recorded temporal bandwidth are validated.",
+      "Displayed interior shape is a tip-constrained estimate; FEM material strain and contact forces remain unidentified."
+    ],
+    "context_pressure_gain": [
+      [
+        0.846421179905054,
+        0.8975774004159033,
+        0.8818781891270377,
+        0.8839134208474209,
+        0.8932168131313675,
+        0.857259071932828,
+        1.1046373910321965,
+        0.8286376843984451
+      ],
+      [
+        0.8276484319793123,
+        0.8985923144969369,
+        0.8818781891270377,
+        0.8839134208474209,
+        0.8963357080576042,
+        0.858264160923665,
+        1.0938237075637784,
+        0.8035269098152359
+      ],
+      [
+        0.8088756840535706,
+        0.8996072285779705,
+        0.8818781891270377,
+        0.8839134208474209,
+        0.8994546029838411,
+        0.8483223226488424,
+        1.0584803138259629,
+        0.7784161352320267
+      ]
+    ],
+    "pressure_delay_vent_s": [
+      0.1766246366281539,
+      0.17076187702300538,
+      0.05,
+      0.05,
+      0.12974867555419048,
+      1.6325931002170785e-10,
+      0.038987016488919626,
+      0.0897758841020271
+    ],
+    "vent_response_identified": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "feature_pressure_scale_psi": [
+      8.464637376694572,
+      9.100946893154973,
+      8.814504400714487,
+      8.924631660688,
+      9.143043647812135,
+      8.32283333222872,
+      10.90189197642273,
+      8.287665835382501
+    ],
+    "deformation_tau_rise_s": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "deformation_tau_fall_s": [
+      1.5926136331831935,
+      1.5926136331831935,
+      1.5926136331831935,
+      1.5926136331831935,
+      1.5926136331831935,
+      0.8691707022153141,
+      0.8691707022153141,
+      0.8691707022153141
+    ],
+    "creep_tau_s": 30.000000000000004,
+    "initial_relaxation_tau_s": 1.7775891943931728,
+    "mount_contexts_m": [
+      [
+        -0.08509401746647324,
+        0.02882057150703379,
+        -0.12486560513031514
+      ],
+      [
+        -0.1766674797658848,
+        0.12971608392918973,
+        -0.1080258773468412
+      ],
+      [
+        -0.16514049555905577,
+        -0.0599968578363316,
+        -0.11879036037847608
+      ]
+    ],
+    "mount_context_radius_m": 0.03,
+    "context_rest_pose": [
+      [
+        0.07100138066156059,
+        -0.005157700206985022,
+        -0.29799134637508584,
+        -0.04065513156427713,
+        -0.005174225789535418,
+        -0.32932448449689905
+      ],
+      [
+        0.05042427391374442,
+        -0.04443548424137822,
+        -0.3243297923242114,
+        0.1270152830502393,
+        -0.01247426478621322,
+        0.008558666063650518
+      ],
+      [
+        0.03142476576577574,
+        -0.016039714259684413,
+        -0.30633536673759615,
+        0.06255540003415082,
+        -0.032374608312502946,
+        -0.0020652171200898142
+      ]
+    ],
+    "default_context": 2,
+    "fallback_calibration": {
+      "schema_version": 1,
+      "regulators": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "B",
+        "C",
+        "D"
+      ],
+      "model": "identified six-mode tip-pose response; native mass-spring dynamics; estimated interior backbone",
+      "calibration_date": "2026-11-19",
+      "timestep_s": 0.005,
+      "command_max_psi": 10.0,
+      "pressure_zero_psi": [
+        0.0638,
+        0.7247,
+        0.04035,
+        0.3328,
+        0.7767,
+        0.83815,
+        0.8371999999999999,
+        0.0701
+      ],
+      "pressure_gain": [
+        0.8464637376694573,
+        0.9100946893154972,
+        0.8814504400714487,
+        0.8924631660688,
+        0.9143043647812135,
+        0.8322833332228721,
+        1.090189197642273,
+        0.8287665835382501
+      ],
+      "pressure_delay_s": [
+        0.36512214271980953,
+        0.6601071620111154,
+        0.7904207658164151,
+        0.7389993756315448,
+        0.5860801780763074,
+        0.9681962897215894,
+        1.331284227141594,
+        1.2255445855551796
+      ],
+      "pressure_tau_fill_s": [
+        0.1797589878192381,
+        0.22055523943308997,
+        0.2169885565422086,
+        0.31154044901819766,
+        0.2228169322207553,
+        1.5061806996924774,
+        1.0807525483600586,
+        0.9283850731282955
+      ],
+      "pressure_tau_vent_s": [
+        0.1797589878192381,
+        0.22055523943308997,
+        0.2169885565422086,
+        0.31154044901819766,
+        0.2228169322207553,
+        1.5061806996924774,
+        1.0807525483600586,
+        0.9283850731282955
+      ],
+      "pressure_power": [
+        0.3500000020268944,
+        0.3500000020268944,
+        0.3500000020268944,
+        0.3500000020268944,
+        0.3500000020268944,
+        0.8005897492903443,
+        0.7011446723026056,
+        0.3773245972655794
+      ],
+      "pressure_softening_psi": 0.15,
+      "pressure_deadband_psi": 0.1,
+      "modal_omega_rad_s": 30.000000000000004,
+      "compliance": [
+        [
+          0.001094895786113213,
+          -0.0053790431857419,
+          -0.0017421465373986043,
+          -0.03274693919210918,
+          0.015620341510269161,
+          -0.007182827686748443
+        ],
+        [
+          -0.0018775280942813755,
+          -0.006610070040044924,
+          -0.001988632339700312,
+          -0.048856280448742864,
+          0.006389322777329935,
+          0.0038424943611321967
+        ],
+        [
+          -0.0011925359508670299,
+          -0.003963780208617941,
+          -0.0011747754834250015,
+          -0.032511921520721014,
+          0.008221799180571617,
+          -0.00021146701971448453
+        ],
+        [
+          0.0007679826699477526,
+          -0.0002683052175492034,
+          -0.0016946110615526384,
+          -0.007362188451067438,
+          -0.011913453854441326,
+          0.002077139498839441
+        ],
+        [
+          -0.002175097999087978,
+          -0.00198364625309847,
+          -0.0003510497876278622,
+          -0.01599588131685693,
+          0.008097708985852395,
+          0.0011551795744476638
+        ],
+        [
+          0.006705780807392386,
+          0.000609305787383132,
+          -0.0032221442615641333,
+          0.0008549598362727262,
+          -0.05346441994665606,
+          0.0034358871585989112
+        ],
+        [
+          0.0002450157558521949,
+          0.009270216195216837,
+          -0.004574695173099371,
+          0.0778284628248347,
+          0.00327588591497594,
+          0.0007398744276198325
+        ],
+        [
+          -0.020716355862335483,
+          -0.002653889765365015,
+          -0.006450667029261779,
+          0.0005460778504058104,
+          0.15926172335940753,
+          -0.013433175959373407
+        ]
+      ],
+      "rest_tip_m": [
+        0.0709548591560892,
+        -0.008160553800790572,
+        -0.2992686489519012
+      ],
+      "source": {
+        "training": [
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.046074,
+              10.046074
+            ],
+            "base_to_tip_distance_m": 0.3087904666160798,
+            "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043984,
+              10.043984
+            ],
+            "base_to_tip_distance_m": 0.3282816336314592,
+            "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.04367,
+              10.04367
+            ],
+            "base_to_tip_distance_m": 0.332885244351141,
+            "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.045919,
+              10.045919
+            ],
+            "base_to_tip_distance_m": 0.31705004100505974,
+            "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048558,
+              10.048558
+            ],
+            "base_to_tip_distance_m": 0.3104081933775347,
+            "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044708,
+              10.044708
+            ],
+            "base_to_tip_distance_m": 0.3284805130101828,
+            "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.078928,
+              10.078928
+            ],
+            "base_to_tip_distance_m": 0.33387154944022296,
+            "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043578,
+              10.043578
+            ],
+            "base_to_tip_distance_m": 0.3176670856019888,
+            "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048636,
+              10.048636
+            ],
+            "base_to_tip_distance_m": 0.3107362339030377,
+            "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.047234,
+              10.047234
+            ],
+            "base_to_tip_distance_m": 0.3287438264625111,
+            "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.079615,
+              10.079615
+            ],
+            "base_to_tip_distance_m": 0.3339941515661711,
+            "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.075306,
+              10.075306
+            ],
+            "base_to_tip_distance_m": 0.318272024346017,
+            "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+          }
+        ],
+        "validation": "Run-02 single-actuator stages and all complete combined-actuation holdout trials",
+        "coordinate_frame": "RB003 minus RB002, rotated by baseline RB001 quaternion, then proper Y-up to Z-up rotation",
+        "fit_script_sha256": "371c080549776d08e1ab3fb8b538a65d34044faf1890d300c8c1e95f95ecd1a6"
+      },
+      "fit": {
+        "success": true,
+        "objective_mse_mm2_per_axis": 2.172998152696273,
+        "translation_first": true,
+        "orientation_fitted_after_pressure_features": true,
+        "modal_omega_bounds_rad_s": [
+          0.5,
+          30.0
+        ],
+        "pressure_power_bounds": [
+          0.35,
+          1.5
+        ]
+      },
+      "limitations": [
+        "Eight active regulators; do not substitute for historical sealed-A PRC plumbing.",
+        "Actuator calibration covers zero and 10 psi commands; intermediate setpoints are interpolations.",
+        "November training stages have no exhaust recovery interval; vent tau equals fill tau as an explicit unvalidated assumption.",
+        "Combined-actuator coupling and exhaust hysteresis are not identifiable from single-actuator training alone.",
+        "Native modes predict tip pose. Displayed backbone is interpolated, not a calibrated FEM strain/contact solution.",
+        "Modal mass normalisation and stiffness are effective response parameters, not identified material properties."
+      ]
+    }
+  },
+  "calibration_sha256": "dceee79d42ba4f2be800adc97bc570057495d34bd8207247a00f0bc67af34074",
+  "runtime": {
+    "python": "3.12.5",
+    "numpy": "2.5.3"
+  },
+  "native_agreement": {
+    "command": {
+      "max_tip_difference_mm": 0.5022749440731799,
+      "max_rotation_vector_difference_deg": 0.1960891524366603
+    },
+    "measured": {
+      "max_tip_difference_mm": 0.4061531796048766,
+      "max_rotation_vector_difference_deg": 0.13159805801308017
+    }
+  },
+  "cross_validation": {
+    "folds": {
+      "Run-01": {
+        "aggregate": {
+          "command": {
+            "combined_reserved": {
+              "trials": 3,
+              "samples": 2391,
+              "tip_rmse_3d_mm": 9.001936626613327,
+              "orientation_rmse_deg": 3.490386236530491,
+              "pressure_rmse_psi": 0.26286731789662293
+            }
+          }
+        },
+        "trials": [
+          {
+            "model": "Run-01",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 15.223304864218703,
+              "tip_rmse_xyz_mm": [
+                6.668805308715226,
+                8.492462452158348,
+                10.7309891548765
+              ],
+              "tip_p95_error_mm": 35.97160771064017,
+              "tip_max_error_mm": 37.29076052062294,
+              "orientation_rmse_deg": 5.915758031386284,
+              "pressure_rmse_psi": 0.41130050848265937
+            },
+            "setup_supported": false,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 29.521670370291993,
+                "tip_rmse_xyz_mm": [
+                  13.267548626226779,
+                  16.69707193970955,
+                  20.413450554549765
+                ],
+                "tip_p95_error_mm": 37.127250423661366,
+                "tip_max_error_mm": 37.29076052062294,
+                "orientation_rmse_deg": 10.299380417260645,
+                "pressure_rmse_psi": 0.7834846602328942
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 4.806449070588097,
+                "tip_rmse_xyz_mm": [
+                  1.2529463313403917,
+                  2.1730062367293534,
+                  4.100014884616051
+                ],
+                "tip_p95_error_mm": 10.158269558794352,
+                "tip_max_error_mm": 22.601687617487897,
+                "orientation_rmse_deg": 3.437298459739709,
+                "pressure_rmse_psi": 0.1553951143767564
+              }
+            }
+          },
+          {
+            "model": "Run-01",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 2.7363667100309033,
+              "tip_rmse_xyz_mm": [
+                1.4798791552799222,
+                1.7539936510311638,
+                1.490357919989592
+              ],
+              "tip_p95_error_mm": 3.3919327063881988,
+              "tip_max_error_mm": 19.959796075360902,
+              "orientation_rmse_deg": 0.9837458338903502,
+              "pressure_rmse_psi": 0.1483743161577203
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 2.453917512955563,
+                "tip_rmse_xyz_mm": [
+                  1.1393526269306997,
+                  1.325530578540031,
+                  1.722369135014751
+                ],
+                "tip_p95_error_mm": 3.98127260894891,
+                "tip_max_error_mm": 4.219786609788785,
+                "orientation_rmse_deg": 0.876320875825503,
+                "pressure_rmse_psi": 0.11368484094189196
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 2.822374273880851,
+                "tip_rmse_xyz_mm": [
+                  1.5750928136707998,
+                  1.872645438274727,
+                  1.4064416918933829
+                ],
+                "tip_p95_error_mm": 2.7422678123297817,
+                "tip_max_error_mm": 19.959796075360902,
+                "orientation_rmse_deg": 1.016327212389198,
+                "pressure_rmse_psi": 0.1580494336165527
+              }
+            }
+          },
+          {
+            "model": "Run-01",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 1.9666914674085085,
+              "tip_rmse_xyz_mm": [
+                1.3720319678198478,
+                0.9554578174740835,
+                1.0356176737993077
+              ],
+              "tip_p95_error_mm": 3.3356246514037253,
+              "tip_max_error_mm": 7.5758882701306955,
+              "orientation_rmse_deg": 0.7644862908362126,
+              "pressure_rmse_psi": 0.12694343024011678
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 2.637494512123841,
+                "tip_rmse_xyz_mm": [
+                  1.9633926694342647,
+                  0.8911172282475157,
+                  1.5190051391011277
+                ],
+                "tip_p95_error_mm": 4.238175189771407,
+                "tip_max_error_mm": 4.59222186634627,
+                "orientation_rmse_deg": 0.7704112291352181,
+                "pressure_rmse_psi": 0.10734045549919737
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 1.6913436679674232,
+                "tip_rmse_xyz_mm": [
+                  1.1131997693637652,
+                  0.97552357256359,
+                  0.8184029789991767
+                ],
+                "tip_p95_error_mm": 2.3104302547127262,
+                "tip_max_error_mm": 7.5758882701306955,
+                "orientation_rmse_deg": 0.7625440765602388,
+                "pressure_rmse_psi": 0.13271174583891074
+              }
+            }
+          }
+        ]
+      },
+      "Run-02": {
+        "aggregate": {
+          "command": {
+            "combined_reserved": {
+              "trials": 3,
+              "samples": 2374,
+              "tip_rmse_3d_mm": 2.6251142652570967,
+              "orientation_rmse_deg": 0.900119182629015,
+              "pressure_rmse_psi": 0.13164070638437675
+            }
+          }
+        },
+        "trials": [
+          {
+            "model": "Run-02",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 780,
+              "tip_rmse_3d_mm": 2.856228718590789,
+              "tip_rmse_xyz_mm": [
+                1.5396124292864493,
+                1.7193361582978857,
+                1.682711869352246
+              ],
+              "tip_p95_error_mm": 4.983738964286167,
+              "tip_max_error_mm": 14.388708347946567,
+              "orientation_rmse_deg": 0.9141636053468534,
+              "pressure_rmse_psi": 0.15103959833226696
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 3.6939223387523104,
+                "tip_rmse_xyz_mm": [
+                  2.532115407149361,
+                  2.3692044574512905,
+                  1.2729194980057064
+                ],
+                "tip_p95_error_mm": 5.020322142369874,
+                "tip_max_error_mm": 5.211806806339749,
+                "orientation_rmse_deg": 1.1796466477812504,
+                "pressure_rmse_psi": 0.09020270177967842
+              },
+              "hold_target": {
+                "samples": 584,
+                "tip_rmse_3d_mm": 2.513266493351528,
+                "tip_rmse_xyz_mm": [
+                  1.007031583211789,
+                  1.4367949077693143,
+                  1.7994488739682526
+                ],
+                "tip_p95_error_mm": 3.0592962927766774,
+                "tip_max_error_mm": 14.388708347946567,
+                "orientation_rmse_deg": 0.8056895264985984,
+                "pressure_rmse_psi": 0.1665491290499083
+              }
+            }
+          },
+          {
+            "model": "Run-02",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 2.7082338596259055,
+              "tip_rmse_xyz_mm": [
+                0.8137903789512212,
+                2.070383532245045,
+                1.5445995879059347
+              ],
+              "tip_p95_error_mm": 3.464894536556762,
+              "tip_max_error_mm": 22.814126602049658,
+              "orientation_rmse_deg": 1.0440219874519343,
+              "pressure_rmse_psi": 0.12969840895045706
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 2.5085660823994886,
+                "tip_rmse_xyz_mm": [
+                  0.8283540244985007,
+                  1.543064124179445,
+                  1.796019629216947
+                ],
+                "tip_p95_error_mm": 3.8925017350950446,
+                "tip_max_error_mm": 4.142800000429393,
+                "orientation_rmse_deg": 0.9504479356015642,
+                "pressure_rmse_psi": 0.11904505947917393
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 2.770239925465393,
+                "tip_rmse_xyz_mm": [
+                  0.8089841454849719,
+                  2.215377253609032,
+                  1.453230030376526
+                ],
+                "tip_p95_error_mm": 1.7516162554896866,
+                "tip_max_error_mm": 22.814126602049658,
+                "orientation_rmse_deg": 1.0727751282500373,
+                "pressure_rmse_psi": 0.1329882988299539
+              }
+            }
+          },
+          {
+            "model": "Run-02",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 2.2821311944940965,
+              "tip_rmse_xyz_mm": [
+                1.2164459944577126,
+                0.849166394205057,
+                1.734156384644597
+              ],
+              "tip_p95_error_mm": 3.6409572158808836,
+              "tip_max_error_mm": 10.956433341162004,
+              "orientation_rmse_deg": 0.7109923495313196,
+              "pressure_rmse_psi": 0.1116698531791372
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 3.0243583066480095,
+                "tip_rmse_xyz_mm": [
+                  2.0124571205798203,
+                  1.1456009372742189,
+                  1.9453426426557425
+                ],
+                "tip_p95_error_mm": 3.6550833949157813,
+                "tip_max_error_mm": 3.6947812038956505,
+                "orientation_rmse_deg": 0.9549090168758028,
+                "pressure_rmse_psi": 0.08539135458321717
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 1.9808199288926183,
+                "tip_rmse_xyz_mm": [
+                  0.800952703923851,
+                  0.726801972992996,
+                  1.659482223113196
+                ],
+                "tip_p95_error_mm": 3.443652540019671,
+                "tip_max_error_mm": 10.956433341162004,
+                "orientation_rmse_deg": 0.6107314363980187,
+                "pressure_rmse_psi": 0.11899149471941414
+              }
+            }
+          }
+        ]
+      },
+      "Run-03": {
+        "aggregate": {
+          "command": {
+            "combined_reserved": {
+              "trials": 3,
+              "samples": 2391,
+              "tip_rmse_3d_mm": 3.2359800547413218,
+              "orientation_rmse_deg": 1.1647343602354228,
+              "pressure_rmse_psi": 0.11801567406599309
+            }
+          }
+        },
+        "trials": [
+          {
+            "model": "Run-03",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 4.119386930326653,
+              "tip_rmse_xyz_mm": [
+                2.39662383363666,
+                2.8553729103330374,
+                1.7528229872770957
+              ],
+              "tip_p95_error_mm": 7.482588270706097,
+              "tip_max_error_mm": 24.610458977350685,
+              "orientation_rmse_deg": 1.4054871840916345,
+              "pressure_rmse_psi": 0.12604329184223112
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 5.191596789525886,
+                "tip_rmse_xyz_mm": [
+                  3.1786866919876773,
+                  3.5076385784032142,
+                  2.1319239532622647
+                ],
+                "tip_p95_error_mm": 7.536107677348356,
+                "tip_max_error_mm": 7.698500710054985,
+                "orientation_rmse_deg": 1.8945381566026973,
+                "pressure_rmse_psi": 0.07743143925112819
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 3.7031816520618204,
+                "tip_rmse_xyz_mm": [
+                  2.0789010607063196,
+                  2.607608391803083,
+                  1.6100009947076392
+                ],
+                "tip_p95_error_mm": 3.9036019017546044,
+                "tip_max_error_mm": 24.610458977350685,
+                "orientation_rmse_deg": 1.2037734148301207,
+                "pressure_rmse_psi": 0.13824864476095797
+              }
+            }
+          },
+          {
+            "model": "Run-03",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 2.974984176889672,
+              "tip_rmse_xyz_mm": [
+                1.1773350570305443,
+                2.206699758484158,
+                1.6108659758455266
+              ],
+              "tip_p95_error_mm": 3.7245381510310795,
+              "tip_max_error_mm": 23.12174932534558,
+              "orientation_rmse_deg": 1.1387442909082286,
+              "pressure_rmse_psi": 0.11683976572253368
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 2.8976220695877783,
+                "tip_rmse_xyz_mm": [
+                  1.3698276827819382,
+                  1.7447790023784866,
+                  1.8642778791010628
+                ],
+                "tip_p95_error_mm": 4.052562152901641,
+                "tip_max_error_mm": 4.405847317448239,
+                "orientation_rmse_deg": 1.050056621823598,
+                "pressure_rmse_psi": 0.08456154412115521
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 2.999782358338607,
+                "tip_rmse_xyz_mm": [
+                  1.1073465542522916,
+                  2.3376883035877594,
+                  1.5191086865178847
+                ],
+                "tip_p95_error_mm": 2.3816532231803964,
+                "tip_max_error_mm": 23.12174932534558,
+                "orientation_rmse_deg": 1.1662098730086858,
+                "pressure_rmse_psi": 0.12558509826643557
+              }
+            }
+          },
+          {
+            "model": "Run-03",
+            "engine": "mujoco",
+            "mode": "command",
+            "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+            "group": "combined_reserved",
+            "metrics": {
+              "samples": 797,
+              "tip_rmse_3d_mm": 2.3653374409502304,
+              "tip_rmse_xyz_mm": [
+                1.405541588336198,
+                1.0787000246542044,
+                1.5670610421516336
+              ],
+              "tip_p95_error_mm": 4.15567172548438,
+              "tip_max_error_mm": 9.827864261169307,
+              "orientation_rmse_deg": 0.8931324677880333,
+              "pressure_rmse_psi": 0.1106555724002625
+            },
+            "setup_supported": true,
+            "phases": {
+              "exhaust": {
+                "samples": 196,
+                "tip_rmse_3d_mm": 3.4045115535618247,
+                "tip_rmse_xyz_mm": [
+                  2.3345261992274238,
+                  1.691549923863296,
+                  1.8108962417915564
+                ],
+                "tip_p95_error_mm": 4.195935107457157,
+                "tip_max_error_mm": 4.345781403070661,
+                "orientation_rmse_deg": 1.3093754453650581,
+                "pressure_rmse_psi": 0.08852364653197406
+              },
+              "hold_target": {
+                "samples": 601,
+                "tip_rmse_3d_mm": 1.9077281817259792,
+                "tip_rmse_xyz_mm": [
+                  0.9178472780210424,
+                  0.7809731428023442,
+                  1.4788725907941853
+                ],
+                "tip_p95_error_mm": 3.0236562162541345,
+                "tip_max_error_mm": 9.827864261169307,
+                "orientation_rmse_deg": 0.7061890316962889,
+                "pressure_rmse_psi": 0.1169712704206178
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pooled": {
+      "trials": 9,
+      "samples": 7156,
+      "tip_rmse_3d_mm": 5.732431077617172,
+      "orientation_rmse_deg": 2.189210802195103,
+      "pressure_rmse_psi": 0.18300374042397902
+    },
+    "supported_setups": {
+      "trials": 8,
+      "samples": 6359,
+      "tip_rmse_3d_mm": 2.8166065669526397,
+      "orientation_rmse_deg": 1.0035472640296865,
+      "pressure_rmse_psi": 0.12839513968093763
+    },
+    "unsupported_setups": {
+      "trials": 1,
+      "samples": 797,
+      "tip_rmse_3d_mm": 15.223304864218703,
+      "orientation_rmse_deg": 5.915758031386284,
+      "pressure_rmse_psi": 0.41130050848265937
+    }
+  },
+  "artifact_status": "Historical development comparison; superseded by calibration-only data roles. Not independent physical validation.",
+  "current_data_role": "calibration_only",
+  "current_independent_robot_test_runs": 0
+}

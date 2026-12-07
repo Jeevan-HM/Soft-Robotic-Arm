@@ -1,0 +1,35 @@
+{
+  "action": "demo",
+  "training_seed": 20261113,
+  "validation_seed_offset": 10000,
+  "test_seed": 20281113,
+  "reference": "multisine",
+  "metrics": {
+    "CEM policy": {
+      "cost": 0.23191698770986283,
+      "rmse_mm": 0.20116826455818937,
+      "max_error_mm": 2.039554199766636,
+      "slew_rms_psi_s": 4.795410868014199,
+      "effort_rms_psi": 0.9322242739860863,
+      "saturation": 0.00625
+    },
+    "Initial policy": {
+      "cost": 0.36912436891716366,
+      "rmse_mm": 0.34375337570831477,
+      "max_error_mm": 2.0545624466718517,
+      "slew_rms_psi_s": 1.8666551149578814,
+      "effort_rms_psi": 0.9000404214564828,
+      "saturation": 0.00175
+    },
+    "Neutral pressure": {
+      "cost": 3.9307206618940045,
+      "rmse_mm": 3.9307206618940045,
+      "max_error_mm": 6.094785016376479,
+      "slew_rms_psi_s": 0.0,
+      "effort_rms_psi": 0.0,
+      "saturation": 0.0
+    }
+  },
+  "history": [],
+  "test_references_used_for_selection": false
+}

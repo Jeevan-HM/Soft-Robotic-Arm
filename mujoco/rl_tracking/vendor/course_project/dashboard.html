@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live controller training</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #18242f; background: #f5f7fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1100px; margin: 0 auto; padding: 30px 24px 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h1 { font-size: 26px; font-weight: 650; margin: 0; letter-spacing: -.4px; }
+    #status { font-size: 13px; padding: 7px 11px; border-radius: 20px; background: #e8edf3; color: #465365; }
+    #status[data-status="training"] { background: #e0f0e9; color: #165b3a; }
+    #status[data-status="finished"] { background: #e1edfb; color: #1d5394; }
+    .context { font-size: 14px; color: #586878; margin: 10px 0 22px; line-height: 1.5; }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .metric, .chart { background: #fff; border: 1px solid #e0e6ed; border-radius: 12px; }
+    .metric { padding: 14px 16px; min-width: 0; }
+    .metric-label { display: block; color: #617181; font-size: 12px; margin-bottom: 6px; }
+    .metric-value { font-size: 21px; font-weight: 620; overflow-wrap: anywhere; }
+    #phase { font-size: 16px; }
+    .charts { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .chart { padding: 17px 18px 12px; min-width: 0; }
+    .chart-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    h2 { font-size: 16px; font-weight: 620; margin: 0; }
+    .legend { display: flex; gap: 15px; font-size: 12px; color: #5a6978; }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .swatch { display: inline-block; width: 20px; height: 0; border-top: 2px solid #2666bd; }
+    .swatch.target { border-top: 2px dashed #364152; }
+    canvas { display: block; width: 100%; height: 255px; margin-top: 10px; }
+    .axis-label { text-align: center; color: #617181; font-size: 12px; margin-top: -4px; }
+    .note { color: #697887; font-size: 12px; line-height: 1.5; margin: 11px 0 0; }
+    #message { font-size: 13px; line-height: 1.5; color: #5e6d7c; margin: 15px 2px 0; min-height: 20px; }
+    @media (max-width: 600px) {
+      main { padding: 21px 12px 18px; }
+      h1 { font-size: 22px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .metric { padding: 12px; }
+      .metric-value { font-size: 19px; }
+      #phase { font-size: 14px; }
+      .chart { padding: 14px 10px 11px; }
+      canvas { height: 225px; }
+      .context { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Controller training</h1><span id="status" data-status="waiting" role="status">Waiting for training</span></header>
+    <p class="context">Training with exploration — not held-out evaluation. Refreshes every second.</p>
+    <section class="metrics" aria-label="Training statistics">
+      <div class="metric"><span class="metric-label">Training steps</span><span class="metric-value" id="steps">—</span></div>
+      <div class="metric"><span class="metric-label">Episode</span><span class="metric-value" id="episode">—</span></div>
+      <div class="metric"><span class="metric-label">Episode tracking RMSE</span><span class="metric-value" id="rmse">—</span></div>
+      <div class="metric"><span class="metric-label">Action source</span><span class="metric-value" id="phase">—</span></div>
+    </section>
+    <section class="charts" aria-label="Live training charts">
+      <article class="chart">
+        <div class="chart-heading"><h2>Current episode · bend angle (°)</h2><div class="legend"><span><i class="swatch target"></i>Target</span><span><i class="swatch"></i>Actual</span></div></div>
+        <canvas id="tracking" role="img" aria-label="Target and actual bend angle versus simulated time"></canvas>
+        <div class="axis-label">Simulated time (seconds)</div>
+        <p class="note">Shows up to the latest 30 simulated seconds. RMSE uses all samples in this episode, not just the visible trace.</p>
+      </article>
+      <article class="chart">
+        <div class="chart-heading"><h2>Episode reward per control step</h2></div>
+        <canvas id="rewards" role="img" aria-label="Episode reward per control step versus total training steps"></canvas>
+        <div class="axis-label">Total training steps</div>
+        <p class="note">Each point is one episode. Higher reward is better; it does not replace a held-out tracking test. A hollow point marks a shortened final episode.</p>
+      </article>
+    </section>
+    <p id="message" role="status">Start training with the same progress folder. This page will update automatically.</p>
+  </main>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const number = new Intl.NumberFormat(undefined, {maximumFractionDigits: 0});
+    let state = null;
+    let timer = null;
+    let stopped = false;
+
+    function tickLabel(value) {
+      const magnitude = Math.abs(value);
+      if (magnitude >= 1000000) return (value / 1000000).toFixed(1).replace(/\.0$/, "") + "m";
+      if (magnitude >= 10000) return (value / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+      return value.toFixed(magnitude < 1 ? 3 : magnitude < 10 ? 1 : 0).replace(/\.?0+$/, (match) => match.startsWith(".") ? "" : match);
+    }
+
+    function drawChart(canvas, series, emptyLabel) {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const width = rect.width, height = rect.height;
+      const pad = {left: 54, right: 15, top: 16, bottom: 35};
+      const plotWidth = width - pad.left - pad.right;
+      const plotHeight = height - pad.top - pad.bottom;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = "11px -apple-system, BlinkMacSystemFont, sans-serif";
+      const points = series.flatMap((line) => line.points);
+      if (!points.length) {
+        ctx.fillStyle = "#738191";
+        ctx.textAlign = "center";
+        ctx.fillText(emptyLabel, width / 2, height / 2);
+        return;
+      }
+      let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+      for (const point of points) {
+        xmin = Math.min(xmin, point.x); xmax = Math.max(xmax, point.x);
+        ymin = Math.min(ymin, point.y); ymax = Math.max(ymax, point.y);
+      }
+      if (xmin === xmax) { xmin = Math.max(0, xmin - 1); xmax += 1; }
+      const ypad = Math.max((ymax - ymin) * .12, Math.abs(ymax) * .02, .001);
+      ymin -= ypad; ymax += ypad;
+      const x = (v) => pad.left + (v - xmin) / (xmax - xmin) * plotWidth;
+      const y = (v) => pad.top + (ymax - v) / (ymax - ymin) * plotHeight;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let i = 0; i <= 4; i++) {
+        const value = ymin + (ymax - ymin) * i / 4;
+        const row = y(value);
+        ctx.strokeStyle = "#e8edf2";
+        ctx.beginPath(); ctx.moveTo(pad.left, row); ctx.lineTo(width - pad.right, row); ctx.stroke();
+        ctx.fillStyle = "#697887";
+        ctx.fillText(tickLabel(value), pad.left - 9, row);
+      }
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (let i = 0; i <= 4; i++) {
+        const value = xmin + (xmax - xmin) * i / 4;
+        ctx.fillText(tickLabel(value), x(value), height - pad.bottom + 11);
+      }
+      ctx.save();
+      ctx.beginPath(); ctx.rect(pad.left - 5, pad.top - 5, plotWidth + 10, plotHeight + 10); ctx.clip();
+      for (const line of series) {
+        ctx.strokeStyle = line.color;
+        ctx.lineWidth = 2;
+        ctx.setLineDash(line.dashed ? [6, 4] : []);
+        ctx.beginPath();
+        line.points.forEach((point, i) => i ? ctx.lineTo(x(point.x), y(point.y)) : ctx.moveTo(x(point.x), y(point.y)));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (line.markers || line.points.length === 1) {
+          for (const point of line.points) {
+            ctx.beginPath(); ctx.arc(x(point.x), y(point.y), 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = point.partial ? "#fff" : line.color;
+            ctx.fill(); ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function render() {
+      const current = state || {status: "waiting", tracking: [], episodes: []};
+      const status = ["waiting", "training", "finished"].includes(current.status) ? current.status : "waiting";
+      $("status").dataset.status = status;
+      $("status").textContent = {waiting: "Waiting for training", training: "Training", finished: "Training finished"}[status];
+      $("steps").textContent = status === "waiting" ? "—" : number.format(current.step || 0) + (current.total_steps ? " / " + number.format(current.total_steps) : "");
+      $("episode").textContent = current.episode > 0 ? number.format(current.episode) : "—";
+      $("rmse").textContent = Number.isFinite(current.episode_rmse_deg) ? current.episode_rmse_deg.toFixed(2) + "°" : "—";
+      const algorithm = current.algorithm === "ppo" ? "PPO" : "SAC";
+      $("phase").textContent = status === "waiting" ? "—" : ({"random exploration": "Random actions", "policy exploration": algorithm + " + exploration"}[current.phase] || "Exploration");
+      const tracking = (Array.isArray(current.tracking) ? current.tracking : []).filter((p) => p && Number.isFinite(p.time_s) && Number.isFinite(p.target_deg) && Number.isFinite(p.actual_deg));
+      drawChart($("tracking"), [
+        {color: "#364152", dashed: true, points: tracking.map((p) => ({x: p.time_s, y: p.target_deg}))},
+        {color: "#2666bd", points: tracking.map((p) => ({x: p.time_s, y: p.actual_deg}))}
+      ], "Waiting for angle samples…");
+      const episodes = (Array.isArray(current.episodes) ? current.episodes : []).filter((p) => p && Number.isFinite(p.step) && Number.isFinite(p.return) && Number.isFinite(p.length) && p.length > 0);
+      drawChart($("rewards"), [{color: "#278365", markers: true, points: episodes.map((p) => ({x: p.step, y: p.return / p.length, partial: p.partial === true}))}], "Waiting for a completed episode…");
+      const age = Number.isFinite(current.updated_at) ? Math.max(0, Date.now() / 1000 - current.updated_at) : 0;
+      $("message").textContent = current.error || (status === "finished" ? "Training finished. The final training trace remains visible here." : status === "waiting" ? "Start training with the same progress folder. This page will update automatically." : age > 15 ? "No recent update — last snapshot " + Math.floor(age) + " seconds ago. Training may be busy or stopped." : "Watching the current training episode. Lower tracking RMSE is better.");
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch("/api/state", {cache: "no-store"});
+        if (!response.ok) throw new Error("Viewer unavailable");
+        const next = await response.json();
+        if (!next || next.schema_version !== 1) throw new Error("Unsupported progress data");
+        state = next;
+        render();
+      } catch (_) {
+        $("status").textContent = "Reconnecting…";
+        $("status").dataset.status = "waiting";
+        $("message").textContent = "Viewer connection lost. Keep the dashboard command running; this page will reconnect automatically.";
+      } finally {
+        if (!stopped) timer = setTimeout(refresh, 1000);
+      }
+    }
+    window.addEventListener("resize", render);
+    window.addEventListener("beforeunload", () => { stopped = true; clearTimeout(timer); });
+    render();
+    refresh();
+  </script>
+</body>
+</html>

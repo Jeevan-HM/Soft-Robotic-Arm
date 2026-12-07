@@ -122,7 +122,15 @@ def main():
     if target.exists() and not args.force:
         sys.exit(f"{target} exists: the test set is meant to be used once (--force to rerun).")
     pid = json.loads((HERE.parent/"results"/"study"/"phase2.json").read_text())
-    if (run/"stage2.json").exists():
+    info = json.loads((run/"stage2.json").read_text()) if (run/"stage2.json").exists() else {}
+    if info.get("no_delay"):
+        learned = {
+            "RL no-delay (residual)": {"type": "npz", "path": str(run/"rl_policy.npz"),
+                                       "residual": True},
+            "RL stage 2 (residual)": {"type": "npz", "residual": True,
+                                      "path": str(HERE/"runs"/"stage2"/"rl_policy.npz")},
+            "RL stage 1 (PPO)": {"type": "npz", "path": args.stage1}}
+    elif info:
         learned = {
             "RL stage 2 (residual)": {"type": "npz", "path": str(run/"rl_policy.npz"),
                                       "residual": True},
@@ -134,6 +142,7 @@ def main():
         **learned,
         "CEM (submitted)": {"type": "design", "design": study_lib.design(CEM_GAINS)},
         "PID+FF": {"type": "design", "design": pid["searches"]["pidff_s20261113"]["design"]},
+        "PID": {"type": "design", "design": pid["searches"]["pid_s20261113"]["design"]},
     }
     conditions = test_conditions()
     if args.smoke:

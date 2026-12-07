@@ -21,4 +21,10 @@ wheels/
 .DS_Store
 
 # SOFA framework (installed from GitHub, not tracked)
-soft-arm/SOFA/
+soft-arm-sofa/SOFA/
+
+# Build scratch and local backups (not source)
+node_modules/
+.codex-ppt-build/
+**/.build/
+.backup_*.tar.gz

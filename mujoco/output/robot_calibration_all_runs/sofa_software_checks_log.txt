@@ -1,0 +1,27 @@
+.---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.GL.Component.Rendering3D.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.Visual.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.Setting.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.AnimationLoop.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.ODESolver.Backward.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.LinearSolver.Iterative.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.StateContainer.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.Mass.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.SolidMechanics.Spring.dylib
+[INFO]    [PluginManager] Loaded plugin: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA/lib/libSofa.Component.MechanicalLoad.dylib
+[WARNING] [CGLinearSolver(CGLinearSolver)] denominator threshold reached at first iteration of CG  
+Check the 'threshold' data field, you might decrease it
+..[WARNING] [CGLinearSolver(CGLinearSolver)] denominator threshold reached at first iteration of CG  
+Check the 'threshold' data field, you might decrease it
+.
+----------------------------------------------------------------------
+Ran 4 tests in 2.296s
+
+OK
+[INFO]    [SofaPython3.Simulation] Sofa.Simulation unload()
+[INFO]    [SofaPython3] Clearing Sofa.Core cache...
+[INFO]    [SofaPython3.Core] Sofa.Core unload()
+[INFO]    [SofaPython3.Helper] Sofa.Helper unload()

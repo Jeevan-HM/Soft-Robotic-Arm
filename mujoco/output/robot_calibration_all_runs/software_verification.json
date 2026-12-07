@@ -1,0 +1,98 @@
+{
+  "data_policy": "All supplied current-robot runs are calibration data only; no holdout, repeat cross-validation or independent robot tests.",
+  "dynamic_calibration_runs": 25,
+  "baseline_calibration_runs": 3,
+  "independent_robot_test_runs": 0,
+  "software_checks": {
+    "mujoco": "67 passed in 11.69s",
+    "native_sofa": "4 passed in 2.296s",
+    "inputs": "synthetic numerical inputs and metadata/geometry checks; no real-run predictive test set"
+  },
+  "native_calibration_diagnostic": "calibration_report.py --include-measured, both native engines",
+  "deployed_calibration_sha256": "fc038e1bc30141c05f4c423c6640a7145bf2ceb34f7ec8bbfe9030d9533e845b",
+  "deployed_equals_fitted_candidate_and_reported_model": true,
+  "fit_sources_match_current_scripts": true,
+  "command_fit_converged": true,
+  "calibration_fit": {
+    "Previous model on calibration data": {
+      "all_calibration": {
+        "trials": 25,
+        "samples": 14518,
+        "tip_rmse_3d_mm": 2.5917859294683376,
+        "orientation_rmse_deg": 0.9209476209413421,
+        "pressure_rmse_psi": 0.14338595928172748,
+        "p95_3d_error_mm": 4.111728570425464,
+        "max_3d_error_mm": 24.610458977350685
+      },
+      "single_column_calibration": {
+        "trials": 16,
+        "samples": 7362,
+        "tip_rmse_3d_mm": 2.4319610114752908,
+        "orientation_rmse_deg": 0.839238868708233,
+        "pressure_rmse_psi": 0.15924291608343485
+      },
+      "combined_calibration": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 2.7465228797556493,
+        "orientation_rmse_deg": 0.9980517968799467,
+        "pressure_rmse_psi": 0.12499047117350981
+      }
+    },
+    "MuJoCo": {
+      "all_calibration": {
+        "trials": 25,
+        "samples": 14518,
+        "tip_rmse_3d_mm": 1.35479934850931,
+        "orientation_rmse_deg": 0.5021213968524116,
+        "pressure_rmse_psi": 0.14213523566059755,
+        "p95_3d_error_mm": 2.3551121080921615,
+        "max_3d_error_mm": 10.26791287154728
+      },
+      "single_column_calibration": {
+        "trials": 16,
+        "samples": 7362,
+        "tip_rmse_3d_mm": 1.3797504964212521,
+        "orientation_rmse_deg": 0.3866653513185356,
+        "pressure_rmse_psi": 0.15576912683072663
+      },
+      "combined_calibration": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 1.3286410250122238,
+        "orientation_rmse_deg": 0.5980766713740536,
+        "pressure_rmse_psi": 0.12658557688530356
+      }
+    },
+    "SOFA": {
+      "all_calibration": {
+        "trials": 25,
+        "samples": 14518,
+        "tip_rmse_3d_mm": 1.3564492372741968,
+        "orientation_rmse_deg": 0.5027997080452269,
+        "pressure_rmse_psi": 0.14213523566059755,
+        "p95_3d_error_mm": 2.366717303048754,
+        "max_3d_error_mm": 10.139816939198985
+      },
+      "single_column_calibration": {
+        "trials": 16,
+        "samples": 7362,
+        "tip_rmse_3d_mm": 1.3812387289086732,
+        "orientation_rmse_deg": 0.3892848006335411,
+        "pressure_rmse_psi": 0.15576912683072663
+      },
+      "combined_calibration": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 1.3304641982195606,
+        "orientation_rmse_deg": 0.5974843533039114,
+        "pressure_rmse_psi": 0.12658557688530356
+      }
+    }
+  },
+  "solver_consistency": {
+    "max_tip_difference_mm": 0.2855247404298838,
+    "max_rotation_vector_difference_deg": 0.10070179980624593
+  },
+  "claim_limit": "Fit residuals are not independent physical accuracy or proof of a globally minimal real-to-simulation gap."
+}

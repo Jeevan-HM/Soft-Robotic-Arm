@@ -1,0 +1,51 @@
+\section{Introduction}
+
+In a pneumatic soft arm, a pressure setpoint affects tip motion through two processes. The chamber
+pressure first approaches the setpoint, and the resulting forces and moments deform the arm.
+A tracking controller must account for both processes as the reference moves. Feedback on tip
+motion corrects deviations from the path, and pressure feedback supplies information about whether
+recent commands have taken effect. A transport delay changes the timing of that feedback loop.
+Increasing the feedback bandwidth may improve tracking at small delays while reducing the margin
+available for further delay.
+
+This paper studies horizontal tip tracking for a hanging, four-column soft arm in MuJoCo~\cite{mujoco}.
+Given a time-varying reference $r(t)\in\mathbb{R}^{2}$, the controller computes a planar effort
+at 100\,Hz from the reference and simulated measurements of tip position, tip velocity, and the
+four column-average pressures. The same allocation converts this effort into four pressure
+setpoints in $[0,9]$\,psi for every final planar controller. The reference is known in advance. The learned
+policies use reference preview and recent actions. The controller does not receive the actuator
+delay as an input. The primary objective is to reduce planar tracking error under this pressure constraint.
+Command slew and response to an external push provide measures of command smoothness and
+disturbance rejection.
+
+\subsection{Related work}
+
+Della Santina et al.~\cite{softmodelsurvey} survey model-based control for soft robots, and
+Chen et al.~\cite{softdatasurvey} review data-driven modeling and control. Xavier
+et al.~\cite{pressurefeedback} designed nonlinear feedback for pneumatic pressure tracking
+with on/off valves. Bruder et al.~\cite{koopman} combined physics-based and learned residual
+dynamics in a Koopman model for tip tracking. Sch\"afke et al.~\cite{recurrentnmpc} and Habich
+et al.~\cite{pinnmpc} used recurrent and physics-informed neural models, respectively, for
+nonlinear model predictive control (MPC) of pneumatic soft robots.
+
+Satheeshbabu et al.~\cite{softtrackingrl} used deep deterministic policy gradient for continuum-arm
+path tracking. Yang et al.~\cite{yangservo} trained a reinforcement learning (RL) policy in
+simulation for pneumatic-arm visual servoing. Zhang et al.~\cite{koopmanrl} used a shared Koopman embedding
+to adapt RL policies across soft-robot configurations. In a 2026 preprint, Kaundinya
+et al.~\cite{reducedrl} used proximal policy optimization (PPO)~\cite{ppo} to train a pneumatic
+soft-arm tracking policy on a six-dimensional dynamics model.
+
+We tune the seven baseline gains offline by the cross-entropy method (CEM)~\cite{cem}.
+Pinneri et al.~\cite{icem} developed iCEM for online action planning. We initialize the direct
+policy by dataset aggregation (DAgger)~\cite{dagger} and train it with PPO. Johannink
+et al.~\cite{residual} combine a conventional controller with a learned residual. In a
+soft-arm application, Liang et al.~\cite{liang} trained a PPO policy to make bounded
+pressure corrections around an inverse-kinematic solution.
+
+\subsection{Study design}
+
+We compare PID, PID with feedforward, the CEM-tuned controller and three PPO policies.
+One PPO policy outputs the full action. Two share a residual architecture and are trained for
+different actuator-delay conditions. We score all six controllers on common simulated
+trajectories. Rest-point linearizations estimate small-signal delay margins. Nonlinear
+rollouts compare nominal tracking and responses to delay and disturbances.

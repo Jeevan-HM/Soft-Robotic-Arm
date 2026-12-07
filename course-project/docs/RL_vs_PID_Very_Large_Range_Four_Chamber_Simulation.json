@@ -1,0 +1,167 @@
+{
+  "video": "RL_vs_PID_Very_Large_Range_Four_Chamber_Simulation.mp4",
+  "actual_simulation": true,
+  "plant": "MuJoCo four-active-chamber soft arm",
+  "reference": {
+    "name": "video_unseen_long_random_multisine_seed_31013",
+    "family": "random_multisine",
+    "reference_seed": 31013,
+    "domain_seed": 8421,
+    "frequency_hz": 0.08,
+    "duration_s": 30.0,
+    "randomized": true,
+    "amplitude_scale": 12.0,
+    "ramp_s": 2.0
+  },
+  "reference_manifest": {
+    "family": "random_multisine",
+    "reference_seed": 31013,
+    "duration_s": 30.0,
+    "start_mode": "zero",
+    "axis_envelope_mm": [
+      18.0,
+      30.0,
+      7.199999999999999
+    ],
+    "global_scale_margin": 0.98,
+    "online_reference_projection": false,
+    "frequencies_hz": [
+      [
+        0.16517825438431694,
+        0.05297504202683865,
+        0.0961228919568391,
+        0.17976558642712914,
+        0.04052731436130308
+      ],
+      [
+        0.17537594632168213,
+        0.04456243264366511,
+        0.12583789425492112,
+        0.08408801137131902,
+        0.10247369549719827
+      ],
+      [
+        0.10383008712536104,
+        0.04537801115871911,
+        0.0794756576936625,
+        0.09561550856479846,
+        0.1425988518746199
+      ]
+    ],
+    "phases_rad": [
+      [
+        -0.527204365809965,
+        2.846895394860451,
+        -1.1997531345775618,
+        -1.0817002695382667,
+        3.082308371960765
+      ],
+      [
+        1.7478451072954646,
+        -1.8166540730959877,
+        2.5768961375318837,
+        3.0025771642599515,
+        1.296537198048218
+      ],
+      [
+        -1.31382267967288,
+        -1.1921214425141462,
+        1.5099653794129646,
+        -0.27568362274926167,
+        1.2090911227571488
+      ]
+    ],
+    "weights": [
+      [
+        0.040701488939120956,
+        0.09360197729045011,
+        0.03759788503159069,
+        0.24486663133491188,
+        0.5832320174039263
+      ],
+      [
+        0.10429267968852865,
+        0.6519186705590757,
+        0.09954110795913676,
+        0.06312863560077102,
+        0.08111890619248778
+      ],
+      [
+        0.17721520392527182,
+        0.3523638488259283,
+        0.1472248696803603,
+        0.16613051590441205,
+        0.15706556166402758
+      ]
+    ],
+    "amplitudes_m": [
+      [
+        0.0007179742648860938,
+        0.0016511388794035401,
+        0.0006632266919572599,
+        0.004319447376747846,
+        0.010288212787005261
+      ],
+      [
+        0.0026614790070140504,
+        0.01663652579601262,
+        0.002540222093816825,
+        0.0016110003012164641,
+        0.0020700999010479456
+      ],
+      [
+        0.0010684675602317222,
+        0.0021244754035193115,
+        0.0008876495573096553,
+        0.001001635655839523,
+        0.0009469811491927906
+      ]
+    ],
+    "ramp_s": 2.0,
+    "bound_method": "analytic sum of absolute sinusoid amplitudes; C2 ramp in [0,1]",
+    "global_rescaling_factor": 0.7572069535250926,
+    "large_motion_scale": 12.0
+  },
+  "domain": {
+    "mass_scale": 0.9757509995250839,
+    "stiffness_scale": 0.9776015436428328,
+    "pneumatic_scale": 1.0745097084721817,
+    "pressure_noise_psi": 0.0038846363993137794,
+    "reservoir_column": null,
+    "transport_delay_s": 0.0,
+    "regulator_gain": 1.0,
+    "regulator_bias_psi": 0.0,
+    "preinflation_offset_psi": 0.0
+  },
+  "same_domain_for_both": true,
+  "control_hz": 100,
+  "video_fps": 15,
+  "samples": 3000,
+  "rl_rmse_mm": 2.242115886666765,
+  "pid_rmse_mm": 5.285854448031996,
+  "policy_sha256": "532afbe42997c580b4af0dc9474b5e9d245178f7efa9abdf776e904ae6312589",
+  "pid_gains": [
+    1.5,
+    0.5,
+    0.5
+  ],
+  "reference_axis_span_mm": [
+    30.600234579882574,
+    40.05193901888873,
+    9.916896880994496
+  ],
+  "rl_actual_axis_span_mm": [
+    25.581466515005598,
+    32.95116577834428,
+    8.309710691257273
+  ],
+  "pid_actual_axis_span_mm": [
+    20.344208533288896,
+    26.46968955717079,
+    6.649778298363107
+  ],
+  "reference_peak_norm_mm": 21.18350222631518,
+  "rl_actual_peak_norm_mm": 18.96970554866046,
+  "pid_actual_peak_norm_mm": 14.120822264122753,
+  "note": "Thirty-second pressure-limited large-range unseen 3D path made from 15 independently randomized sinusoidal components. Both controllers were executed live on separate deterministic copies of the same randomized plant and reference. Frames came from MuJoCo render_frame; plots use measured simulated tip positions."
+}

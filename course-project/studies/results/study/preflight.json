@@ -1,0 +1,18 @@
+{
+ "checks": {
+  "submitted notebook unchanged": true,
+  "training rollout matches submitted code": true,
+  "rebuilt simulator matches make_sim": true,
+  "worker process matches main process": true,
+  "report Table IV reproduced": true
+ },
+ "versions": {
+  "python": "3.11.16",
+  "mujoco": "3.15.0",
+  "numpy": "2.4.6",
+  "soft_robotic_arm": "0.4.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit"
+ },
+ "lib_sha256": "b24fef784ba6c6aa295827b18f3d013b3f13d66b036191cc20de1bf8027154b9",
+ "plant_tests_without_effect": []
+}

@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "hardware_contacted": true,
+  "started_utc": "2026-11-18T20:56:01.528966+00:00",
+  "completed_phases": 0,
+  "error": "Measured pressures did not return to zero; stopping before the next trial",
+  "final_zero_acknowledged": true,
+  "exhaust_verified": false,
+  "samples": 7561,
+  "maximum_sample_gap_s": 0.04327791603282094,
+  "elapsed_s": 90.29963912500534,
+  "finished_utc": "2026-11-18T20:57:31.828502+00:00"
+}

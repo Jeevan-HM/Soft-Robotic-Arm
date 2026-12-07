@@ -1,0 +1,320 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\title{Physical Reservoir Feedback Control for Trajectory Tracking in a
+Pneumatic Soft Robotic Arm}
+
+\author{Paper Outline}
+
+\begin{document}
+\maketitle
+
+\section{Paper Topic}
+
+\begin{itemize}
+  \item \textbf{Research question:} How should physical reservoir feedback
+  control be designed and trained to track end-effector trajectories and
+  recover from disturbances using passive pouch-pressure measurements for
+  motion feedback?
+  \item \textbf{Main idea:} Use two trained readouts: one estimates tip
+  position from the physical reservoir, and the other maps reservoir features,
+  tracking error, and reference motion to active pressure commands.
+  \item \textbf{Goal:} Track a supplied trajectory without motion capture in
+  the nominal feedback loop.
+  \item \textbf{Scope:} A lateral circle and smooth random trajectories within
+  a validated workspace and speed range. Use the parallel S1 topology only.
+  Motion capture supplies training labels, evaluation, and emergency supervision.
+\end{itemize}
+
+\section{Closed-Loop PRC Architecture}
+
+\subsection{Robot and Physical Reservoir}
+
+\begin{itemize}
+  \item Three actively regulated radial pouch columns: S2--S4.
+  \item The passive S1 column provides five pouch-level pressure measurements
+  $\mathbf{s}_k$, used as reservoir features.
+  \item Use the parallel S1 topology for all experiments: five independently
+  sealed pouches, with no pneumatic equalization. Their signals may still be
+  correlated through the arm's mechanics.
+  \item Active pressure commands are
+  $\mathbf{u}_k=[u_{2,k},u_{3,k},u_{4,k}]^\top$.
+  \item The physical reservoir includes the arm and pneumatic dynamics;
+  the pressures are measurements of its state:
+  \begin{equation}
+    \mathbf{x}_{k+1}=f(\mathbf{x}_k,\mathbf{u}_k),\qquad
+    \mathbf{s}_k=h(\mathbf{x}_k).
+  \end{equation}
+  The unmeasured state $\mathbf{x}_k$ includes deformation, velocity, actuator
+  dynamics, and pressure-command delay.
+\end{itemize}
+
+\subsection{Controller Input, Output, and Objective}
+
+\begin{itemize}
+  \item \textbf{Measured input:} the five passive pouch pressures,
+  \begin{equation}
+    \mathbf{s}_k=
+    [p^{R}_{1,k},p^{R}_{2,k},p^{R}_{3,k},p^{R}_{4,k},p^{R}_{5,k}]^\top.
+  \end{equation}
+  Form $\mathbf{z}_k=[1,\widetilde{\mathbf{s}}_k^\top]^\top$, with
+  normalization fixed from training. If necessary, test short causal pressure
+  histories as a hybrid physical--digital variant.
+  \item \textbf{Reference input:} desired lateral tip position
+  $\mathbf{r}_k\in\mathbb{R}^2$ and its planned velocity
+  $\dot{\mathbf{r}}_k$. These are known trajectory inputs, not measurements.
+  \item \textbf{Controller output:} the three regulator pressure setpoints
+  applied at sample $k$,
+  \begin{equation}
+    \mathbf{u}_{k}=
+    [p^{\mathrm{cmd}}_{S2,k},p^{\mathrm{cmd}}_{S3,k},
+    p^{\mathrm{cmd}}_{S4,k}]^\top.
+  \end{equation}
+  \item \textbf{Tracking objective:} follow the time-indexed reference.
+  For a circle with center $\mathbf{c}$, radius $R$, and signed frequency
+  $\omega$, use
+  \begin{equation}
+    \mathbf{r}(t)=\mathbf{c}+R[\cos(\omega t),\sin(\omega t)]^\top.
+  \end{equation}
+  For random trajectories, smoothly interpolate bounded waypoints. Evaluate
+  actual tracking error using motion capture:
+  \begin{equation}
+    e_{\mathrm{track},k}=\lVert\mathbf{r}_k-\mathbf{y}^{xy}_k\rVert_2.
+  \end{equation}
+  Motion capture does not supply the controller's online error.
+\end{itemize}
+
+\subsection{Two-Readout Feedback Controller}
+
+\begin{itemize}
+  \item \textbf{State readout:} estimate lateral tip position from the measured
+  reservoir features:
+  \begin{equation}
+    \widehat{\mathbf{y}}^{xy}_k=\mathbf{W}_y\mathbf{z}_k.
+  \end{equation}
+  \item \textbf{Error calculation:} compare the desired position with the
+  estimated position:
+  \begin{equation}
+    \widehat{\mathbf{e}}_k=\mathbf{r}_k-\widehat{\mathbf{y}}^{xy}_k.
+  \end{equation}
+  \item \textbf{Command readout:} generate three pressure setpoints using both
+  physical feedback and reference motion:
+  \begin{equation}
+    \mathbf{u}^{\mathrm{raw}}_k=\mathbf{W}_u
+    [\mathbf{z}_k^\top,\widehat{\mathbf{e}}_k^\top,
+    \dot{\mathbf{r}}_k^\top]^\top.
+  \end{equation}
+  If required by measured pneumatic delay, add planned reference preview;
+  choose its horizon on validation runs. No future sensor measurements are used.
+  \item \textbf{Actuator limits:} apply pressure and slew limits relative to the
+  previous applied command:
+  \begin{equation}
+    \mathbf{u}_k=\Pi_{\mathcal{U},\Delta\mathcal{U}}
+    (\mathbf{u}^{\mathrm{raw}}_k;\mathbf{u}_{k-1}).
+  \end{equation}
+  The regulator dynamics and arm then generate the next measured pressures.
+  \item With instantaneous pressure features, $\mathbf{W}_y$ is $2\times6$
+  and $\mathbf{W}_u$ is $3\times10$. Both are fixed during testing. The
+  two-readout split makes estimation and control testable separately; it has
+  the same expressive power as one reference-conditioned linear readout and
+  does not guarantee stability.
+\end{itemize}
+
+\subsection{Training and Deployment}
+
+\begin{itemize}
+  \item A motion-capture teacher tracks the reference trajectories, including
+  bounded disturbances and recovery. Record reference, pressures, actual tip
+  position, and the limited teacher commands with synchronized timestamps.
+  \item Fit $\mathbf{W}_y$ using motion-capture position labels. Train
+  $\mathbf{W}_u$ to reproduce teacher commands using the estimated error it
+  will receive at deployment, not the motion-capture error. Generate these
+  estimates by fitting the position readout on other training runs.
+  \item Pair the available measurements with the limited command issued at
+  that control step. Retain measured sensing and actuation latency in rollout.
+  \item Use regularized fits and staged closed-loop validation. Gradually
+  withdraw teacher authority and collect recovery states visited by the policy.
+  \item Split data by complete run, with a held-out test day. Freeze
+  normalization, both readouts, and evaluation thresholds before test trials.
+  \item During testing, retain the desired trajectory but disable teacher
+  corrections. Exclude motion capture and simulator coordinates from the
+  controller inputs. Initialize the limiter with the last applied command.
+  \item Enforce the 0--9~psi command bound, validated slew limits, and an
+  independent watchdog/emergency shutdown.
+\end{itemize}
+
+\subsection{Closed-Loop Signal Path}
+
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[
+    block/.style={draw, rounded corners, align=center, minimum height=12mm,
+      text width=22mm, font=\small},
+    sum/.style={draw, circle, minimum size=7mm, inner sep=0pt},
+    signal/.style={-{Latex[length=2mm]}, thick},
+    observe/.style={-{Latex[length=2mm]}, dashed},
+    font=\small
+  ]
+    \node[block] (reference) at (0,0) {Desired trajectory\\$\mathbf{r}_k,\dot{\mathbf{r}}_k$};
+    \node[sum] (error) at (2.3,0) {$\Sigma$};
+    \node[block] (command) at (5.1,0) {PRC command\\readout $\mathbf{W}_u$};
+    \node[block] (safety) at (8.2,0) {Pressure/slew\\limits};
+    \node[block] (actuate) at (11.3,0) {S2--S4 pressure\\regulators};
+    \node[block] (plant) at (11.3,-2) {Soft arm +\\passive S1 pouches};
+    \node[block] (sense) at (8.2,-2) {Five S1\\pressure sensors};
+    \node[block] (features) at (5.1,-2) {Normalize pressures\\features $\mathbf{z}_k$};
+    \node[block] (state) at (2.3,-2) {PRC position\\readout $\mathbf{W}_y$};
+    \node[block] (mocap) at (11.3,-3.9) {Motion capture\\$\mathbf{y}^{xy}_k$};
+    \node[block] (evaluate) at (5.1,-3.9) {Tracking evaluator\\$\lVert\mathbf{r}_k-\mathbf{y}^{xy}_k\rVert$};
+
+    \draw[signal] (reference) -- node[above] {$\mathbf{r}_k$}
+      node[pos=0.9,below] {$+$} (error);
+    \draw[signal] (error) -- node[above] {$\widehat{\mathbf{e}}_k$} (command);
+    \draw[signal] (reference.north) -- (0,1.2) --
+      node[above] {$\dot{\mathbf{r}}_k$; optional planned preview}
+      (5.1,1.2) -- (command.north);
+    \draw[signal] (command) -- node[above] {$\mathbf{u}^{\mathrm{raw}}_k$} (safety);
+    \draw[signal] (safety) -- node[above] {$\mathbf{u}_k$} (actuate);
+    \draw[signal] (actuate) -- (plant);
+    \draw[signal] (plant) -- (sense);
+    \draw[signal] (sense) -- node[above] {$\mathbf{s}_k$} (features);
+    \draw[signal] (features) -- node[above] {$\mathbf{z}_k$} (state);
+    \draw[signal] (features) -- node[right] {$\mathbf{z}_k$} (command);
+    \draw[signal] (state) -- node[left] {$\widehat{\mathbf{y}}^{xy}_k$}
+      node[pos=0.9,right] {$-$} (error);
+    \draw[observe] (plant) -- (mocap);
+    \draw[observe] (mocap) -- (evaluate);
+    \draw[observe] (reference.west) -- (-1.8,0) -- (-1.8,-3.9)
+      -- node[above] {$\mathbf{r}_k$} (evaluate.west);
+  \end{tikzpicture}
+  \caption{Reference-driven PRC feedback. Live pouch pressures feed the
+  position and command readouts; estimated tip position closes the error loop.
+  The dashed branch measures actual tracking error and supplies no nominal
+  control correction. Training and emergency-supervisor paths are omitted.}
+  \label{fig:prc-loop}
+\end{figure*}
+
+\section{Experiments}
+
+\subsection{Reservoir Qualification}
+
+\begin{itemize}
+  \item At fixed sealed charge and under prescribed actuator inputs, test
+  repeatability, fading memory, nonlinear input separation, and effective
+  signal dimension.
+  \item On held-out paths, test estimation of both lateral coordinates and
+  discrimination of recovery states after opposite-direction disturbances.
+  Five sensors along S1 do not automatically observe both bending directions.
+  \item Compare instantaneous pressures with short causal pressure history.
+  If neither provides usable motion feedback, restrict the task or revise
+  sensing before claiming two-dimensional tracking.
+\end{itemize}
+
+\subsection{Circular Trajectory Tracking}
+
+\begin{itemize}
+  \item Track one circle with prescribed center, radius, direction, and
+  frequency. After a fixed warm-up, remove teacher corrections but retain the
+  trajectory reference; test with both readouts frozen.
+  \item Compare time-aligned tracking error, phase lag, and completed cycles.
+  Test an additional safe speed or radius without retraining.
+\end{itemize}
+
+\subsection{Random Trajectory Experiments}
+
+\begin{itemize}
+  \item Use bounded, smoothly interpolated random waypoints with limited
+  velocity and acceleration; no discontinuous random position jumps.
+  \item Train and test on different random-path seeds. Use the same frozen
+  controller and reference information as in the circular tracking tests.
+  \item Compare tracking error, lag, disturbance recovery, and failures on
+  previously unseen paths.
+\end{itemize}
+
+\subsection{Simulation Before Hardware}
+
+\begin{itemize}
+  \item Check the full feedback signal path, sensor/actuator latency, pressure
+  limits, and failure cases in MuJoCo before staged hardware rollout.
+  \item The current simulated S1 signal is derived empirically from
+  deformation; it does not establish reservoir richness or hardware
+  observability. Use hardware trials for the PRC feedback claim.
+\end{itemize}
+
+\subsection{Optional Autonomous Orbit Test}
+
+\begin{itemize}
+  \item Train a separate pressure-only command readout, then remove both the
+  teacher and trajectory clock after seeding a circular orbit.
+  \item Evaluate distance to the circle, sustained rotations, direction, and
+  frequency. This tests autonomous orbit maintenance, not time-indexed tracking.
+\end{itemize}
+
+\subsection{Controller Comparisons}
+
+\begin{itemize}
+  \item Teacher feedback controller.
+  \item Reference-driven feedforward without motion feedback.
+  \item PRC position estimator plus a tuned conventional feedback controller.
+  This tests whether the learned command readout adds value beyond estimation.
+  \item Reservoir-blind learned controller using active pressures and command
+  history with a matched readout size.
+  \item Proposed two-readout physical-reservoir controller.
+  \item Use equal training data, tuning budgets, update rates, and actuator
+  limits. Give all tracking baselines the same reference and preview. The
+  motion-capture teacher is a privileged-feedback benchmark.
+\end{itemize}
+
+\subsection{Perturbation Recovery}
+
+\begin{itemize}
+  \item Apply repeatable disturbances in both lateral directions at several
+  path locations; also test a precisely timed command interruption.
+  \item Compare peak tracking error and time to return to a prescribed error
+  band. Claim empirical recovery only where demonstrated; teacher-forced
+  prediction does not prove closed-loop stability.
+\end{itemize}
+
+\subsection{Reservoir Ablations}
+
+\begin{itemize}
+  \item Five pouch pressures versus their mean or a smaller sensor subset.
+  \item Instantaneous pressures versus pressure-history features.
+  \item Live pressures versus smooth prerecorded pressure replay under the
+  same fixed controller, with the same initial condition and reference.
+  \item With versus without planned reference preview, using validation-selected
+  settings and the same test paths.
+  \item Supplementary input ablation: augment both comparison readouts with
+  the same active-pressure and command-history features, then add S1 pressures
+  to one. Check feature-count effects. These are separate from the primary
+  passive-pressure-feedback controller.
+  \item Compare controllers within each initial charge condition; charge also
+  changes mechanics, so charge variation alone cannot isolate computation.
+\end{itemize}
+
+\subsection{Repeatability and Robustness}
+
+\begin{itemize}
+  \item Use paired trials and randomize controller order across recharge cycles
+  and experimental days. Treat each run as a replicate and report all failures.
+  \item Train at a nominal charge and test other charge or payload conditions
+  with the readout frozen. Report retraining separately if needed.
+\end{itemize}
+
+\subsection{Evaluation Metrics}
+
+\begin{itemize}
+  \item Primary: time-aligned lateral tracking RMSE on whole held-out runs.
+  \item Tip-position estimation error, phase/temporal lag, and completed paths.
+  \item For the separate autonomous test: distance to the circle, completed
+  rotations, direction, and frequency drift; distance alone accepts a stationary
+  point on the circle.
+  \item Axial drift, reported separately from lateral tracking error.
+  \item Peak disturbance error and recovery time.
+  \item Command effort, saturation, safety interventions, and failure rate.
+\end{itemize}
+
+\end{document}

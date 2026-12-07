@@ -1,0 +1,9 @@
+{
+  "example": "irregular_waypoints-01-randomized",
+  "learned_rmse_mm": 0.1117653749851589,
+  "pid_rmse_mm": 0.40160078645834596,
+  "learned_steady_rmse_mm": 0.08554081461130768,
+  "pid_steady_rmse_mm": 0.4160747034530258,
+  "validation_cost_start": 0.04414070870134165,
+  "validation_cost_end": 0.03764057958463577
+}

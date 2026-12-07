@@ -1,0 +1,46 @@
+{
+  "video": "RL_vs_PID_Large_Motion_Four_Chamber_Simulation.mp4",
+  "actual_simulation": true,
+  "plant": "MuJoCo four-active-chamber soft arm",
+  "reference": {
+    "name": "video_unseen_large_ellipse_seed_9713",
+    "family": "ellipse",
+    "reference_seed": 9713,
+    "domain_seed": 8421,
+    "frequency_hz": 0.055,
+    "duration_s": 14.0,
+    "randomized": true,
+    "amplitude_scale": 5.0,
+    "ramp_s": 1.5
+  },
+  "domain": {
+    "mass_scale": 0.9757509995250839,
+    "stiffness_scale": 0.9776015436428328,
+    "pneumatic_scale": 1.0745097084721817,
+    "pressure_noise_psi": 0.0038846363993137794,
+    "reservoir_column": null,
+    "transport_delay_s": 0.0,
+    "regulator_gain": 1.0,
+    "regulator_bias_psi": 0.0,
+    "preinflation_offset_psi": 0.0
+  },
+  "same_domain_for_both": true,
+  "control_hz": 100,
+  "video_fps": 15,
+  "samples": 1400,
+  "rl_rmse_mm": 0.4156489078709969,
+  "pid_rmse_mm": 3.4959099545071726,
+  "policy_sha256": "532afbe42997c580b4af0dc9474b5e9d245178f7efa9abdf776e904ae6312589",
+  "pid_gains": [
+    1.5,
+    0.5,
+    0.5
+  ],
+  "reference_axis_span_mm": [
+    14.141180320994543,
+    24.999974709143192,
+    1.4999999738916363
+  ],
+  "reference_peak_norm_mm": 12.545045395433112,
+  "note": "Large centimeter-scale unseen reference. Both controllers were executed live on separate deterministic copies of the same randomized plant and reference. Frames came from MuJoCo render_frame; plots use the measured simulated tip positions."
+}

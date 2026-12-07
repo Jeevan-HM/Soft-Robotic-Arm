@@ -1,0 +1,81 @@
+{
+  "protocol": "Additional metrics on the prior frozen42scenario test. MeantrialRMSE andpooledRMSE are distinct. Pressuremetrics describe regulator commands, notenergy.",
+  "controllers": {
+    "learned": {
+      "mean_trial_rmse_mm": 0.22873359296269447,
+      "pooled_3d_rmse_mm": 0.2785335356414034,
+      "pooled_after3s_rmse_mm": 0.10544230283108147,
+      "pooled_axis_rmse_mm": [
+        0.14992843579316342,
+        0.2273544628500229,
+        0.05841526204421927
+      ],
+      "pooled_p95_error_mm": 0.2617473333571553,
+      "pooled_p99_error_mm": 1.5318244177957538,
+      "pooled_max_error_mm": 2.8189979610082356,
+      "fraction_error_below0_5mm": 0.9742222222222222,
+      "fraction_error_below1mm": 0.9818571428571429,
+      "command_rms_deviation_from_neutral_psi": 0.5308882656607147,
+      "mean_trial_total_command_variation_psi": 19.78218561378065,
+      "nominal_mean_trial_rmse_mm": 0.22108048819899667,
+      "randomized_mean_trial_rmse_mm": 0.23638669772639218
+    },
+    "initial": {
+      "mean_trial_rmse_mm": 0.23621699543184443,
+      "pooled_3d_rmse_mm": 0.285706049561498,
+      "pooled_after3s_rmse_mm": 0.1241124848557643,
+      "pooled_axis_rmse_mm": [
+        0.15307897833403825,
+        0.23306858196395644,
+        0.06223993291734595
+      ],
+      "pooled_p95_error_mm": 0.3094569604314027,
+      "pooled_p99_error_mm": 1.5318244177957538,
+      "pooled_max_error_mm": 2.8189979610082356,
+      "fraction_error_below0_5mm": 0.9741190476190477,
+      "fraction_error_below1mm": 0.9818095238095238,
+      "command_rms_deviation_from_neutral_psi": 0.5231600029645211,
+      "mean_trial_total_command_variation_psi": 19.361490420421564,
+      "nominal_mean_trial_rmse_mm": 0.23005541835994317,
+      "randomized_mean_trial_rmse_mm": 0.2423785725037456
+    },
+    "pid": {
+      "mean_trial_rmse_mm": 0.6872470955920056,
+      "pooled_3d_rmse_mm": 0.7525268558958037,
+      "pooled_after3s_rmse_mm": 0.7277903869083744,
+      "pooled_axis_rmse_mm": [
+        0.39137297476599386,
+        0.6289509023538435,
+        0.13245612819167527
+      ],
+      "pooled_p95_error_mm": 1.3442849130786232,
+      "pooled_p99_error_mm": 1.6837000811386584,
+      "pooled_max_error_mm": 2.8189979610082356,
+      "fraction_error_below0_5mm": 0.4371984126984127,
+      "fraction_error_below1mm": 0.8084523809523809,
+      "command_rms_deviation_from_neutral_psi": 0.4280754400866796,
+      "mean_trial_total_command_variation_psi": 24.620162465221657,
+      "nominal_mean_trial_rmse_mm": 0.6852208983489182,
+      "randomized_mean_trial_rmse_mm": 0.6892732928350929
+    },
+    "neutral": {
+      "mean_trial_rmse_mm": 1.7900023463419852,
+      "pooled_3d_rmse_mm": 1.861416614486851,
+      "pooled_after3s_rmse_mm": 1.8964299799186248,
+      "pooled_axis_rmse_mm": [
+        0.9652090450307782,
+        1.5544553596764725,
+        0.34192374420555854
+      ],
+      "pooled_p95_error_mm": 2.9877546907514283,
+      "pooled_p99_error_mm": 2.9953600706451353,
+      "pooled_max_error_mm": 2.999822495760334,
+      "fraction_error_below0_5mm": 0.08087301587301587,
+      "fraction_error_below1mm": 0.2294920634920635,
+      "command_rms_deviation_from_neutral_psi": 0.0,
+      "mean_trial_total_command_variation_psi": 0.0,
+      "nominal_mean_trial_rmse_mm": 1.7899274460365373,
+      "randomized_mean_trial_rmse_mm": 1.790077246647434
+    }
+  }
+}

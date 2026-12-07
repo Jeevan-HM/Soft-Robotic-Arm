@@ -1,0 +1,6 @@
+13:27:30 
+=== step 2: robot_limit_cycle.py --pattern line_S3 --p-max 5 --p-min 1.5 --tip-only --cycles 20 --perturb-at-cycle 10 --perturb-segment 2 --perturb-offset 0.65
+13:31:12 step 2 completed
+13:31:17 
+=== step 3: robot_limit_cycle.py --pattern line_S2 --p-max 5 --p-min 1.5 --tip-only --cycles 20
+13:34:08 step 3 did not complete (exit 1); series stopped. Resume with --from 3 (or --from 4 to skip it).

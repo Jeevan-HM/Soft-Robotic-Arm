@@ -1,0 +1,1454 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T20:56:01.527706+00:00",
+  "mode": "live",
+  "settings": {
+    "run": true,
+    "dry_run": false,
+    "protocol": "pilot",
+    "tests": null,
+    "repeats": 1,
+    "max_psi": 10.0,
+    "dwell": 10.0,
+    "baseline": 30.0,
+    "recovery": 30.0,
+    "dynamic_seconds": 120.0,
+    "drift_seconds": 90.0,
+    "command_hz": 20.0,
+    "log_hz": 100.0,
+    "seed": 7,
+    "host": "100.82.152.108",
+    "port": 5555,
+    "pressure_port": 5556,
+    "mocap_host": "100.124.65.8",
+    "mocap_port": 5556,
+    "column_map": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "warmup_timeout": 10.0,
+    "telemetry_timeout": 0.5,
+    "request_timeout": 0.5,
+    "zero_threshold": 0.5,
+    "zero_stable": 1.0,
+    "recovery_timeout": 30.0,
+    "output_dir": "/Users/g1/Developer/Soft-Robot-Arm/mujoco/data/real_to_sim",
+    "export_commands": false,
+    "notes": ""
+  },
+  "script_sha256": "88451b485cb8cd926a386640046544e73e6c66c2f608005e0d203f6f57339ec2",
+  "units": {
+    "pressure": "psi",
+    "raw_mocap_position": "m",
+    "quaternion_order": "xyzw"
+  },
+  "raw_mocap_frame": "OptiTrack Y-up; positions and orientations are not fitted or transformed",
+  "clock": "All relative log times use the same local monotonic clock; source times are preserved separately",
+  "column_channels_zero_based": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      5
+    ],
+    [
+      6
+    ],
+    [
+      7
+    ]
+  ],
+  "planned_duration_s": 590.0,
+  "phases": [
+    {
+      "family": "baseline",
+      "trial": "baseline",
+      "name": "zero_baseline",
+      "repeat": 0,
+      "split": "setup",
+      "duration_s": 30.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": true
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_00_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_01_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_02_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_03_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_04_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        8.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_05_10psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_06_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        8.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_07_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        6.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_08_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_09_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        2.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S4",
+      "name": "step_10_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "recovery",
+      "trial": "r1_individual_S4",
+      "name": "zero_recovery",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 30.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": true
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_00_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_01_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_02_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_03_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        6.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_04_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_05_10psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        10.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_06_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        8.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_07_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        6.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_08_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        4.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_09_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        2.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S2",
+      "name": "step_10_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "recovery",
+      "trial": "r1_individual_S2",
+      "name": "zero_recovery",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 30.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": true
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_00_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_01_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_02_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        4.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_03_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        6.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_04_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        8.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_05_10psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        10.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_06_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        8.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_07_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        6.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_08_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        4.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_09_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S1",
+      "name": "step_10_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "recovery",
+      "trial": "r1_individual_S1",
+      "name": "zero_recovery",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 30.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": true
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_00_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_01_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_02_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_03_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_04_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_05_10psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_06_8psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_07_6psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_08_4psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_09_2psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "individual",
+      "trial": "r1_individual_S3",
+      "name": "step_10_0psi",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 10.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": false
+    },
+    {
+      "family": "recovery",
+      "trial": "r1_individual_S3",
+      "name": "zero_recovery",
+      "repeat": 1,
+      "split": "pilot",
+      "duration_s": 30.0,
+      "base_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "amplitude_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "frequency_hz": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "chirp_end_hz": null,
+      "verify_zero": true
+    }
+  ]
+}

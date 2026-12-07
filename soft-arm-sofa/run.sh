@@ -3,7 +3,7 @@
 #
 # Usage:
 #   ./run.sh                        # open scene in SOFA GUI
-#   ./run.sh mesh/generate_mesh.py  # run any other Python script with SOFA env
+#   ./run.sh my_scene.py            # load any other scene with the SOFA env
 #
 # This script sets the three environment variables that SOFA needs on macOS:
 #   SOFA_ROOT            — path to the SOFA installation
@@ -12,6 +12,19 @@
 #                          (required because SOFA's .dylibs use @rpath lookups)
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Default to the calibrated active-eight model; retain FEM and custom scenes.
+if [[ $# -eq 0 || "${1:-}" == "--calibrated" ]]; then
+  exec "$SCRIPT_DIR/run_calibrated.sh"
+fi
+if [[ "${1:-}" == "--calibration-report" || "${1:-}" == "--validate" || "${1:-}" == "--validate-refined" || "${1:-}" == "--validate-legacy" ]]; then
+  ROBOT_VALIDATION_FLAG="$1"
+  shift
+  exec "$SCRIPT_DIR/run_calibrated.sh" "$ROBOT_VALIDATION_FLAG" "$@"
+fi
+if [[ "${1:-}" == "--fem" ]]; then
+  shift
+fi
 
 export SOFA_ROOT="$SCRIPT_DIR/SOFA"
 export PYTHONPATH="$SOFA_ROOT/plugins/SofaPython3/lib/python3/site-packages:$PYTHONPATH"

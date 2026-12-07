@@ -1,0 +1,38 @@
+{
+  "status": "pending",
+  "outputFilename": "RAS556_RL_Controller_Update.pptx",
+  "title": "Tip-position tracking\nfor a soft robot",
+  "presenter": "",
+  "presentationDate": "October 29, 2026",
+  "overview": [
+    "Track Cartesian tip-position references with the MuJoCo soft robot model.",
+    "Train on feasible motions and reserve frozen trajectories for evaluation.",
+    "Compare the learned policy with PID under the same pressure and rate limits."
+  ],
+  "methodSubtitle": "Policy search with feedback and reference preview",
+  "methodLeft": [
+    "CEM learns nine preview and feedback parameters.",
+    "A local 3×3 Jacobian converts Cartesian effort to three pressures.",
+    "The policy sees 1.2 seconds of reference preview."
+  ],
+  "methodRight": [
+    "Frozen tests use unseen 3D path families.",
+    "Cartesian PID, the initial policy, and neutral commands provide matched baselines.",
+    "Full 3D RMSE in mm and completion measure performance."
+  ],
+  "simulation": [
+    "MuJoCo simulates the calibrated3 pressure-driven soft arm at 100 Hz.",
+    "Nominal tip offsets stay near the settled home pose.",
+    "Pressure, rate, and measured-state limits protect each rollout."
+  ],
+  "results": null,
+  "trace": null,
+  "limits": [
+    "Simulation-only results use one training seed.",
+    "Finite tests cannot prove tracking of every possible reference.",
+    "The policy needs 1.2 seconds of preview and a local, feasible workspace.",
+    "Physical command replay has 3.34 mm lateral and 1.17 mm axial calibration error.",
+    "Next: improve calibration and validate larger motions before hardware trials."
+  ],
+  "evidencePaths": []
+}

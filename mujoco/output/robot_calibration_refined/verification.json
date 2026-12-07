@@ -1,0 +1,163 @@
+{
+  "mujoco_unit_and_regression_tests": "65 passed in 12.01s",
+  "native_sofa_tests": "4 passed in 2.351s",
+  "native_validation_command": "soft-arm-sofa/run.sh --validate-refined",
+  "reserved_split": {
+    "training_trials": 18,
+    "reserved_trials": 7,
+    "combined_training_repeats": [
+      "Run-01",
+      "Run-02"
+    ],
+    "combined_reserved_repeat": "Run-03"
+  },
+  "additional_tests": "Three independent leave-one-repeat-out refits, nine native combined-motion predictions, ablations, command timing, reset, random-command numerical stability and exact identification/native integration agreement",
+  "optimizer_converged": {
+    "candidate.json": true,
+    "fold-run01.json": true,
+    "fold-run02.json": true
+  },
+  "deployed_calibration_sha256": "dceee79d42ba4f2be800adc97bc570057495d34bd8207247a00f0bc67af34074",
+  "deployed_equals_validated_candidate": true,
+  "models": {
+    "previous": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 6.504898392035849,
+          "orientation_rmse_deg": 2.3963463318553675,
+          "pressure_rmse_psi": 0.418422841296579
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 13.51875144351874,
+          "orientation_rmse_deg": 6.785657171092382,
+          "pressure_rmse_psi": 0.7794562404629826
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.8226957439418956,
+          "orientation_rmse_deg": 1.458578153068807,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 14.74908931651563,
+          "orientation_rmse_deg": 6.421204144310833,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    },
+    "mujoco": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.084324696430537,
+          "orientation_rmse_deg": 0.977210082387243,
+          "pressure_rmse_psi": 0.22352896722149349
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 3.2359800547413218,
+          "orientation_rmse_deg": 1.1647343602354228,
+          "pressure_rmse_psi": 0.11801567406599309
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 4.396746442012531,
+          "orientation_rmse_deg": 1.4807652480223539,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 2.091944439100075,
+          "orientation_rmse_deg": 0.7742148173523873,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    },
+    "sofa": {
+      "command": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 3.091857046520827,
+          "orientation_rmse_deg": 0.9803550926120105,
+          "pressure_rmse_psi": 0.22352896722149349
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 3.2456114541131074,
+          "orientation_rmse_deg": 1.1665780615454322,
+          "pressure_rmse_psi": 0.11801567406599309
+        }
+      },
+      "measured": {
+        "single_reserved": {
+          "trials": 4,
+          "samples": 1842,
+          "tip_rmse_3d_mm": 4.39549600545823,
+          "orientation_rmse_deg": 1.4812862448868387,
+          "pressure_rmse_psi": 0.07348773922153988
+        },
+        "combined_reserved": {
+          "trials": 3,
+          "samples": 2391,
+          "tip_rmse_3d_mm": 2.097806702050263,
+          "orientation_rmse_deg": 0.7751158235346945,
+          "pressure_rmse_psi": 0.0768338462626596
+        }
+      }
+    }
+  },
+  "cross_validation": {
+    "pooled": {
+      "trials": 9,
+      "samples": 7156,
+      "tip_rmse_3d_mm": 5.732431077617172,
+      "orientation_rmse_deg": 2.189210802195103,
+      "pressure_rmse_psi": 0.18300374042397902
+    },
+    "supported_setups": {
+      "trials": 8,
+      "samples": 6359,
+      "tip_rmse_3d_mm": 2.8166065669526397,
+      "orientation_rmse_deg": 1.0035472640296865,
+      "pressure_rmse_psi": 0.12839513968093763
+    },
+    "unsupported_setups": {
+      "trials": 1,
+      "samples": 797,
+      "tip_rmse_3d_mm": 15.223304864218703,
+      "orientation_rmse_deg": 5.915758031386284,
+      "pressure_rmse_psi": 0.41130050848265937
+    }
+  },
+  "native_agreement": {
+    "command": {
+      "max_tip_difference_mm": 0.5022749440731799,
+      "max_rotation_vector_difference_deg": 0.1960891524366603
+    },
+    "measured": {
+      "max_tip_difference_mm": 0.4061531796048766,
+      "max_rotation_vector_difference_deg": 0.13159805801308017
+    }
+  },
+  "limitations": "These are retrospective repeat checks of known combinations. Unsupported marker/mount setups, new input patterns, new loads and interior FEM strain/contact remain outside validated accuracy.",
+  "artifact_status": "Historical development comparison; superseded by calibration-only data roles. Not independent physical validation.",
+  "current_data_role": "calibration_only",
+  "current_independent_robot_test_runs": 0
+}

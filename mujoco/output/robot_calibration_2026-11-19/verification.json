@@ -1,0 +1,39 @@
+{
+  "mujoco_tests": {
+    "command": "PYTHONPATH=. .venv/bin/python -m pytest tests -q",
+    "result": "58 passed in 11.10s"
+  },
+  "sofa_tests": {
+    "command": "SOFA Python 3.12: soft-arm-sofa/test_calibrated_arm.py",
+    "result": "4 native tests passed; scene initialization, pressure bypass, cross-engine agreement, and FEM cavity scaling"
+  },
+  "full_fem_smoke": {
+    "result": "native scaled tetrahedral FEM initialized and advanced 0.5 seconds",
+    "tip_m": [
+      -1.83140362e-06,
+      -4.03733943e-07,
+      0.308096537
+    ]
+  },
+  "launcher": {
+    "command": "soft-arm-sofa/run.sh --validate",
+    "result": "both native engine replays completed"
+  },
+  "render": {
+    "result": "native MuJoCo image rendered and visually inspected",
+    "file": "mujoco_calibrated_arm.png"
+  },
+  "calibration_sha256": "a59f8d56d7c61b066ec207c70542071b29e2403756b1b44f646b0ce7e9284b54",
+  "test_runtime": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "mujoco": "3.12.0"
+  },
+  "native_replay_runtime": {
+    "python": "3.12",
+    "sofa": "26.06 installed native framework"
+  },
+  "artifact_status": "Historical development comparison; superseded by calibration-only data roles. Not independent physical validation.",
+  "current_data_role": "calibration_only",
+  "current_independent_robot_test_runs": 0
+}

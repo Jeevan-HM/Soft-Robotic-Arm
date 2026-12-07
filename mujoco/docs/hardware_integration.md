@@ -94,12 +94,14 @@ Three rigid bodies, told apart by **height** (Z in MuJoCo frame):
 | Middle  | Base — top of soft arm | RB 2 |
 | Lowest  | Tip  — tip of soft arm | RB 3 |
 
-**Tip position in the digital twin frame:**
+**Tip position in a simulator frame:**
 ```
 tip_pos = [af_tip_x, af_tip_y, MOUNT_Z + af_tip_z]
 ```
-where `af_tip` is the tip in the **mount's own frame** and `MOUNT_Z = 0.5 m`
-(the fixed mount height in the MuJoCo model).
+where `af_tip` is the tip in the **mount's own frame** and `MOUNT_Z` is the mount
+height of the model in use. It differs between models (the calibrated models use
+0.6 m), so compare mount-relative positions (`tip_relative`). The live shadow
+handles this in `soft_robotic_arm/shadow.py`.
 
 > Assumption: arm hangs down, tip never rises above the base RB. Valid for active pressures ≤ 9 psi.
 
@@ -127,7 +129,42 @@ one low-pressure command at a time: S2/column 1 should bend toward North
 (`+Y`), S3/column 2 toward West (`-X`), and S4/column 3 toward South (`-Y`).
 Confirm the regulator indices on the physical testbed before closing the loop.
 
+Two further items are unverified. First, the articulated models bend the tip
+toward the pressurised column's azimuth; a side that elongates would normally
+bend away, so check one column on the bench. Second, confirm whether Segment 1
+pouch 1 is nearest the mount (simulator assumption) or nearest the end effector
+(arXiv 2609.02157).
+
+The Pi has no hardware watchdog: a lost connection or killed client does not by
+itself exhaust the arm.
+
 ---
+
+## Regulator Signal and Pi Conversion
+
+Regulators are SMC ITV1050-21N2CL4 (input 0-5 V DC, display in psi), driven
+by MCP4728 DACs on the Pi (12-bit, VDD reference, about 5 V).
+
+| Setting | Since 2026-12-04 | Before |
+|---|---|---|
+| ITV F1 (output at 0 V) | 0 psi | -3 psi |
+| ITV F2 (output at 5 V) | 20 psi | 20 psi |
+| `pi_server.py` `MAX_PSI` | 20.0 | 30.0 |
+| `pi_server.py` `DAC_MIN` | 0 | 819 |
+
+The Pi sends `DAC = psi / 20 * 4095` (0 psi sends 0). Before 2026-12-04 it
+sent `819 + psi / 30 * 3276`, which on these regulators gave about
+1.8 + 0.68 x command psi: close at the 10 psi used in November (8.6 psi),
+far off at low pressure (1 psi gave about 2.5). The old server file is kept
+on the Pi as `~/regulator_server/pi_server.py.bak-2026-12-04`. All 8
+regulators must have the same F1/F2 for the single conversion to hold.
+
+Checked 2026-12-04: regulator 1's own display read 2.0 psi at a 2 psi
+command, while its pouch sensor read 1.84. The regulators are the reference;
+the pouch sensors have their own gain (1.04-1.13) and offset (-0.9 to
++1.1 psi), fitted in `soft_robotic_arm/data/sensor_calibration_2026-12-04.json`
+(sensor = offset + gain x true). Regulator 4 (S1 pouch 4) reached only
+1.6 psi at a 5 psi command and is marked invalid there until it is fixed.
 
 ## Safety Limits
 
@@ -182,7 +219,7 @@ mocap_time_rel_s
 
 ---
 
-## Digital Twin Interface
+## Sealed-A Simulator Interface
 
 ```python
 from soft_robotic_arm import make_calibrated_sim

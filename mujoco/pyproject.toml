@@ -21,10 +21,14 @@ dependencies = [
     "matplotlib>=3.7",
     "mujoco>=3.5.0",
     "numpy>=1.24",
+    "pyzmq>=27.2.0",
+    "soft-robotic-arm==0.4.2",
+
 ]
 
 [project.optional-dependencies]
 coursework = []
+calibration = ["scipy>=1.11"]
 test = [
     "build>=1.2",
     "pytest>=8",

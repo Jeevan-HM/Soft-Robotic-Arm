@@ -1,0 +1,30 @@
+{
+  "video": "RL_vs_PID_Unseen_Random_Waypoint_Tracking.mp4",
+  "trial": "irregular_waypoints-01-randomized",
+  "same_trial_as_presentation_plot": true,
+  "actual_mujoco_command_replay": true,
+  "duration_s": 30.0,
+  "control_hz": 100,
+  "video_fps": 15,
+  "samples": 3000,
+  "learned_rmse_mm": 0.1117653749851589,
+  "pid_rmse_mm": 0.40160078645834596,
+  "learned_replay_max_tip_difference_mm": 0.0,
+  "pid_replay_max_tip_difference_mm": 0.0,
+  "same_randomized_domain": true,
+  "domain": {
+    "mass_scale": 0.9361788257534702,
+    "stiffness_scale": 1.0973447513223271,
+    "pneumatic_scale": 1.1495428084701507,
+    "pressure_noise_psi": 0.0026686699465704737,
+    "reservoir_column": null,
+    "transport_delay_s": 0.0,
+    "regulator_gain": 1.0,
+    "regulator_bias_psi": 0.0,
+    "preinflation_offset_psi": 0.0
+  },
+  "source_traces": [
+    "/Users/g1/Developer/Soft-Robot-Arm/course-project/runs/cartesian-four-evaluation/traces/irregular_waypoints-01-randomized-learned.npz",
+    "/Users/g1/Developer/Soft-Robot-Arm/course-project/runs/cartesian-four-evaluation/traces/irregular_waypoints-01-randomized-pid.npz"
+  ]
+}

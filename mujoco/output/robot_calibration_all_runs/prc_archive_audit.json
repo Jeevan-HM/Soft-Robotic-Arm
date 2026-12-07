@@ -1,0 +1,404 @@
+{
+  "archive_sha256": "600e7a2fdea481dbd11cc3a79faf0651981a48840ad6d3ef23e2bf4e90a8c80d",
+  "conditions": [
+    {
+      "name": "coupled/Axial_1-10_coupled.csv",
+      "sha256": "211d1f4a293699ff0b4e9aa5fbdd047447336d03d6436e91749a013f203f135e",
+      "rows": 21045,
+      "duration_s": 210.44027376600002,
+      "active_pressure_min_max_psi": [
+        -0.0069082,
+        10.440914
+      ],
+      "missing_pressure_rows": 7
+    },
+    {
+      "name": "coupled/Axial_1-5_coupled.csv",
+      "sha256": "9d67fb767871fea668c071599dce8d7379adf64a9f03797e29a832b38b6f3a32",
+      "rows": 21025,
+      "duration_s": 210.24039388600002,
+      "active_pressure_min_max_psi": [
+        -0.00954492,
+        5.439674
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/Axial_2-5_coupled.csv",
+      "sha256": "c8bc93af01e5f87d9d126d69c23fd6531549fa78b98b80274043d07a9d0ab8d6",
+      "rows": 21053,
+      "duration_s": 210.520296511,
+      "active_pressure_min_max_psi": [
+        -0.00826172,
+        5.4479885
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/Axial_3-5_coupled.csv",
+      "sha256": "4d22951d5ddf0016c4114447374fd48306b8141b33d5fc2a0bbe85c6345e3219",
+      "rows": 21022,
+      "duration_s": 210.210093474,
+      "active_pressure_min_max_psi": [
+        -0.00891211,
+        5.486713
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/Circular_1-10_coupled.csv",
+      "sha256": "b3dd45bbe65db64661695a4a51b95223d6d7bd8c598904aead97be7eba3ec635",
+      "rows": 21033,
+      "duration_s": 210.320103997,
+      "active_pressure_min_max_psi": [
+        -0.01235742,
+        10.735611
+      ],
+      "missing_pressure_rows": 7
+    },
+    {
+      "name": "coupled/Circular_3-10_coupled.csv",
+      "sha256": "5ffebd714f67edce188dce133dc718974b87e3c9a967d64e33a2bd85ad75fe6b",
+      "rows": 21032,
+      "duration_s": 210.31009584699999,
+      "active_pressure_min_max_psi": [
+        -0.01399219,
+        10.74382
+      ],
+      "missing_pressure_rows": 7
+    },
+    {
+      "name": "coupled/Circular_3-5_coupled.csv",
+      "sha256": "c9cf0830ddd599e09dc09af59f307be50a651e113b663d4dd88432b1823007f3",
+      "rows": 21048,
+      "duration_s": 210.47011351499998,
+      "active_pressure_min_max_psi": [
+        -0.00965039,
+        5.7320685
+      ],
+      "missing_pressure_rows": 5
+    },
+    {
+      "name": "coupled/Triangular_3-10_coupled.csv",
+      "sha256": "78348a8c2eb62355c190b72e1d0a3d0527619aced1a9b433e449d669ebfc4117",
+      "rows": 21029,
+      "duration_s": 210.280264686,
+      "active_pressure_min_max_psi": [
+        -0.01354167,
+        10.168282
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/Triangular_3-5_coupled.csv",
+      "sha256": "709e7e20e46a1a032df9b5088bdc9be3332d1c7d68c1e135716e78690c0fab04",
+      "rows": 21010,
+      "duration_s": 210.090074364,
+      "active_pressure_min_max_psi": [
+        -0.00769922,
+        5.4148006
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/axial_2-10_coupled.csv",
+      "sha256": "ecaca7fad2a2a6f39a3b2da1166ea1d77350910e5d8a00ba11ff00ba75c91fce",
+      "rows": 21020,
+      "duration_s": 210.192561474,
+      "active_pressure_min_max_psi": [
+        -0.00372656,
+        10.464469
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "coupled/axial_3-10_coupled.csv",
+      "sha256": "9d5e891ca3d6a09646c62c537945ddc8bec859808f06880a37e30a78e7e5237e",
+      "rows": 21012,
+      "duration_s": 210.110148302,
+      "active_pressure_min_max_psi": [
+        -0.00713672,
+        10.476967
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/circular_1-5_coupled.csv",
+      "sha256": "09ddf31b6d996892ba5756b6ed693b5a85babe7e9cbdb7723bffa26f10103c7f",
+      "rows": 21015,
+      "duration_s": 210.140441779,
+      "active_pressure_min_max_psi": [
+        -0.00769922,
+        5.7064395
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/circular_2-10_coupled.csv",
+      "sha256": "679ba633f17db7381e7a1a12580b3407bc8c5ccc34a89c538e9d044d404c5c29",
+      "rows": 21036,
+      "duration_s": 210.350423556,
+      "active_pressure_min_max_psi": [
+        -0.00734766,
+        10.73867
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/circular_2-5_coupled.csv",
+      "sha256": "816b78c78e3c52d74047bb2e8a43d839de189d18eb5922a7a3bb57d12a3ae66f",
+      "rows": 21011,
+      "duration_s": 210.10009879400002,
+      "active_pressure_min_max_psi": [
+        -0.00836719,
+        5.7066326
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/triangular_1-10_coupled.csv",
+      "sha256": "daa168bf8ac02a63ee24d45f96cc0b0f275174dd13dec4d3c59d662a4db611ff",
+      "rows": 21036,
+      "duration_s": 210.35130432600002,
+      "active_pressure_min_max_psi": [
+        -0.00871875,
+        10.1205
+      ],
+      "missing_pressure_rows": 9
+    },
+    {
+      "name": "coupled/triangular_1-5_coupled.csv",
+      "sha256": "d8275c75170c07510cd695d66a9c3199ea806dc018dd28ca774ea78a56f07f5d",
+      "rows": 21036,
+      "duration_s": 210.353213625,
+      "active_pressure_min_max_psi": [
+        -0.00926367,
+        5.3851113
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "coupled/triangular_2-10_coupled.csv",
+      "sha256": "cc34990bea48b2c7feb2849c95742d0bc1e5e7027fd07d98da548acd1f4f1b25",
+      "rows": 21004,
+      "duration_s": 210.030301316,
+      "active_pressure_min_max_psi": [
+        -0.00713672,
+        10.112238
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "coupled/triangular_2-5_coupled.csv",
+      "sha256": "b1fb7d24fbbe90284fc4e78a7546e22a32602beedc95be19743400d60a89c5fc",
+      "rows": 21048,
+      "duration_s": 210.471598656,
+      "active_pressure_min_max_psi": [
+        -0.0071543,
+        5.4364395
+      ],
+      "missing_pressure_rows": 8
+    },
+    {
+      "name": "parallel/Axial_1-10_parallel.csv",
+      "sha256": "0ce4f1514f0b307487ebdf21594d05f6ab23cad001042e1a299c606b0a4acf9d",
+      "rows": 19550,
+      "duration_s": 195.490338354,
+      "active_pressure_min_max_psi": [
+        -0.00418359,
+        10.564752
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/Axial_3-5_parallel.csv",
+      "sha256": "0d1558ec1e4cd2b8de649471adcee07491e42e310b8b6c63b3f1ca213d0d8fc0",
+      "rows": 19546,
+      "duration_s": 195.45031385899998,
+      "active_pressure_min_max_psi": [
+        -0.0018457,
+        5.5753417
+      ],
+      "missing_pressure_rows": 7
+    },
+    {
+      "name": "parallel/Circular_3-10_parallel.csv",
+      "sha256": "a82aabcfb0f4687ef38df1d1cb90b1f380048efeb828301f52111c40e3fa042f",
+      "rows": 19547,
+      "duration_s": 195.461378035,
+      "active_pressure_min_max_psi": [
+        -0.00179297,
+        10.720213
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/Triangular_3-10_parallel.csv",
+      "sha256": "2acba8f4020a59e46f74e9b793835b23a0ee10b3360e87599af9fbcda5c7280f",
+      "rows": 19526,
+      "duration_s": 195.25042404200002,
+      "active_pressure_min_max_psi": [
+        -0.02411719,
+        10.121185
+      ],
+      "missing_pressure_rows": 9
+    },
+    {
+      "name": "parallel/axial_1-5_parallel.csv",
+      "sha256": "beb7b62bdc8d53ab0afc8c73f409a6b367faa742a48e9be2bcfc0397305908b3",
+      "rows": 19528,
+      "duration_s": 195.270119308,
+      "active_pressure_min_max_psi": [
+        -0.00500977,
+        5.5763965
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/axial_2-10_parallel.csv",
+      "sha256": "fa873148d3a1c0ba97c81ba308569dc5c790da694675a56c8479dd9ea35fb617",
+      "rows": 19548,
+      "duration_s": 195.470911605,
+      "active_pressure_min_max_psi": [
+        0.28000194,
+        10.353393
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "parallel/axial_2-5_parallel.csv",
+      "sha256": "85d35cd7d94092c49b8a3eaa185e1366cf457afa7a6c680d3543a6ad7189782e",
+      "rows": 19528,
+      "duration_s": 195.27040742900002,
+      "active_pressure_min_max_psi": [
+        0.2789757,
+        5.3923435
+      ],
+      "missing_pressure_rows": 8
+    },
+    {
+      "name": "parallel/axial_3-10_parallel.csv",
+      "sha256": "f289c0d3585d88cef15c7e4a66a0b8b1d15f0b674a57e48c27688c8e873f0662",
+      "rows": 19542,
+      "duration_s": 195.410136428,
+      "active_pressure_min_max_psi": [
+        -0.00182812,
+        10.570359
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/circular_1-10_parallel.csv",
+      "sha256": "1d50127f5a5f63024de292c9bb30be4e20eedee88449fdb718deace1a8e18dcf",
+      "rows": 19535,
+      "duration_s": 195.340409529,
+      "active_pressure_min_max_psi": [
+        -0.00745312,
+        10.7095785
+      ],
+      "missing_pressure_rows": 7
+    },
+    {
+      "name": "parallel/circular_1-5_parallel.csv",
+      "sha256": "b0614e93a3e061d2bd65c4d31685f713cb05c4c76cf884c49fd693d8d2dce151",
+      "rows": 19541,
+      "duration_s": 195.40007306,
+      "active_pressure_min_max_psi": [
+        -0.00186328,
+        5.667363
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/circular_2-10_parallel.csv",
+      "sha256": "653769c54a3b5d54e110b0a75c584e87f14ad427a6270e5536bb3795e159c653",
+      "rows": 21036,
+      "duration_s": 210.350524771,
+      "active_pressure_min_max_psi": [
+        0.3422461,
+        10.747125
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "parallel/circular_2-5_parallel.csv",
+      "sha256": "210394dcd4635189262890048333f27d6913b5cac1b6fffbd4e45bcd4b5b8697",
+      "rows": 21026,
+      "duration_s": 210.250447896,
+      "active_pressure_min_max_psi": [
+        0.27871874,
+        5.7100782
+      ],
+      "missing_pressure_rows": 9
+    },
+    {
+      "name": "parallel/circular_3-5_parallel.csv",
+      "sha256": "fa7ea3e6bbce3ccf0d820fb28496f14c868cfb9b5b8daa98db96a571b96c124c",
+      "rows": 19534,
+      "duration_s": 195.33028957,
+      "active_pressure_min_max_psi": [
+        -0.00341016,
+        5.660965
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "parallel/triangle_1-10_parallel.csv",
+      "sha256": "d0d1ca32166d93c4f9813c394dc6bc100b4ee24d975e5593488bded0037310d1",
+      "rows": 19516,
+      "duration_s": 195.150196221,
+      "active_pressure_min_max_psi": [
+        -0.01529297,
+        10.132453
+      ],
+      "missing_pressure_rows": 6
+    },
+    {
+      "name": "parallel/triangle_1-5_parallel.csv",
+      "sha256": "b5c592a98cb29a18a79cf89f95bb762dacb84823699c5c39133cb5b6a586ad57",
+      "rows": 19515,
+      "duration_s": 195.14741549200002,
+      "active_pressure_min_max_psi": [
+        -0.00606445,
+        5.3853927
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/triangle_3-5_parallel.csv",
+      "sha256": "11d6f002d4dfec8bcfb2415a6e73f96b4c888a05b8b8a287d08a6189dd1281ea",
+      "rows": 19541,
+      "duration_s": 195.400103076,
+      "active_pressure_min_max_psi": [
+        -0.02348437,
+        5.3419394
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/triangular_2-10_parallel.csv",
+      "sha256": "21bc6299596b1424d8579ac9f78a799d86f03c32020d7a9fe7b258490e5abb08",
+      "rows": 21037,
+      "duration_s": 210.360361586,
+      "active_pressure_min_max_psi": [
+        0.12461133,
+        10.150963
+      ],
+      "missing_pressure_rows": 1
+    },
+    {
+      "name": "parallel/triangular_2-5_parallel.csv",
+      "sha256": "6fc1abfb3d12d8936eb3e17956aab192080dbb56bdf7341534cfa60d115f1038",
+      "rows": 21046,
+      "duration_s": 210.45005892,
+      "active_pressure_min_max_psi": [
+        0.11494336,
+        5.3716464
+      ],
+      "missing_pressure_rows": 5
+    }
+  ],
+  "role": "36 historical sealed-reservoir calibration conditions; separate plumbing from the active-eight runs",
+  "condition_count": 36,
+  "data_role": "historical_calibration_only"
+}

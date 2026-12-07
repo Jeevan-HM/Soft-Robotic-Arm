@@ -1,0 +1,21 @@
+# Local environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Generated controller artifacts
+runs/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.mp4
+
+# macOS metadata
+.DS_Store

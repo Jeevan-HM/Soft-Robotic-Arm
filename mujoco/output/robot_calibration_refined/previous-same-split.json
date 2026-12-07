@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "regulators": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "B",
+    "C",
+    "D"
+  ],
+  "model": "identified six-mode tip-pose response; native mass-spring dynamics; estimated interior backbone",
+  "calibration_date": "2026-11-19",
+  "timestep_s": 0.005,
+  "command_max_psi": 10.0,
+  "pressure_zero_psi": [
+    0.0638,
+    0.7247,
+    0.04035,
+    0.3328,
+    0.7767,
+    0.83815,
+    0.8371999999999999,
+    0.0701
+  ],
+  "pressure_gain": [
+    0.8464637376694573,
+    0.9100946893154972,
+    0.8814504400714487,
+    0.8924631660688,
+    0.9143043647812135,
+    0.8322833332228721,
+    1.090189197642273,
+    0.8287665835382501
+  ],
+  "pressure_delay_s": [
+    0.36512214271980953,
+    0.6601071620111154,
+    0.7904207658164151,
+    0.7389993756315448,
+    0.5860801780763074,
+    0.9681962897215894,
+    1.331284227141594,
+    1.2255445855551796
+  ],
+  "pressure_tau_fill_s": [
+    0.1797589878192381,
+    0.22055523943308997,
+    0.2169885565422086,
+    0.31154044901819766,
+    0.2228169322207553,
+    1.5061806996924774,
+    1.0807525483600586,
+    0.9283850731282955
+  ],
+  "pressure_tau_vent_s": [
+    0.1797589878192381,
+    0.22055523943308997,
+    0.2169885565422086,
+    0.31154044901819766,
+    0.2228169322207553,
+    1.5061806996924774,
+    1.0807525483600586,
+    0.9283850731282955
+  ],
+  "pressure_power": [
+    0.3500000020268944,
+    0.3500000020268944,
+    0.3500000020268944,
+    0.3500000020268944,
+    0.3500000020268944,
+    0.8005897492903443,
+    0.7011446723026056,
+    0.3773245972655794
+  ],
+  "pressure_softening_psi": 0.15,
+  "pressure_deadband_psi": 0.1,
+  "modal_omega_rad_s": 30.000000000000004,
+  "compliance": [
+    [
+      0.001094895786113213,
+      -0.0053790431857419,
+      -0.0017421465373986043,
+      -0.03274693919210918,
+      0.015620341510269161,
+      -0.007182827686748443
+    ],
+    [
+      -0.0018775280942813755,
+      -0.006610070040044924,
+      -0.001988632339700312,
+      -0.048856280448742864,
+      0.006389322777329935,
+      0.0038424943611321967
+    ],
+    [
+      -0.0011925359508670299,
+      -0.003963780208617941,
+      -0.0011747754834250015,
+      -0.032511921520721014,
+      0.008221799180571617,
+      -0.00021146701971448453
+    ],
+    [
+      0.0007679826699477526,
+      -0.0002683052175492034,
+      -0.0016946110615526384,
+      -0.007362188451067438,
+      -0.011913453854441326,
+      0.002077139498839441
+    ],
+    [
+      -0.002175097999087978,
+      -0.00198364625309847,
+      -0.0003510497876278622,
+      -0.01599588131685693,
+      0.008097708985852395,
+      0.0011551795744476638
+    ],
+    [
+      0.006705780807392386,
+      0.000609305787383132,
+      -0.0032221442615641333,
+      0.0008549598362727262,
+      -0.05346441994665606,
+      0.0034358871585989112
+    ],
+    [
+      0.0002450157558521949,
+      0.009270216195216837,
+      -0.004574695173099371,
+      0.0778284628248347,
+      0.00327588591497594,
+      0.0007398744276198325
+    ],
+    [
+      -0.020716355862335483,
+      -0.002653889765365015,
+      -0.006450667029261779,
+      0.0005460778504058104,
+      0.15926172335940753,
+      -0.013433175959373407
+    ]
+  ],
+  "rest_tip_m": [
+    0.0709548591560892,
+    -0.008160553800790572,
+    -0.2992686489519012
+  ],
+  "source": {
+    "training": [
+      {
+        "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.046074,
+          10.046074
+        ],
+        "base_to_tip_distance_m": 0.3087904666160798,
+        "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+      },
+      {
+        "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.043984,
+          10.043984
+        ],
+        "base_to_tip_distance_m": 0.3282816336314592,
+        "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+      },
+      {
+        "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.04367,
+          10.04367
+        ],
+        "base_to_tip_distance_m": 0.332885244351141,
+        "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+      },
+      {
+        "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.045919,
+          10.045919
+        ],
+        "base_to_tip_distance_m": 0.31705004100505974,
+        "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+      },
+      {
+        "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.048558,
+          10.048558
+        ],
+        "base_to_tip_distance_m": 0.3104081933775347,
+        "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+      },
+      {
+        "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044708,
+          10.044708
+        ],
+        "base_to_tip_distance_m": 0.3284805130101828,
+        "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+      },
+      {
+        "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.078928,
+          10.078928
+        ],
+        "base_to_tip_distance_m": 0.33387154944022296,
+        "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+      },
+      {
+        "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.043578,
+          10.043578
+        ],
+        "base_to_tip_distance_m": 0.3176670856019888,
+        "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+      },
+      {
+        "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.048636,
+          10.048636
+        ],
+        "base_to_tip_distance_m": 0.3107362339030377,
+        "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+      },
+      {
+        "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.047234,
+          10.047234
+        ],
+        "base_to_tip_distance_m": 0.3287438264625111,
+        "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+      },
+      {
+        "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.079615,
+          10.079615
+        ],
+        "base_to_tip_distance_m": 0.3339941515661711,
+        "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+      },
+      {
+        "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.075306,
+          10.075306
+        ],
+        "base_to_tip_distance_m": 0.318272024346017,
+        "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+      }
+    ],
+    "validation": [
+      "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv"
+    ],
+    "coordinate_frame": "RB003 minus RB002, rotated by baseline RB001 quaternion, then proper Y-up to Z-up rotation",
+    "fit_script_sha256": "371c080549776d08e1ab3fb8b538a65d34044faf1890d300c8c1e95f95ecd1a6"
+  },
+  "fit": {
+    "success": true,
+    "objective_mse_mm2_per_axis": 2.172998152696273,
+    "translation_first": true,
+    "orientation_fitted_after_pressure_features": true,
+    "modal_omega_bounds_rad_s": [
+      0.5,
+      30.0
+    ],
+    "pressure_power_bounds": [
+      0.35,
+      1.5
+    ]
+  },
+  "limitations": [
+    "Eight active regulators; do not substitute for historical sealed-A PRC plumbing.",
+    "Actuator calibration covers zero and 10 psi commands; intermediate setpoints are interpolations.",
+    "November training stages have no exhaust recovery interval; vent tau equals fill tau as an explicit unvalidated assumption.",
+    "Combined-actuator coupling and exhaust hysteresis are not identifiable from single-actuator training alone.",
+    "Native modes predict tip pose. Displayed backbone is interpolated, not a calibrated FEM strain/contact solution.",
+    "Modal mass normalisation and stiffness are effective response parameters, not identified material properties."
+  ]
+}

@@ -1,0 +1,4247 @@
+{
+  "schema_version": 3,
+  "regulators": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "B",
+    "C",
+    "D"
+  ],
+  "model": "December limit-cycle refit: command-to-motion and pressure-observation dynamics; native tip-pose modes",
+  "calibration_date": "2026-12-06",
+  "timestep_s": 0.005,
+  "command_max_psi": 10.0,
+  "pressure_zero_psi": [
+    0.0736,
+    0.5344,
+    0.06,
+    0.0675,
+    0.1209,
+    1.1737,
+    0.0797,
+    0.0366
+  ],
+  "pressure_gain": [
+    1.030354280543575,
+    1.189280891922937,
+    1.123886339827185,
+    1.117918220848478,
+    1.1813403641761127,
+    1.04582501624369,
+    1.356245795862148,
+    0.9855680489528681
+  ],
+  "pressure_delay_s": [
+    0.516676697879714,
+    6.0562009367054326e-12,
+    0.15873105316923403,
+    0.22061749190305524,
+    5.26567736653602e-10,
+    0.0640543762210842,
+    0.023362364397746187,
+    0.4862916805000077
+  ],
+  "pressure_tau_fill_s": [
+    0.020245174354585973,
+    0.4136476885633994,
+    0.29371583738467316,
+    0.21748555253874183,
+    0.3679496001376322,
+    1.1346114996031431,
+    2.3257965662679037,
+    0.5983110356743622
+  ],
+  "pressure_tau_vent_s": [
+    0.050561216876801665,
+    0.6047700573258271,
+    0.46615128979009046,
+    0.32699161561129586,
+    0.6015085739638749,
+    1.3123951720516327,
+    1.7109148515489327,
+    0.9977274846462952
+  ],
+  "pressure_power": [
+    0.2877071006958904,
+    0.2877071006958904,
+    0.2877071006958904,
+    0.2877071006958904,
+    0.2877071006958904,
+    0.4372499690662776,
+    0.2,
+    0.2
+  ],
+  "pressure_softening_psi": 0.015,
+  "pressure_deadband_psi": 0.0,
+  "modal_omega_rad_s": 30.0,
+  "compliance": [
+    [
+      -0.025084241379831458,
+      0.010294047544592374,
+      -0.0014275886354101176,
+      0.09595054331148255,
+      -0.13390928089839702,
+      -0.007919222998852995
+    ],
+    [
+      -0.03239029254606114,
+      0.03850689889117618,
+      -0.00996017476818396,
+      0.17744231747162267,
+      0.12000180722823553,
+      0.024361333669287933
+    ],
+    [
+      0.03144258648941044,
+      0.043753667573243483,
+      -0.016280920684822286,
+      0.04977498557261455,
+      -0.046456258152809425,
+      -0.012639182070690515
+    ],
+    [
+      -0.028640594104537388,
+      -0.06977619244291518,
+      0.01669882955636642,
+      -0.18094232680560762,
+      0.2458580201309523,
+      0.017007133534920633
+    ],
+    [
+      0.060221283120841976,
+      -0.05159540246091798,
+      0.00034006037675460033,
+      -0.3581579463152578,
+      -0.22638490734644662,
+      -0.028172163910530453
+    ],
+    [
+      0.02544597352555391,
+      0.009087950269052314,
+      -0.007226533832289299,
+      0.05697105294311981,
+      -0.21331727615718518,
+      -0.008413434109184883
+    ],
+    [
+      -0.012780237091107226,
+      0.04941010901665687,
+      -0.020831880997122406,
+      0.3840909358405546,
+      0.10058933658483901,
+      0.01629465067348498
+    ],
+    [
+      -0.03907719532438638,
+      -0.010974805471888106,
+      -0.016640108445415545,
+      -0.03391731536995108,
+      0.29356669188164136,
+      -0.03193655932649769
+    ],
+    [
+      -0.02152228641180059,
+      0.008327122470526431,
+      -0.0016033571725743998,
+      0.03111005979871925,
+      -0.05007007441200521,
+      0.00826572935439701
+    ],
+    [
+      -0.0009366830515046353,
+      -0.005024657446587195,
+      -0.002134700447683336,
+      -0.08084496411195649,
+      0.03587091964712555,
+      -0.00306472747562627
+    ],
+    [
+      0.012809994611010938,
+      0.0024250648149237537,
+      -0.001381988998334236,
+      -0.0435363362805829,
+      -0.03191609236055409,
+      -0.0045861578801066625
+    ],
+    [
+      -0.008783499326163688,
+      -0.010587482863159409,
+      0.0031291966832623966,
+      -0.03495854478583619,
+      0.02772020309051516,
+      0.00464466176172796
+    ],
+    [
+      0.019084471136243272,
+      -0.009781442739976505,
+      0.0015871399065669819,
+      -0.08174287292808706,
+      -0.00714464445513112,
+      -0.01031503759165645
+    ],
+    [
+      0.017704602052374313,
+      0.004490670522416151,
+      -0.0032740943107319107,
+      0.07571006061331614,
+      -0.23850345226966996,
+      0.0011004406594559354
+    ],
+    [
+      -0.005650912928266859,
+      0.02836122436303251,
+      -0.015086292935440053,
+      0.28728603665484814,
+      0.09881895593600026,
+      0.010172792940383982
+    ],
+    [
+      -0.026386171012857094,
+      -0.013747955736184644,
+      -0.005539466171767605,
+      -0.11455468806295188,
+      0.3275415036503499,
+      -0.021004844305306
+    ],
+    [
+      -6.081637702071035e-05,
+      0.015890135557418635,
+      -0.0029710652249223873,
+      0.053500036000421476,
+      0.15002190147018055,
+      -0.011918543272961877
+    ],
+    [
+      -0.014345176949836107,
+      -0.010411042295431588,
+      -0.004812325648088414,
+      -0.007398643220174071,
+      -0.04814253228464054,
+      0.020217383799030993
+    ],
+    [
+      0.03851167574716992,
+      0.0246629673653704,
+      0.0011671281524341466,
+      0.1622935620790204,
+      -0.18703220888772584,
+      0.0036595689281274336
+    ],
+    [
+      0.02813399974400473,
+      -0.0002904690799410902,
+      -0.00024842982427559726,
+      -0.12972323913119738,
+      -0.07067432493057445,
+      -0.007872300212784815
+    ],
+    [
+      -0.08583588889994863,
+      -0.04383075610839811,
+      0.001806738214761762,
+      -0.08754489672930434,
+      0.2621347175419474,
+      0.035376704530734014
+    ],
+    [
+      0.05393657045974739,
+      0.015585131267942713,
+      -0.0005413853059514759,
+      -0.013396487183481897,
+      -0.31995099011637174,
+      -0.005866456947361633
+    ]
+  ],
+  "rest_tip_m": [
+    0.027576388292701877,
+    -0.01975764354966228,
+    -0.3056883148318764
+  ],
+  "source": {
+    "training": [
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_20261204_123720.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.19217,
+          7.19217
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "407c4798ecded33e97007949def691ad5d48b1ba1db94184a27963eeb5b77106"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.200019,
+          7.200019
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "06407dbda1a9c2a8f53befb856d55db03e5bb219800520482c0a878000ca8d69"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.233307,
+          7.233307
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "1ba7b833b5a73636da4104496acd8b46c6d75007e5f3e237f1ee1987e7a74da3"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_20261204_125651.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 6,
+        "stale_or_invalid_pressure_rows": 6,
+        "baseline_window_s": [
+          4.540902,
+          6.540902
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "c3e925ef0aa50cc1518e5f8708c0007ad3a22422814ed2df967b3729440115c4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 3,
+        "stale_or_invalid_pressure_rows": 3,
+        "baseline_window_s": [
+          4.538036,
+          6.538036
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "001b7fcb4b5a4b9290ecdeb0b346566326babbe2dc56c83f9e791d94939c1b0b"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_20261204_140504.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.436597,
+          6.436597
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "a66e682d382c808dc149d497ce3a09314c233d5ca08c56734047f9ce466cd60e"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.439562,
+          6.439562
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "058282902dbffd50ab92e7d2d6e78185c66d4c440aee2fb6bd4e8e630594972b"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_20261204_141246.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.196609,
+          7.196609
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "a74d5489e33388a038c31a160f96f2437adeacc71ef13a172564a52918a970c4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.193852,
+          7.193852
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "871c36b986b469114e351321ec0a8604944a1ff8956d8ae027ac5c5383cf23d3"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_20261204_142649.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.434511,
+          6.434511
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "134fc2250187b7ba4ba0ec4e638e88987a7cc216b8e5d533951c3441d980ba1a"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.43131,
+          6.43131
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "76721529eddfdc7f84b72d2775fe3138e49c512255c2389095183c48f96a01da"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_20261204_143513.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.187253,
+          7.187253
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "dfc4ae6c7d84bcf2a99ada88eb76e13a41ad512f5480f792b07c0411c2ea7ca4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.193076,
+          7.193076
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "ec39604baf39e2daea9dac7aa8fd836c5cc7c0d306436c25a5482d324934ccd4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_20261204_144732.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.428465,
+          6.428465
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "5cf49448fcaee051b27ac99c7f36c03c48f9ce826c395624999d887c1ad1bfdb"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.439722,
+          6.439722
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "91191fea0e476884c594d74e7ab08648f2c148cfcfa95d0bc852c0e56cf24ac8"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_reverse_1.5-5psi_0.1Hz_20261204_150040.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.215418,
+          7.215418
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "d600cd239b4f51256a8a485a37e4a46fd7b98fe3be030cbce8919590516f2643"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-5psi_0.1Hz_pulse10_20261204_150434.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.293475,
+          7.293475
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "0bb2fe9ef2bc545cfacb038cb256dd14a239896661fa0402423bdab31255dfdf"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_20261204_152035.csv",
+        "rows": 10900,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.537533,
+          6.537533
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "31862e8e07a8468524927f172bc2aa62734b481e1d7fd7d209496360c1acac6b"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_pulse10_20261204_152901.csv",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.430404,
+          6.430404
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "b8d1190a403bb064ce3c55fc90b19c85f94819e61a6b556509c62ab4c67f8b1f"
+      }
+    ],
+    "calibration": [
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_20261204_123720.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.19217,
+          7.19217
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "407c4798ecded33e97007949def691ad5d48b1ba1db94184a27963eeb5b77106"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.200019,
+          7.200019
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "06407dbda1a9c2a8f53befb856d55db03e5bb219800520482c0a878000ca8d69"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.233307,
+          7.233307
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "1ba7b833b5a73636da4104496acd8b46c6d75007e5f3e237f1ee1987e7a74da3"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_20261204_125651.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 6,
+        "stale_or_invalid_pressure_rows": 6,
+        "baseline_window_s": [
+          4.540902,
+          6.540902
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "c3e925ef0aa50cc1518e5f8708c0007ad3a22422814ed2df967b3729440115c4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 3,
+        "stale_or_invalid_pressure_rows": 3,
+        "baseline_window_s": [
+          4.538036,
+          6.538036
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "001b7fcb4b5a4b9290ecdeb0b346566326babbe2dc56c83f9e791d94939c1b0b"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_20261204_140504.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.436597,
+          6.436597
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "a66e682d382c808dc149d497ce3a09314c233d5ca08c56734047f9ce466cd60e"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.439562,
+          6.439562
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "058282902dbffd50ab92e7d2d6e78185c66d4c440aee2fb6bd4e8e630594972b"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_20261204_141246.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.196609,
+          7.196609
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "a74d5489e33388a038c31a160f96f2437adeacc71ef13a172564a52918a970c4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.193852,
+          7.193852
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "871c36b986b469114e351321ec0a8604944a1ff8956d8ae027ac5c5383cf23d3"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_20261204_142649.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.434511,
+          6.434511
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "134fc2250187b7ba4ba0ec4e638e88987a7cc216b8e5d533951c3441d980ba1a"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.43131,
+          6.43131
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "76721529eddfdc7f84b72d2775fe3138e49c512255c2389095183c48f96a01da"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_20261204_143513.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.187253,
+          7.187253
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "dfc4ae6c7d84bcf2a99ada88eb76e13a41ad512f5480f792b07c0411c2ea7ca4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.193076,
+          7.193076
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "ec39604baf39e2daea9dac7aa8fd836c5cc7c0d306436c25a5482d324934ccd4"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_20261204_144732.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.428465,
+          6.428465
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "5cf49448fcaee051b27ac99c7f36c03c48f9ce826c395624999d887c1ad1bfdb"
+      },
+      {
+        "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.439722,
+          6.439722
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "91191fea0e476884c594d74e7ab08648f2c148cfcfa95d0bc852c0e56cf24ac8"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_reverse_1.5-5psi_0.1Hz_20261204_150040.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.215418,
+          7.215418
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "d600cd239b4f51256a8a485a37e4a46fd7b98fe3be030cbce8919590516f2643"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-5psi_0.1Hz_pulse10_20261204_150434.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          5.293475,
+          7.293475
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "0bb2fe9ef2bc545cfacb038cb256dd14a239896661fa0402423bdab31255dfdf"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_20261204_152035.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10900,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.537533,
+          6.537533
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "31862e8e07a8468524927f172bc2aa62734b481e1d7fd7d209496360c1acac6b"
+      },
+      {
+        "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_pulse10_20261204_152901.csv",
+        "data_role": "dynamic_calibration",
+        "rows": 10901,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "baseline_window_s": [
+          4.430404,
+          6.430404
+        ],
+        "base_mount_vector_m": [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ],
+        "tracking": "tip body only, OptiTrack world frame",
+        "sha256": "b8d1190a403bb064ce3c55fc90b19c85f94819e61a6b556509c62ab4c67f8b1f"
+      }
+    ],
+    "data_role": "train",
+    "validation": [],
+    "testing": [
+      "all_in_phase_1.5-5psi_0.1Hz_20261204_151636",
+      "circle_reverse_1.5-9psi_0.1Hz_20261204_152428",
+      "figure_eight_1.5-5psi_0.1Hz_20261204_150827",
+      "line_S1_1.5-7psi_0.1Hz_20261204_144300",
+      "line_S2_1.5-7psi_0.1Hz_20261204_135803",
+      "line_S3_1.5-7psi_0.1Hz_20261204_125147",
+      "line_S4_1.5-7psi_0.1Hz_20261204_142047"
+    ],
+    "fit_script_sha256": "31f2c284af5f45ca77edc47c72cd52d9a309eb6eb818e69fa4cab7c67a0cfd18",
+    "setup_registration": "nearest baseline RB002-minus-RB001 vector; no filename, future tracking, scale or time-shift fitting",
+    "train": [
+      "line_S3_1.5-5psi_0.1Hz_20261204_123720",
+      "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320",
+      "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730",
+      "line_S3_1.5-9psi_0.1Hz_20261204_125651",
+      "line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048",
+      "line_S2_1.5-9psi_0.1Hz_20261204_140504",
+      "line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857",
+      "line_S4_1.5-5psi_0.1Hz_20261204_141246",
+      "line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657",
+      "line_S4_1.5-9psi_0.1Hz_20261204_142649",
+      "line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118",
+      "line_S1_1.5-5psi_0.1Hz_20261204_143513",
+      "line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902",
+      "line_S1_1.5-9psi_0.1Hz_20261204_144732",
+      "line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134",
+      "circle_reverse_1.5-5psi_0.1Hz_20261204_150040",
+      "circle_1.5-5psi_0.1Hz_pulse10_20261204_150434",
+      "circle_1.5-9psi_0.1Hz_20261204_152035",
+      "circle_1.5-9psi_0.1Hz_pulse10_20261204_152901"
+    ],
+    "excluded_flagged": [
+      "circle_1.5-5psi_0.1Hz_20261204_145644",
+      "line_S2_1.5-5psi_0.1Hz_20261204_134954",
+      "line_S2_1.5-5psi_0.1Hz_pulse10_20261204_135402",
+      "s1_wave_1.5-5psi_0.1Hz_20261204_151246"
+    ]
+  },
+  "fit": {
+    "optimizer": "bounded Nelder-Mead plus L-BFGS-B with regularized variable projection",
+    "initial_iterations": 500,
+    "iterations": 6,
+    "optimizer_success": false,
+    "training_position_mse_mm2_per_axis": 0.6521058638816818,
+    "final_coefficients_fit_at_native_timestep_s": 0.005,
+    "theta": [
+      0.2877071006958904,
+      0.4372499690662776,
+      0.2,
+      0.2,
+      -3.9111797224463323,
+      -3.628412726061901,
+      0.2686468274077066,
+      -2.3025850929940455,
+      2.1306937134020947,
+      0.9125182647253853
+    ],
+    "feature_order": [
+      "8 fast",
+      "8 creep",
+      "6 column pairs"
+    ]
+  },
+  "limitations": [
+    "Optimiser budgets capped for run time (Nelder-Mead 600/500, L-BFGS-B 6, Powell 5 iterations); a local, not exhaustive, fit.",
+    "Fitted on 19 December limit-cycle runs (0.1 Hz sines, 5/9 psi); 7 runs held out as a test set.",
+    "Tip body only: displacements are in the OptiTrack world frame; absolute rest pose is taken from the November model.",
+    "Only 0.1 Hz periodic drives were recorded; behaviour at other frequencies is not identified."
+  ],
+  "context_pressure_gain": [
+    [
+      1.030354280543575,
+      1.189280891922937,
+      1.123886339827185,
+      1.117918220848478,
+      1.1813403641761127,
+      1.04582501624369,
+      1.356245795862148,
+      0.9855680489528681
+    ]
+  ],
+  "pressure_delay_vent_s": [
+    0.2141556505105987,
+    2.0595955599433785e-10,
+    0.017584235449081182,
+    0.08595657003454348,
+    3.0476431686875815e-10,
+    5.862762642760298e-14,
+    2.4860320777856068e-06,
+    0.26312682180520547
+  ],
+  "vent_response_identified": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "feature_pressure_scale_psi": [
+    8.279438018420041,
+    9.00257964731389,
+    8.830451318846476,
+    8.827681269609545,
+    9.008531532293492,
+    8.494168018623393,
+    10.937507982746737,
+    8.04083701544908
+  ],
+  "deformation_tau_rise_s": [
+    0.020016872772897508,
+    0.020016872772897508,
+    0.020016872772897508,
+    0.020016872772897508,
+    0.020016872772897508,
+    0.026558306277973134,
+    0.026558306277973134,
+    0.026558306277973134
+  ],
+  "deformation_tau_fall_s": [
+    1.3081930415231318,
+    1.3081930415231318,
+    1.3081930415231318,
+    1.3081930415231318,
+    1.3081930415231318,
+    0.10000000000000002,
+    0.10000000000000002,
+    0.10000000000000002
+  ],
+  "creep_tau_s": 8.420706342570387,
+  "initial_relaxation_tau_s": 2.4905865991646854,
+  "mount_contexts_m": [
+    [
+      -0.1649404941839606,
+      -0.05997437369667753,
+      -0.11877192777861877
+    ]
+  ],
+  "mount_context_radius_m": 0.03,
+  "context_rest_pose": [
+    [
+      0.028408351332553212,
+      -0.01968040106992397,
+      -0.3048294288897205,
+      0.05073720281091199,
+      -0.026756871257562383,
+      0.0030786614400541137
+    ]
+  ],
+  "default_context": 0,
+  "command_response": {
+    "schema_version": 2,
+    "regulators": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B",
+      "C",
+      "D"
+    ],
+    "model": "latent command-to-motion activation; not a measurement of chamber pressure",
+    "calibration_date": "2026-11-19",
+    "timestep_s": 0.005,
+    "command_max_psi": 10.0,
+    "pressure_zero_psi": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pressure_gain": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "pressure_delay_s": [
+      1.9586137687852259,
+      1.9586137687852259,
+      0.027497476282491915,
+      1.9586137687852259,
+      0.02749747628249192,
+      0.05974285361264457,
+      0.30302189405839053,
+      0.7999281577839893
+    ],
+    "pressure_tau_fill_s": [
+      4.865546377680699,
+      4.865540481799343,
+      0.6001281385574578,
+      4.865538173095567,
+      0.6001247278631971,
+      0.6748550450998068,
+      6.0,
+      1.7340892553869216
+    ],
+    "pressure_tau_vent_s": [
+      0.6269387066059018,
+      0.6269387066059018,
+      0.6269387066059018,
+      0.6269387066059018,
+      0.6269387066059018,
+      1.041044487464913,
+      3.7514983212954003,
+      0.10000000000000002
+    ],
+    "pressure_power": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.3407306601665517,
+      0.2,
+      0.2
+    ],
+    "pressure_softening_psi": 0.015,
+    "pressure_deadband_psi": 0.0,
+    "modal_omega_rad_s": 30.0,
+    "compliance": [
+      [
+        0.002146145221358268,
+        0.002343680332606098,
+        -0.00040088003832950076,
+        0.04545912066575909,
+        0.004250674154756242,
+        0.0016787138118037513
+      ],
+      [
+        0.0021459614553300584,
+        0.0023437628725588994,
+        -0.00040095391552629134,
+        0.04545901359564159,
+        0.004251990637536775,
+        0.0016785860654347758
+      ],
+      [
+        0.003384164644949737,
+        -0.019617379263451497,
+        -0.004708136822947268,
+        -0.14860487249056994,
+        -0.029920218771621928,
+        -0.005259251870878149
+      ],
+      [
+        0.002145889498950191,
+        0.0023437951920452674,
+        -0.00040098285995011196,
+        0.04545897166592606,
+        0.004252506138834896,
+        0.0016785360425322575
+      ],
+      [
+        0.00338439278629013,
+        -0.0196176774275003,
+        -0.0047082365256000715,
+        -0.14860831584815423,
+        -0.029922203863132005,
+        -0.0052591682578319
+      ],
+      [
+        0.025746941940309017,
+        0.008518199687621986,
+        -0.005520065997021944,
+        0.04283551965774124,
+        -0.19641051474039964,
+        -0.007382299878154424
+      ],
+      [
+        -0.017919933952806142,
+        0.07743072023074318,
+        -0.035262177224209296,
+        0.6018070771612892,
+        0.15117574070230344,
+        0.03045865328091275
+      ],
+      [
+        -0.036129154296607666,
+        -0.011031575114014537,
+        -0.013788554325221358,
+        -0.035412650220605184,
+        0.26095442257727186,
+        -0.026745150148096166
+      ],
+      [
+        0.01180280734476127,
+        -0.004676903515899527,
+        0.004818472728681906,
+        0.013179891085889767,
+        -0.012030494466245913,
+        0.003146702159446965
+      ],
+      [
+        0.01180280253440412,
+        -0.004676910778378444,
+        0.004818465057138079,
+        0.013179712827129177,
+        -0.012030510986902694,
+        0.0031466933790836806
+      ],
+      [
+        -0.012223472649463916,
+        -0.008126885119566789,
+        -0.00764495013788052,
+        -0.22310287987066693,
+        -0.010695506016756532,
+        -0.008587085064328183
+      ],
+      [
+        0.011802800650395571,
+        -0.004676913621912016,
+        0.004818462056360298,
+        0.013179643027027755,
+        -0.012030517456374783,
+        0.0031466899409581975
+      ],
+      [
+        -0.01222348433130522,
+        -0.008126886964159275,
+        -0.007644957273316933,
+        -0.22310301264240426,
+        -0.010695506946283103,
+        -0.008587093340621728
+      ],
+      [
+        0.029223332071681683,
+        0.008435025921358986,
+        -0.006215120948643027,
+        0.11161492955999797,
+        -0.3562426418864179,
+        -0.0014484500830673685
+      ],
+      [
+        -0.002161003385931451,
+        0.011146540327447331,
+        -0.0037479981095798454,
+        0.14680898439988468,
+        0.06135246579242307,
+        0.0020328874434516475
+      ],
+      [
+        -0.04129168346228887,
+        -0.02059768210850117,
+        -0.012383903750299057,
+        -0.14392051464975492,
+        0.4584720273604769,
+        -0.0362016733087434
+      ],
+      [
+        -0.01977363450443888,
+        0.0057931614538384475,
+        -0.0033929671104480563,
+        0.08107161256569008,
+        0.18307905403018573,
+        0.0017346279546632342
+      ],
+      [
+        -0.00621610081009141,
+        0.0038757373517351065,
+        -0.0016667455235333986,
+        0.036415307291050386,
+        0.02565299924179089,
+        0.005451573344158244
+      ],
+      [
+        0.00414509404209833,
+        0.007444389480636021,
+        -0.0009849336903114817,
+        0.09198791977636309,
+        -0.05868709809018639,
+        0.008516454690897221
+      ],
+      [
+        -0.010093251427417373,
+        -0.011889861094605847,
+        -0.004757961596575989,
+        -0.15424552781607825,
+        0.1259687891360735,
+        -0.003122631441405886
+      ],
+      [
+        0.008926701123295326,
+        -0.0035402567616225978,
+        -0.003041495839367115,
+        -0.020270383744741032,
+        -0.08334688962149484,
+        0.01149776766224274
+      ],
+      [
+        0.018408904163266373,
+        -0.0008175012262505486,
+        -0.0005499307049448743,
+        -0.032011446240493575,
+        -0.19859391586882208,
+        0.013718278916876173
+      ]
+    ],
+    "rest_tip_m": [
+      0.027576388292701877,
+      -0.01975764354966228,
+      -0.3056883148318764
+    ],
+    "source": {
+      "training": [
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_20261204_123720.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.19217,
+            7.19217
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "407c4798ecded33e97007949def691ad5d48b1ba1db94184a27963eeb5b77106"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.200019,
+            7.200019
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "06407dbda1a9c2a8f53befb856d55db03e5bb219800520482c0a878000ca8d69"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.233307,
+            7.233307
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "1ba7b833b5a73636da4104496acd8b46c6d75007e5f3e237f1ee1987e7a74da3"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_20261204_125651.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 6,
+          "stale_or_invalid_pressure_rows": 6,
+          "baseline_window_s": [
+            4.540902,
+            6.540902
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "c3e925ef0aa50cc1518e5f8708c0007ad3a22422814ed2df967b3729440115c4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 3,
+          "stale_or_invalid_pressure_rows": 3,
+          "baseline_window_s": [
+            4.538036,
+            6.538036
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "001b7fcb4b5a4b9290ecdeb0b346566326babbe2dc56c83f9e791d94939c1b0b"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_20261204_140504.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.436597,
+            6.436597
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "a66e682d382c808dc149d497ce3a09314c233d5ca08c56734047f9ce466cd60e"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.439562,
+            6.439562
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "058282902dbffd50ab92e7d2d6e78185c66d4c440aee2fb6bd4e8e630594972b"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_20261204_141246.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.196609,
+            7.196609
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "a74d5489e33388a038c31a160f96f2437adeacc71ef13a172564a52918a970c4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.193852,
+            7.193852
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "871c36b986b469114e351321ec0a8604944a1ff8956d8ae027ac5c5383cf23d3"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_20261204_142649.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.434511,
+            6.434511
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "134fc2250187b7ba4ba0ec4e638e88987a7cc216b8e5d533951c3441d980ba1a"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.43131,
+            6.43131
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "76721529eddfdc7f84b72d2775fe3138e49c512255c2389095183c48f96a01da"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_20261204_143513.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.187253,
+            7.187253
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "dfc4ae6c7d84bcf2a99ada88eb76e13a41ad512f5480f792b07c0411c2ea7ca4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.193076,
+            7.193076
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "ec39604baf39e2daea9dac7aa8fd836c5cc7c0d306436c25a5482d324934ccd4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_20261204_144732.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.428465,
+            6.428465
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "5cf49448fcaee051b27ac99c7f36c03c48f9ce826c395624999d887c1ad1bfdb"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.439722,
+            6.439722
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "91191fea0e476884c594d74e7ab08648f2c148cfcfa95d0bc852c0e56cf24ac8"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_reverse_1.5-5psi_0.1Hz_20261204_150040.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.215418,
+            7.215418
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "d600cd239b4f51256a8a485a37e4a46fd7b98fe3be030cbce8919590516f2643"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-5psi_0.1Hz_pulse10_20261204_150434.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.293475,
+            7.293475
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "0bb2fe9ef2bc545cfacb038cb256dd14a239896661fa0402423bdab31255dfdf"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_20261204_152035.csv",
+          "rows": 10900,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.537533,
+            6.537533
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "31862e8e07a8468524927f172bc2aa62734b481e1d7fd7d209496360c1acac6b"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_pulse10_20261204_152901.csv",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.430404,
+            6.430404
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "b8d1190a403bb064ce3c55fc90b19c85f94819e61a6b556509c62ab4c67f8b1f"
+        }
+      ],
+      "calibration": [
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_20261204_123720.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.19217,
+            7.19217
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "407c4798ecded33e97007949def691ad5d48b1ba1db94184a27963eeb5b77106"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.200019,
+            7.200019
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "06407dbda1a9c2a8f53befb856d55db03e5bb219800520482c0a878000ca8d69"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.233307,
+            7.233307
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "1ba7b833b5a73636da4104496acd8b46c6d75007e5f3e237f1ee1987e7a74da3"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_20261204_125651.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 6,
+          "stale_or_invalid_pressure_rows": 6,
+          "baseline_window_s": [
+            4.540902,
+            6.540902
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "c3e925ef0aa50cc1518e5f8708c0007ad3a22422814ed2df967b3729440115c4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 3,
+          "stale_or_invalid_pressure_rows": 3,
+          "baseline_window_s": [
+            4.538036,
+            6.538036
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "001b7fcb4b5a4b9290ecdeb0b346566326babbe2dc56c83f9e791d94939c1b0b"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_20261204_140504.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.436597,
+            6.436597
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "a66e682d382c808dc149d497ce3a09314c233d5ca08c56734047f9ce466cd60e"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.439562,
+            6.439562
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "058282902dbffd50ab92e7d2d6e78185c66d4c440aee2fb6bd4e8e630594972b"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_20261204_141246.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.196609,
+            7.196609
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "a74d5489e33388a038c31a160f96f2437adeacc71ef13a172564a52918a970c4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.193852,
+            7.193852
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "871c36b986b469114e351321ec0a8604944a1ff8956d8ae027ac5c5383cf23d3"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_20261204_142649.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.434511,
+            6.434511
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "134fc2250187b7ba4ba0ec4e638e88987a7cc216b8e5d533951c3441d980ba1a"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.43131,
+            6.43131
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "76721529eddfdc7f84b72d2775fe3138e49c512255c2389095183c48f96a01da"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_20261204_143513.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.187253,
+            7.187253
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "dfc4ae6c7d84bcf2a99ada88eb76e13a41ad512f5480f792b07c0411c2ea7ca4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.193076,
+            7.193076
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "ec39604baf39e2daea9dac7aa8fd836c5cc7c0d306436c25a5482d324934ccd4"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_20261204_144732.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.428465,
+            6.428465
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "5cf49448fcaee051b27ac99c7f36c03c48f9ce826c395624999d887c1ad1bfdb"
+        },
+        {
+          "path": "data/limit_cycle_runs/line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.439722,
+            6.439722
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "91191fea0e476884c594d74e7ab08648f2c148cfcfa95d0bc852c0e56cf24ac8"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_reverse_1.5-5psi_0.1Hz_20261204_150040.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.215418,
+            7.215418
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "d600cd239b4f51256a8a485a37e4a46fd7b98fe3be030cbce8919590516f2643"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-5psi_0.1Hz_pulse10_20261204_150434.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            5.293475,
+            7.293475
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "0bb2fe9ef2bc545cfacb038cb256dd14a239896661fa0402423bdab31255dfdf"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_20261204_152035.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10900,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.537533,
+            6.537533
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "31862e8e07a8468524927f172bc2aa62734b481e1d7fd7d209496360c1acac6b"
+        },
+        {
+          "path": "data/limit_cycle_runs/circle_1.5-9psi_0.1Hz_pulse10_20261204_152901.csv",
+          "data_role": "dynamic_calibration",
+          "rows": 10901,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "baseline_window_s": [
+            4.430404,
+            6.430404
+          ],
+          "base_mount_vector_m": [
+            -0.1649404941839606,
+            -0.05997437369667753,
+            -0.11877192777861877
+          ],
+          "tracking": "tip body only, OptiTrack world frame",
+          "sha256": "b8d1190a403bb064ce3c55fc90b19c85f94819e61a6b556509c62ab4c67f8b1f"
+        }
+      ],
+      "data_role": "train",
+      "validation": [],
+      "testing": [
+        "all_in_phase_1.5-5psi_0.1Hz_20261204_151636",
+        "circle_reverse_1.5-9psi_0.1Hz_20261204_152428",
+        "figure_eight_1.5-5psi_0.1Hz_20261204_150827",
+        "line_S1_1.5-7psi_0.1Hz_20261204_144300",
+        "line_S2_1.5-7psi_0.1Hz_20261204_135803",
+        "line_S3_1.5-7psi_0.1Hz_20261204_125147",
+        "line_S4_1.5-7psi_0.1Hz_20261204_142047"
+      ],
+      "fit_script_sha256": "31f2c284af5f45ca77edc47c72cd52d9a309eb6eb818e69fa4cab7c67a0cfd18",
+      "setup_registration": "nearest baseline RB002-minus-RB001 vector; no filename, future tracking, scale or time-shift fitting",
+      "train": [
+        "line_S3_1.5-5psi_0.1Hz_20261204_123720",
+        "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_124320",
+        "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730",
+        "line_S3_1.5-9psi_0.1Hz_20261204_125651",
+        "line_S3_1.5-9psi_0.1Hz_pulse10_20261204_130048",
+        "line_S2_1.5-9psi_0.1Hz_20261204_140504",
+        "line_S2_1.5-9psi_0.1Hz_pulse10_20261204_140857",
+        "line_S4_1.5-5psi_0.1Hz_20261204_141246",
+        "line_S4_1.5-5psi_0.1Hz_pulse10_20261204_141657",
+        "line_S4_1.5-9psi_0.1Hz_20261204_142649",
+        "line_S4_1.5-9psi_0.1Hz_pulse10_20261204_143118",
+        "line_S1_1.5-5psi_0.1Hz_20261204_143513",
+        "line_S1_1.5-5psi_0.1Hz_pulse10_20261204_143902",
+        "line_S1_1.5-9psi_0.1Hz_20261204_144732",
+        "line_S1_1.5-9psi_0.1Hz_pulse10_20261204_145134",
+        "circle_reverse_1.5-5psi_0.1Hz_20261204_150040",
+        "circle_1.5-5psi_0.1Hz_pulse10_20261204_150434",
+        "circle_1.5-9psi_0.1Hz_20261204_152035",
+        "circle_1.5-9psi_0.1Hz_pulse10_20261204_152901"
+      ],
+      "excluded_flagged": [
+        "circle_1.5-5psi_0.1Hz_20261204_145644",
+        "line_S2_1.5-5psi_0.1Hz_20261204_134954",
+        "line_S2_1.5-5psi_0.1Hz_pulse10_20261204_135402",
+        "s1_wave_1.5-5psi_0.1Hz_20261204_151246"
+      ]
+    },
+    "fit": {
+      "command_theta": [
+        0.2,
+        0.3407306601665517,
+        0.2,
+        0.2,
+        1.9586137687852259,
+        1.9586137687852259,
+        0.027497476282491915,
+        1.9586137687852259,
+        0.02749747628249192,
+        0.05974285361264457,
+        0.30302189405839053,
+        0.7999281577839893,
+        -0.5106177655980013,
+        -0.39325735917154697,
+        1.791759469228055,
+        0.5504823507285047,
+        -0.4669064997371122,
+        0.040224524036623424,
+        1.3221553125279766,
+        -2.3025850929940455,
+        2.2380054301868033,
+        1.466315853555002,
+        0.12360589640482782,
+        0.05243564788014289,
+        0.052435647971011995,
+        0.05243564798813886,
+        1.582179017179951,
+        1.5821778054178033,
+        -0.5106120823051616,
+        1.5821773309167007
+      ],
+      "feature_order": [
+        "8 fast",
+        "8 creep",
+        "6 column pairs"
+      ]
+    },
+    "limitations": [
+      "Every supplied complete run is used for calibration; no independent robot test set exists.",
+      "Reported recording residuals measure calibration fit, not predictive accuracy on new experiments.",
+      "A3/A4 have no observed exhaust intervals; their vent time constants remain fill-time assumptions.",
+      "Pressure gains are calibrated per measured static recording setup; an unsupported setup uses the prior model with baseline sensor-offset registration instead of extrapolating a fitted rest pose.",
+      "The calibration covers zero/10 psi commands and the recorded temporal bandwidth; accuracy outside them is unknown.",
+      "Displayed interior shape is a tip-constrained estimate; FEM material strain and contact forces remain unidentified."
+    ],
+    "context_pressure_gain": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "pressure_delay_vent_s": [
+      0.12360589640482782,
+      0.12360589640482782,
+      0.12360589640482782,
+      0.12360589640482782,
+      0.12360589640482782,
+      0.05243564788014289,
+      0.052435647971011995,
+      0.05243564798813886
+    ],
+    "vent_response_identified": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "feature_pressure_scale_psi": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "deformation_tau_rise_s": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "deformation_tau_fall_s": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "creep_tau_s": 9.374614304780959,
+    "initial_relaxation_tau_s": 4.333241401608672,
+    "mount_contexts_m": [
+      [
+        -0.1649404941839606,
+        -0.05997437369667753,
+        -0.11877192777861877
+      ]
+    ],
+    "mount_context_radius_m": 0.03,
+    "context_rest_pose": [
+      [
+        0.027576388292701877,
+        -0.01975764354966228,
+        -0.3056883148318764,
+        0.05086773490041139,
+        -0.021051245974411287,
+        0.0023744615046005033
+      ]
+    ],
+    "default_context": 0,
+    "command_response": {
+      "schema_version": 2,
+      "regulators": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "B",
+        "C",
+        "D"
+      ],
+      "model": "latent command-to-motion activation; not a measurement of chamber pressure",
+      "calibration_date": "2026-11-19",
+      "timestep_s": 0.005,
+      "command_max_psi": 10.0,
+      "pressure_zero_psi": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pressure_gain": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pressure_delay_s": [
+        0.14071052168817483,
+        0.4443898809021383,
+        0.4671835133275573,
+        0.47290895954117435,
+        0.5775098969786403,
+        0.48664716260724167,
+        0.7657341931449486,
+        0.7625007798061794
+      ],
+      "pressure_tau_fill_s": [
+        0.4975139868325372,
+        0.374138862033328,
+        0.5876438148567289,
+        0.23095793037475443,
+        6.0,
+        1.2250965168098227,
+        0.8573901863577245,
+        0.6873883968206486
+      ],
+      "pressure_tau_vent_s": [
+        1.9457128762798184,
+        1.9457128762798184,
+        1.9457128762798184,
+        1.9457128762798184,
+        1.9457128762798184,
+        7.041204071783399,
+        5.01062660385766,
+        9.581525163576956
+      ],
+      "pressure_power": [
+        0.6050651801267084,
+        0.6050651801267084,
+        0.6050651801267084,
+        0.6050651801267084,
+        0.6050651801267084,
+        1.0700084048190857,
+        0.9458974265153467,
+        1.3713005883171503
+      ],
+      "pressure_softening_psi": 0.015,
+      "pressure_deadband_psi": 0.0,
+      "modal_omega_rad_s": 30.0,
+      "compliance": [
+        [
+          0.0023698591921311315,
+          -0.008938436241950608,
+          -0.0034657003896171063,
+          -0.05806964725951515,
+          0.014622845833736537,
+          -0.011517605549782685
+        ],
+        [
+          -0.0016442183742610855,
+          -0.007433006306351314,
+          -0.005453127345409333,
+          -0.055728032802623506,
+          0.004660138901237228,
+          0.005684521080578538
+        ],
+        [
+          -0.002577338263995782,
+          -0.004195848207528399,
+          -0.003917828080579017,
+          -0.03803182425461619,
+          0.015429387684650457,
+          0.003363350987425819
+        ],
+        [
+          0.0023753378977244776,
+          -0.003075992671570987,
+          -0.0006528092316760375,
+          -0.0244274074493705,
+          0.00030971122171889715,
+          -0.0024961468425748635
+        ],
+        [
+          -0.015772946389440455,
+          0.00258562197912754,
+          0.0024384710396544796,
+          0.01284998630792439,
+          0.07856651141647769,
+          -0.007294870941046603
+        ],
+        [
+          0.031476902286335685,
+          -4.46377148243788e-05,
+          -0.016465358007490095,
+          -0.015174809174960125,
+          -0.25567411639548093,
+          0.013443550719233257
+        ],
+        [
+          0.0027702786960444904,
+          0.04253130145940328,
+          -0.022771413339582002,
+          0.34293494641785355,
+          -0.009315580604190127,
+          0.0015408060124458783
+        ],
+        [
+          -0.029534080046658737,
+          0.0004107808320686345,
+          -0.012269838087054114,
+          0.038426305944952825,
+          0.23160158873783704,
+          -0.021540926607463196
+        ],
+        [
+          0.0001689052538858082,
+          0.0011732646633158248,
+          -0.0007561875968288391,
+          0.009031014884546598,
+          0.0008898116602852236,
+          -0.0022649211951687744
+        ],
+        [
+          -0.0031034431008859337,
+          -0.0009102107099623576,
+          0.000990978321729014,
+          0.0008907359629490713,
+          0.03439198959070981,
+          0.0039791375166233
+        ],
+        [
+          0.0007377446440116152,
+          -0.0007062992261464984,
+          0.005840067229483167,
+          0.0008272074782516002,
+          -0.005101717355484815,
+          -0.009054876224540192
+        ],
+        [
+          -0.0006973100389387789,
+          0.0007196513805682716,
+          0.0013841901474677329,
+          0.01050233768910545,
+          0.015164668153170486,
+          -0.006471610875828989
+        ],
+        [
+          0.008669376864619488,
+          -0.0062269685531285745,
+          -0.002706748437668017,
+          -0.06881951139600277,
+          -0.07149804269494098,
+          0.014970361305088135
+        ],
+        [
+          -0.000998394492551128,
+          0.000268179208458794,
+          0.002924374556483675,
+          -0.021142211900428504,
+          0.013282407392546268,
+          -0.003083918678152344
+        ],
+        [
+          0.004428269896012563,
+          0.0018217754730147358,
+          -0.00038227324330659837,
+          0.024899239869028308,
+          -0.02961333166328109,
+          -0.0020932204151891654
+        ],
+        [
+          -0.0019111359564127073,
+          0.005690833355729947,
+          -0.0028640692389162803,
+          0.05876496458492599,
+          0.038650865737751644,
+          -0.009171756331599487
+        ],
+        [
+          -0.0011799674600866516,
+          0.008206211479977875,
+          -0.005059639037863393,
+          0.1274389171893523,
+          0.0631394287108059,
+          -0.022564008529862827
+        ],
+        [
+          0.0017795760388023218,
+          -0.0014092575790110333,
+          -0.0068022388530127416,
+          -0.1544813470879999,
+          -0.0138210053547489,
+          -0.0006551605438103184
+        ],
+        [
+          -0.0009017891766704452,
+          0.008659019677083157,
+          -0.005310856008578867,
+          0.1233333235426708,
+          0.052010240563158894,
+          -0.021282899912180454
+        ],
+        [
+          -0.004284384486818275,
+          -0.001616512811131914,
+          0.009458325717441991,
+          -0.07343352078698538,
+          0.07878092199241234,
+          -0.011418311746873739
+        ],
+        [
+          0.0014685113522707584,
+          -0.0005870339507219773,
+          -0.012017901266532424,
+          -0.052250997967159506,
+          -0.025748740561398413,
+          0.003660199188520874
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rest_tip_m": [
+        0.02895839383037607,
+        -0.021112608842809733,
+        -0.30186430280227117
+      ],
+      "source": {
+        "training": [
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.046074,
+              10.046074
+            ],
+            "base_mount_vector_m": [
+              -0.08537226389048644,
+              0.028556302197527555,
+              -0.12555268334461459
+            ],
+            "base_to_tip_distance_m": 0.3087904666160798,
+            "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043984,
+              10.043984
+            ],
+            "base_mount_vector_m": [
+              -0.08535885049979162,
+              0.028591438064546733,
+              -0.1255519051456741
+            ],
+            "base_to_tip_distance_m": 0.3282816336314592,
+            "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.04367,
+              10.04367
+            ],
+            "base_mount_vector_m": [
+              -0.08534478564692032,
+              0.028598196438393876,
+              -0.12553693417568823
+            ],
+            "base_to_tip_distance_m": 0.332885244351141,
+            "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.045919,
+              10.045919
+            ],
+            "base_mount_vector_m": [
+              -0.08541077728104322,
+              0.028574855419018108,
+              -0.12553725136332122
+            ],
+            "base_to_tip_distance_m": 0.31705004100505974,
+            "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044168,
+              10.044168
+            ],
+            "base_mount_vector_m": [
+              -0.08528293433635845,
+              0.028493067464519094,
+              -0.12438888292277345
+            ],
+            "base_to_tip_distance_m": 0.31201731549946654,
+            "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.046986,
+              10.046986
+            ],
+            "base_mount_vector_m": [
+              -0.08520777623827964,
+              0.0281539881596756,
+              -0.12439258332469841
+            ],
+            "base_to_tip_distance_m": 0.3299592050134154,
+            "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044715,
+              10.044715
+            ],
+            "base_mount_vector_m": [
+              -0.08526450393541013,
+              0.02851751347105245,
+              -0.12436873032638082
+            ],
+            "base_to_tip_distance_m": 0.3352872071614956,
+            "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.047593,
+              10.047593
+            ],
+            "base_mount_vector_m": [
+              -0.08527488718459382,
+              0.028506083581485188,
+              -0.12437579059808038
+            ],
+            "base_to_tip_distance_m": 0.3186021099228627,
+            "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048558,
+              10.048558
+            ],
+            "base_mount_vector_m": [
+              -0.08506552791167678,
+              0.028843488134766282,
+              -0.12475358186432035
+            ],
+            "base_to_tip_distance_m": 0.3104081933775347,
+            "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044708,
+              10.044708
+            ],
+            "base_mount_vector_m": [
+              -0.08497030338386272,
+              0.02885581448947344,
+              -0.12466835518063642
+            ],
+            "base_to_tip_distance_m": 0.3284805130101828,
+            "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.078928,
+              10.078928
+            ],
+            "base_mount_vector_m": [
+              -0.0848486290705237,
+              0.028797654879301297,
+              -0.1249640099225785
+            ],
+            "base_to_tip_distance_m": 0.33387154944022296,
+            "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043578,
+              10.043578
+            ],
+            "base_mount_vector_m": [
+              -0.08508818283938635,
+              0.028874555440493048,
+              -0.12474604057794397
+            ],
+            "base_to_tip_distance_m": 0.3176670856019888,
+            "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048636,
+              10.048636
+            ],
+            "base_mount_vector_m": [
+              -0.08512091436906306,
+              0.028869124032587824,
+              -0.12476720033805176
+            ],
+            "base_to_tip_distance_m": 0.3107362339030377,
+            "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.047234,
+              10.047234
+            ],
+            "base_mount_vector_m": [
+              -0.08509985209356015,
+              0.02885205310934231,
+              -0.12475388191394797
+            ],
+            "base_to_tip_distance_m": 0.3287438264625111,
+            "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.079615,
+              10.079615
+            ],
+            "base_mount_vector_m": [
+              -0.08491213680695842,
+              0.028727543425995393,
+              -0.1250238189535055
+            ],
+            "base_to_tip_distance_m": 0.3339941515661711,
+            "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.075306,
+              10.075306
+            ],
+            "base_mount_vector_m": [
+              -0.08507632866317093,
+              0.028883969336759456,
+              -0.1247460423961805
+            ],
+            "base_to_tip_distance_m": 0.318272024346017,
+            "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.018046,
+              10.018046
+            ],
+            "base_mount_vector_m": [
+              -0.1766674797658848,
+              0.12971608392918973,
+              -0.1080258773468412
+            ],
+            "base_to_tip_distance_m": 0.3552749871305839,
+            "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 17,
+            "stale_or_invalid_pressure_rows": 10,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016169,
+              10.016169
+            ],
+            "base_mount_vector_m": [
+              -0.1647404928088654,
+              -0.05995188955702346,
+              -0.11896353058682123
+            ],
+            "base_to_tip_distance_m": 0.3334755894960849,
+            "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.02013,
+              10.02013
+            ],
+            "base_mount_vector_m": [
+              -0.1651552926331857,
+              -0.05973627549313766,
+              -0.11875349517876145
+            ],
+            "base_to_tip_distance_m": 0.33514823959538786,
+            "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016545,
+              10.016545
+            ],
+            "base_mount_vector_m": [
+              -0.16514049555905577,
+              -0.05982731503797973,
+              -0.11879036037847608
+            ],
+            "base_to_tip_distance_m": 0.3366251688653792,
+            "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016783,
+              10.016783
+            ],
+            "base_mount_vector_m": [
+              -0.16529579598995947,
+              -0.06001071489462295,
+              -0.11874126145744363
+            ],
+            "base_to_tip_distance_m": 0.33645584014588353,
+            "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.023617,
+              10.023617
+            ],
+            "base_mount_vector_m": [
+              -0.1644127400121508,
+              -0.05981057393786769,
+              -0.11866394929202374
+            ],
+            "base_to_tip_distance_m": 0.3364826191115037,
+            "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.017671,
+              10.017671
+            ],
+            "base_mount_vector_m": [
+              -0.1654208839649628,
+              -0.0599968578363316,
+              -0.11873543088474797
+            ],
+            "base_to_tip_distance_m": 0.34435413275655313,
+            "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.019581,
+              10.019581
+            ],
+            "base_mount_vector_m": [
+              -0.16451749021914805,
+              -0.0600421545702924,
+              -0.11881641923467992
+            ],
+            "base_to_tip_distance_m": 0.3446820985985904,
+            "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.021031,
+              10.021031
+            ],
+            "base_mount_vector_m": [
+              -0.16456090829008063,
+              -0.06005382577402083,
+              -0.11882925992351079
+            ],
+            "base_to_tip_distance_m": 0.3444804949769206,
+            "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+          }
+        ],
+        "calibration": [
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.046074,
+              10.046074
+            ],
+            "base_mount_vector_m": [
+              -0.08537226389048644,
+              0.028556302197527555,
+              -0.12555268334461459
+            ],
+            "base_to_tip_distance_m": 0.3087904666160798,
+            "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043984,
+              10.043984
+            ],
+            "base_mount_vector_m": [
+              -0.08535885049979162,
+              0.028591438064546733,
+              -0.1255519051456741
+            ],
+            "base_to_tip_distance_m": 0.3282816336314592,
+            "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.04367,
+              10.04367
+            ],
+            "base_mount_vector_m": [
+              -0.08534478564692032,
+              0.028598196438393876,
+              -0.12553693417568823
+            ],
+            "base_to_tip_distance_m": 0.332885244351141,
+            "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+          },
+          {
+            "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.045919,
+              10.045919
+            ],
+            "base_mount_vector_m": [
+              -0.08541077728104322,
+              0.028574855419018108,
+              -0.12553725136332122
+            ],
+            "base_to_tip_distance_m": 0.31705004100505974,
+            "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044168,
+              10.044168
+            ],
+            "base_mount_vector_m": [
+              -0.08528293433635845,
+              0.028493067464519094,
+              -0.12438888292277345
+            ],
+            "base_to_tip_distance_m": 0.31201731549946654,
+            "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.046986,
+              10.046986
+            ],
+            "base_mount_vector_m": [
+              -0.08520777623827964,
+              0.0281539881596756,
+              -0.12439258332469841
+            ],
+            "base_to_tip_distance_m": 0.3299592050134154,
+            "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044715,
+              10.044715
+            ],
+            "base_mount_vector_m": [
+              -0.08526450393541013,
+              0.02851751347105245,
+              -0.12436873032638082
+            ],
+            "base_to_tip_distance_m": 0.3352872071614956,
+            "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+          },
+          {
+            "path": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.047593,
+              10.047593
+            ],
+            "base_mount_vector_m": [
+              -0.08527488718459382,
+              0.028506083581485188,
+              -0.12437579059808038
+            ],
+            "base_to_tip_distance_m": 0.3186021099228627,
+            "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048558,
+              10.048558
+            ],
+            "base_mount_vector_m": [
+              -0.08506552791167678,
+              0.028843488134766282,
+              -0.12475358186432035
+            ],
+            "base_to_tip_distance_m": 0.3104081933775347,
+            "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.044708,
+              10.044708
+            ],
+            "base_mount_vector_m": [
+              -0.08497030338386272,
+              0.02885581448947344,
+              -0.12466835518063642
+            ],
+            "base_to_tip_distance_m": 0.3284805130101828,
+            "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.078928,
+              10.078928
+            ],
+            "base_mount_vector_m": [
+              -0.0848486290705237,
+              0.028797654879301297,
+              -0.1249640099225785
+            ],
+            "base_to_tip_distance_m": 0.33387154944022296,
+            "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+          },
+          {
+            "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.043578,
+              10.043578
+            ],
+            "base_mount_vector_m": [
+              -0.08508818283938635,
+              0.028874555440493048,
+              -0.12474604057794397
+            ],
+            "base_to_tip_distance_m": 0.3176670856019888,
+            "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 846,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.048636,
+              10.048636
+            ],
+            "base_mount_vector_m": [
+              -0.08512091436906306,
+              0.028869124032587824,
+              -0.12476720033805176
+            ],
+            "base_to_tip_distance_m": 0.3107362339030377,
+            "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.047234,
+              10.047234
+            ],
+            "base_mount_vector_m": [
+              -0.08509985209356015,
+              0.02885205310934231,
+              -0.12475388191394797
+            ],
+            "base_to_tip_distance_m": 0.3287438264625111,
+            "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.079615,
+              10.079615
+            ],
+            "base_mount_vector_m": [
+              -0.08491213680695842,
+              0.028727543425995393,
+              -0.1250238189535055
+            ],
+            "base_to_tip_distance_m": 0.3339941515661711,
+            "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+          },
+          {
+            "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 601,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "m",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": false,
+            "baseline_window_s": [
+              8.075306,
+              10.075306
+            ],
+            "base_mount_vector_m": [
+              -0.08507632866317093,
+              0.028883969336759456,
+              -0.1247460423961805
+            ],
+            "base_to_tip_distance_m": 0.318272024346017,
+            "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.018046,
+              10.018046
+            ],
+            "base_mount_vector_m": [
+              -0.1766674797658848,
+              0.12971608392918973,
+              -0.1080258773468412
+            ],
+            "base_to_tip_distance_m": 0.3552749871305839,
+            "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 17,
+            "stale_or_invalid_pressure_rows": 10,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016169,
+              10.016169
+            ],
+            "base_mount_vector_m": [
+              -0.1647404928088654,
+              -0.05995188955702346,
+              -0.11896353058682123
+            ],
+            "base_to_tip_distance_m": 0.3334755894960849,
+            "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.02013,
+              10.02013
+            ],
+            "base_mount_vector_m": [
+              -0.1651552926331857,
+              -0.05973627549313766,
+              -0.11875349517876145
+            ],
+            "base_to_tip_distance_m": 0.33514823959538786,
+            "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016545,
+              10.016545
+            ],
+            "base_mount_vector_m": [
+              -0.16514049555905577,
+              -0.05982731503797973,
+              -0.11879036037847608
+            ],
+            "base_to_tip_distance_m": 0.3366251688653792,
+            "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.016783,
+              10.016783
+            ],
+            "base_mount_vector_m": [
+              -0.16529579598995947,
+              -0.06001071489462295,
+              -0.11874126145744363
+            ],
+            "base_to_tip_distance_m": 0.33645584014588353,
+            "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.023617,
+              10.023617
+            ],
+            "base_mount_vector_m": [
+              -0.1644127400121508,
+              -0.05981057393786769,
+              -0.11866394929202374
+            ],
+            "base_to_tip_distance_m": 0.3364826191115037,
+            "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.017671,
+              10.017671
+            ],
+            "base_mount_vector_m": [
+              -0.1654208839649628,
+              -0.0599968578363316,
+              -0.11873543088474797
+            ],
+            "base_to_tip_distance_m": 0.34435413275655313,
+            "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.019581,
+              10.019581
+            ],
+            "base_mount_vector_m": [
+              -0.16451749021914805,
+              -0.0600421545702924,
+              -0.11881641923467992
+            ],
+            "base_to_tip_distance_m": 0.3446820985985904,
+            "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+            "data_role": "dynamic_calibration",
+            "rows": 1000,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              8.021031,
+              10.021031
+            ],
+            "base_mount_vector_m": [
+              -0.16456090829008063,
+              -0.06005382577402083,
+              -0.11882925992351079
+            ],
+            "base_to_tip_distance_m": 0.3444804949769206,
+            "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+          }
+        ],
+        "data_role": "calibration_only",
+        "validation": [],
+        "testing": [],
+        "fit_script_sha256": "31f2c284af5f45ca77edc47c72cd52d9a309eb6eb818e69fa4cab7c67a0cfd18",
+        "setup_registration": "nearest baseline RB002-minus-RB001 vector; no filename, future tracking, scale or time-shift fitting",
+        "baseline_calibration": [
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_125943.csv",
+            "data_role": "baseline_calibration",
+            "rows": 80,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              1.955076,
+              3.955076
+            ],
+            "base_mount_vector_m": [
+              -0.1765798719394898,
+              0.1297433646385495,
+              -0.1078999608800417
+            ],
+            "base_to_tip_distance_m": 0.3135256609987662,
+            "sha256": "de5de2c4f7c595937aa8e78a2daa84bbe8f7ccd8a87aeb50247d81bdbe94e09c"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130010.csv",
+            "data_role": "baseline_calibration",
+            "rows": 31,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              -0.498788,
+              1.501212
+            ],
+            "base_mount_vector_m": [
+              -0.17664090862891788,
+              0.12968744274258806,
+              -0.10802488949428031
+            ],
+            "base_to_tip_distance_m": 0.31339263110258586,
+            "sha256": "a36cceef41f461753ab0f39c4e2e6388346b3ab02f96861fae52d36bba9cb253"
+          },
+          {
+            "path": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134113.csv",
+            "data_role": "baseline_calibration",
+            "rows": 59,
+            "stale_or_invalid_pose_rows": 0,
+            "stale_or_invalid_pressure_rows": 0,
+            "duplicate_log_timestamps": 0,
+            "position_heading": "mm",
+            "position_scale_to_m": 1.0,
+            "mislabeled_metres": true,
+            "baseline_window_s": [
+              0.9020480000000002,
+              2.902048
+            ],
+            "base_mount_vector_m": [
+              -0.16527206886848889,
+              -0.059830995349326156,
+              -0.1184300882434329
+            ],
+            "base_to_tip_distance_m": 0.3294369553547746,
+            "sha256": "dbda84118cf0f319ca6c5ea5e0fd72a355b033eeb650dd5f209b61a0f6029c7e"
+          }
+        ],
+        "independent_physical_accuracy_estimate": false
+      },
+      "fit": {
+        "command_theta": [
+          0.6050651801267084,
+          1.0700084048190857,
+          0.9458974265153467,
+          1.3713005883171503,
+          0.14071052168817483,
+          0.4443898809021383,
+          0.4671835133275573,
+          0.47290895954117435,
+          0.5775098969786403,
+          0.48664716260724167,
+          0.7657341931449486,
+          0.7625007798061794,
+          1.791759469228055,
+          0.20301963012548999,
+          -0.1538621706993409,
+          -0.3748557945158976,
+          0.6656284272868427,
+          1.9517791884692663,
+          1.6115609779063658,
+          2.2598367821899323,
+          1.2325486036613593,
+          1.432108594492335,
+          0.052462204984184885,
+          0.617048702263713,
+          0.30132604782674965,
+          0.03117599186331802,
+          -0.6981316085424316,
+          -0.9831282616190911,
+          -0.5316342716748153,
+          -1.4655197046359374
+        ],
+        "feature_order": [
+          "8 fast",
+          "8 creep",
+          "6 column pairs"
+        ]
+      },
+      "limitations": [
+        "Every supplied complete run is used for calibration; no independent robot test set exists.",
+        "Reported recording residuals measure calibration fit, not predictive accuracy on new experiments.",
+        "A3/A4 have no observed exhaust intervals; their vent time constants remain fill-time assumptions.",
+        "Pressure gains are calibrated per measured static recording setup; an unsupported setup uses the prior model with baseline sensor-offset registration instead of extrapolating a fitted rest pose.",
+        "The calibration covers zero/10 psi commands and the recorded temporal bandwidth; accuracy outside them is unknown.",
+        "Displayed interior shape is a tip-constrained estimate; FEM material strain and contact forces remain unidentified."
+      ],
+      "context_pressure_gain": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "pressure_delay_vent_s": [
+        0.052462204984184885,
+        0.052462204984184885,
+        0.052462204984184885,
+        0.052462204984184885,
+        0.052462204984184885,
+        0.617048702263713,
+        0.30132604782674965,
+        0.03117599186331802
+      ],
+      "vent_response_identified": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "feature_pressure_scale_psi": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "deformation_tau_rise_s": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "deformation_tau_fall_s": [
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ],
+      "creep_tau_s": 3.4299600149515057,
+      "initial_relaxation_tau_s": 4.187519670162265,
+      "mount_contexts_m": [
+        [
+          -0.08516434530367135,
+          0.028662869932194635,
+          -0.12475373188913416
+        ],
+        [
+          -0.1766674797658848,
+          0.12971608392918973,
+          -0.1080258773468412
+        ],
+        [
+          -0.1649404941839606,
+          -0.05997437369667753,
+          -0.11877192777861877
+        ]
+      ],
+      "mount_context_radius_m": 0.03,
+      "context_rest_pose": [
+        [
+          0.07138872623917336,
+          -0.008650330455896872,
+          -0.2998253073626523,
+          -0.08377746198987872,
+          -0.007948955368662546,
+          -0.32549370869494626
+        ],
+        [
+          0.04799401549134591,
+          -0.04853620399691823,
+          -0.32028975200244614,
+          0.09759824506880392,
+          0.004624669360973464,
+          0.010898963289563857
+        ],
+        [
+          0.02895839383037607,
+          -0.021112608842809733,
+          -0.30186430280227117,
+          0.02506922821913967,
+          -0.0170141412603465,
+          0.0005970013565473236
+        ]
+      ],
+      "default_context": 2,
+      "fallback_calibration": {
+        "schema_version": 1,
+        "regulators": [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "B",
+          "C",
+          "D"
+        ],
+        "model": "identified six-mode tip-pose response; native mass-spring dynamics; estimated interior backbone",
+        "calibration_date": "2026-11-19",
+        "timestep_s": 0.005,
+        "command_max_psi": 10.0,
+        "pressure_zero_psi": [
+          0.0638,
+          0.7247,
+          0.04035,
+          0.3328,
+          0.7767,
+          0.83815,
+          0.8371999999999999,
+          0.0701
+        ],
+        "pressure_gain": [
+          0.8464637376694573,
+          0.9100946893154972,
+          0.8814504400714487,
+          0.8924631660688,
+          0.9143043647812135,
+          0.8322833332228721,
+          1.090189197642273,
+          0.8287665835382501
+        ],
+        "pressure_delay_s": [
+          0.36512214271980953,
+          0.6601071620111154,
+          0.7904207658164151,
+          0.7389993756315448,
+          0.5860801780763074,
+          0.9681962897215894,
+          1.331284227141594,
+          1.2255445855551796
+        ],
+        "pressure_tau_fill_s": [
+          0.1797589878192381,
+          0.22055523943308997,
+          0.2169885565422086,
+          0.31154044901819766,
+          0.2228169322207553,
+          1.5061806996924774,
+          1.0807525483600586,
+          0.9283850731282955
+        ],
+        "pressure_tau_vent_s": [
+          0.1797589878192381,
+          0.22055523943308997,
+          0.2169885565422086,
+          0.31154044901819766,
+          0.2228169322207553,
+          1.5061806996924774,
+          1.0807525483600586,
+          0.9283850731282955
+        ],
+        "pressure_power": [
+          0.3500000020268944,
+          0.3500000020268944,
+          0.3500000020268944,
+          0.3500000020268944,
+          0.3500000020268944,
+          0.8005897492903443,
+          0.7011446723026056,
+          0.3773245972655794
+        ],
+        "pressure_softening_psi": 0.15,
+        "pressure_deadband_psi": 0.1,
+        "modal_omega_rad_s": 30.000000000000004,
+        "compliance": [
+          [
+            0.001094895786113213,
+            -0.0053790431857419,
+            -0.0017421465373986043,
+            -0.03274693919210918,
+            0.015620341510269161,
+            -0.007182827686748443
+          ],
+          [
+            -0.0018775280942813755,
+            -0.006610070040044924,
+            -0.001988632339700312,
+            -0.048856280448742864,
+            0.006389322777329935,
+            0.0038424943611321967
+          ],
+          [
+            -0.0011925359508670299,
+            -0.003963780208617941,
+            -0.0011747754834250015,
+            -0.032511921520721014,
+            0.008221799180571617,
+            -0.00021146701971448453
+          ],
+          [
+            0.0007679826699477526,
+            -0.0002683052175492034,
+            -0.0016946110615526384,
+            -0.007362188451067438,
+            -0.011913453854441326,
+            0.002077139498839441
+          ],
+          [
+            -0.002175097999087978,
+            -0.00198364625309847,
+            -0.0003510497876278622,
+            -0.01599588131685693,
+            0.008097708985852395,
+            0.0011551795744476638
+          ],
+          [
+            0.006705780807392386,
+            0.000609305787383132,
+            -0.0032221442615641333,
+            0.0008549598362727262,
+            -0.05346441994665606,
+            0.0034358871585989112
+          ],
+          [
+            0.0002450157558521949,
+            0.009270216195216837,
+            -0.004574695173099371,
+            0.0778284628248347,
+            0.00327588591497594,
+            0.0007398744276198325
+          ],
+          [
+            -0.020716355862335483,
+            -0.002653889765365015,
+            -0.006450667029261779,
+            0.0005460778504058104,
+            0.15926172335940753,
+            -0.013433175959373407
+          ]
+        ],
+        "rest_tip_m": [
+          0.0709548591560892,
+          -0.008160553800790572,
+          -0.2992686489519012
+        ],
+        "source": {
+          "training": [
+            {
+              "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+              "rows": 846,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.046074,
+                10.046074
+              ],
+              "base_to_tip_distance_m": 0.3087904666160798,
+              "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+            },
+            {
+              "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.043984,
+                10.043984
+              ],
+              "base_to_tip_distance_m": 0.3282816336314592,
+              "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+            },
+            {
+              "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.04367,
+                10.04367
+              ],
+              "base_to_tip_distance_m": 0.332885244351141,
+              "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+            },
+            {
+              "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.045919,
+                10.045919
+              ],
+              "base_to_tip_distance_m": 0.31705004100505974,
+              "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+            },
+            {
+              "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+              "rows": 846,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.048558,
+                10.048558
+              ],
+              "base_to_tip_distance_m": 0.3104081933775347,
+              "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+            },
+            {
+              "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.044708,
+                10.044708
+              ],
+              "base_to_tip_distance_m": 0.3284805130101828,
+              "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+            },
+            {
+              "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.078928,
+                10.078928
+              ],
+              "base_to_tip_distance_m": 0.33387154944022296,
+              "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+            },
+            {
+              "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.043578,
+                10.043578
+              ],
+              "base_to_tip_distance_m": 0.3176670856019888,
+              "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+            },
+            {
+              "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+              "rows": 846,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.048636,
+                10.048636
+              ],
+              "base_to_tip_distance_m": 0.3107362339030377,
+              "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+            },
+            {
+              "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.047234,
+                10.047234
+              ],
+              "base_to_tip_distance_m": 0.3287438264625111,
+              "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+            },
+            {
+              "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.079615,
+                10.079615
+              ],
+              "base_to_tip_distance_m": 0.3339941515661711,
+              "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+            },
+            {
+              "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+              "rows": 601,
+              "stale_or_invalid_pose_rows": 0,
+              "stale_or_invalid_pressure_rows": 0,
+              "duplicate_log_timestamps": 0,
+              "position_heading": "m",
+              "position_scale_to_m": 1.0,
+              "mislabeled_metres": false,
+              "baseline_window_s": [
+                8.075306,
+                10.075306
+              ],
+              "base_to_tip_distance_m": 0.318272024346017,
+              "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+            }
+          ],
+          "validation": [],
+          "coordinate_frame": "RB003 minus RB002, rotated by baseline RB001 quaternion, then proper Y-up to Z-up rotation",
+          "fit_script_sha256": "371c080549776d08e1ab3fb8b538a65d34044faf1890d300c8c1e95f95ecd1a6",
+          "data_role": "historical_calibration_prior",
+          "testing": []
+        },
+        "fit": {
+          "success": true,
+          "objective_mse_mm2_per_axis": 2.172998152696273,
+          "translation_first": true,
+          "orientation_fitted_after_pressure_features": true,
+          "modal_omega_bounds_rad_s": [
+            0.5,
+            30.0
+          ],
+          "pressure_power_bounds": [
+            0.35,
+            1.5
+          ]
+        },
+        "limitations": [
+          "Eight active regulators; do not substitute for historical sealed-A PRC plumbing.",
+          "Actuator calibration covers zero and 10 psi commands; intermediate setpoints are interpolations.",
+          "November training stages have no exhaust recovery interval; vent tau equals fill tau as an explicit unvalidated assumption.",
+          "Combined-actuator coupling and exhaust hysteresis are not identifiable from single-actuator training alone.",
+          "Native modes predict tip pose. Displayed backbone is interpolated, not a calibrated FEM strain/contact solution.",
+          "Modal mass normalisation and stiffness are effective response parameters, not identified material properties."
+        ]
+      }
+    },
+    "command_fit": {
+      "optimizer": "bounded Nelder-Mead plus Powell, variable-projection coefficients",
+      "optimizer_success": true,
+      "iterations": 104,
+      "native_timestep_position_mse_mm2_per_axis": 0.506933012425292,
+      "calibration_search": {
+        "shared_A_tau_native_loss": 0.5302978472956932,
+        "separate_A_tau_native_loss": 0.506933012425292,
+        "native_fine_evaluations": 4440
+      },
+      "theta": [
+        0.6050651801267084,
+        1.0700084048190857,
+        0.9458974265153467,
+        1.3713005883171503,
+        0.14071052168817483,
+        0.4443898809021383,
+        0.4671835133275573,
+        0.47290895954117435,
+        0.5775098969786403,
+        0.48664716260724167,
+        0.7657341931449486,
+        0.7625007798061794,
+        1.791759469228055,
+        0.20301963012548999,
+        -0.1538621706993409,
+        -0.3748557945158976,
+        0.6656284272868427,
+        1.9517791884692663,
+        1.6115609779063658,
+        2.2598367821899323,
+        1.2325486036613593,
+        1.432108594492335,
+        0.052462204984184885,
+        0.617048702263713,
+        0.30132604782674965,
+        0.03117599186331802,
+        -0.6981316085424316,
+        -0.9831282616190911,
+        -0.5316342716748153,
+        -1.4655197046359374
+      ],
+      "fit_script_sha256": "459dc8f7e934726eb0752f496165f920b4468218e6112128ecf8376d6f848a3b"
+    }
+  },
+  "command_fit": {
+    "optimizer_success": false,
+    "iterations": 6,
+    "native_timestep_position_mse_mm2_per_axis": 0.5852919779547185,
+    "calibration_search": {
+      "shared_A_tau_native_loss": 0.5893256009907264,
+      "separate_A_tau_native_loss": 0.5852919779547185,
+      "native_fine_evaluations": 296
+    },
+    "theta": [
+      0.2,
+      0.3407306601665517,
+      0.2,
+      0.2,
+      1.9586137687852259,
+      1.9586137687852259,
+      0.027497476282491915,
+      1.9586137687852259,
+      0.02749747628249192,
+      0.05974285361264457,
+      0.30302189405839053,
+      0.7999281577839893,
+      -0.5106177655980013,
+      -0.39325735917154697,
+      1.791759469228055,
+      0.5504823507285047,
+      -0.4669064997371122,
+      0.040224524036623424,
+      1.3221553125279766,
+      -2.3025850929940455,
+      2.2380054301868033,
+      1.466315853555002,
+      0.12360589640482782,
+      0.05243564788014289,
+      0.052435647971011995,
+      0.05243564798813886,
+      1.582179017179951,
+      1.5821778054178033,
+      -0.5106120823051616,
+      1.5821773309167007
+    ],
+    "fit_script_sha256": "1b813ff45c916b7a4066334437ab39b5aa3b49ca4604b589872a3c1d4e1cf865"
+  }
+}

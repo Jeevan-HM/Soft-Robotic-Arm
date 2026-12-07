@@ -10,9 +10,9 @@ Parameter basis
 Young's modulus (E)
     The FEM body is an effective continuum standing in for TPU-coated fabric,
     heat-sealed seams, blue carriers, fittings, and separator plates.  Its
-    effective E = 3 MPa is deliberately higher than bare silicone: it matches
-    the pressure/bending scale of the MuJoCo model and prevents the numerical
-    body from stretching like an unreinforced rubber tube.
+    effective E = 3 MPa is an exploratory prior, not a material identification
+    from the November measurements. The calibrated tip-pose model is separate
+    in calibrated_arm.py.
 
 Poisson ratio (ν)
     Silicone elastomers are nearly incompressible (ν → 0.5).  ν = 0.45 avoids
@@ -30,7 +30,8 @@ Pressure
 
 Pneumatic time constant
     The same first-order lag model as MuJoCo is implemented in the Python wrapper
-    (soft_arm_sim.py).  τ = 0.12 s.
+    (soft_arm_sim.py). τ = 0.6 s is the historical PRC prior; calibrated_arm.py
+    uses separately fitted regulator delays, gains and time constants.
 """
 
 from __future__ import annotations
@@ -48,7 +49,8 @@ class ArmConfig:
     """
 
     # ── Geometry ──────────────────────────────────────────────────────────
-    arm_length:    float = 0.220   # [m]  total arm length at rest
+    arm_length:    float = 0.296   # [m] measured/calibrated MuJoCo rest length
+    mesh_reference_length: float = 0.220  # [m] axial extent of committed mesh
     arm_radius:    float = 0.046   # [m]  outer body radius (col_offset + col_radius)
     col_offset:    float = 0.028   # [m]  column axis distance from arm centre
     col_radius:    float = 0.015   # [m]  cavity radius
@@ -72,9 +74,9 @@ class ArmConfig:
     # ── Pneumatics ────────────────────────────────────────────────────────────
     p_max_psi:      float | None = None # retained for config compatibility; no ceiling
     p_max_pa:       float | None = field(init=False)
-    tau_pneumatic:  float = 0.12        # [s]   first-order fill/vent time constant
+    tau_pneumatic:  float = 0.6         # [s] historical PRC prior; active-eight model fits each regulator
     pre_inflation_psi: float = 1.5      # [psi] resting pre-inflation
-    sofa_pressure_scale: float = 0.08   # calibrated physical → continuum pressure
+    sofa_pressure_scale: float = 0.08   # exploratory physical → continuum pressure scale
     max_pouch_volume_growth_ratio: float = 1.0
     # Heat-sealed fabric limits growth; 1.0 permits one initial cavity volume.
 
@@ -89,7 +91,7 @@ class ArmConfig:
     # Mesh file (relative to the soft-arm directory)
     mesh_file:      str  = "mesh/soft_arm.msh"
 
-    # Physical group tags (must match generate_mesh.py)
+    # Physical group tags (must match the groups in mesh/soft_arm.msh)
     tag_body:    int = 1
     tag_base:    int = 2   # fixed (mount plate)
     tag_tip:     int = 3   # free tip
@@ -97,6 +99,9 @@ class ArmConfig:
     tag_pouch_base: int = 10
 
     def __post_init__(self) -> None:
+        import math
+        if not math.isfinite(self.mesh_reference_length) or self.mesh_reference_length <= 0:
+            raise ValueError("mesh_reference_length must be positive and finite")
         if self.n_cols <= 0 or self.n_levels <= 0:
             raise ValueError("n_cols and n_levels must both be positive")
         self.level_height = self.arm_length / self.n_levels

@@ -1,0 +1,185 @@
+{
+  "task": "3D Cartesian tip tracking with four active columns and no PRC",
+  "policy": "/Users/g1/Developer/Soft-Robot-Arm/course-project/runs/cartesian-four-training/policy.json",
+  "frozen_policy_sha256": "532afbe42997c580b4af0dc9474b5e9d245178f7efa9abdf776e904ae6312589",
+  "evaluation_source_manifest_sha256": "de63479679544125bdecd6915aa4b70c415ef9a8cbd916933866194d255336cd",
+  "pid_gains": [
+    2.5,
+    0.5,
+    0.1
+  ],
+  "pid_validation_cost": 0.22754330820678567,
+  "policy_metadata": {
+    "action_mode": "segments_four",
+    "reservoir_column": null,
+    "training_seed": 7,
+    "generation": 10,
+    "training_steps": 1920000,
+    "validation_cost": 0.03764057958463577,
+    "source_manifest_sha256": "c92b19306944d5a1936c2de21ce149049d618151f9734e770d33a693020dadad",
+    "test_used_for_selection": false,
+    "training_families": [
+      "sine",
+      "multisine",
+      "constant"
+    ],
+    "amplitude_axis_limits_mm": [
+      1.5,
+      2.5,
+      0.6
+    ],
+    "plant": "coursework four-active model; identity regulators; zero transport delay; pneumatic lag retained",
+    "initial_parameters": [
+      1.0,
+      1.0,
+      1.0,
+      0.1,
+      0.02,
+      0.3,
+      0.05,
+      0.05,
+      0.5
+    ]
+  },
+  "reference_axis_limits_mm": [
+    1.5,
+    2.5,
+    0.6
+  ],
+  "control_hz": 100,
+  "startup_included": true,
+  "steady_from_s": 3.0,
+  "ideal_cartesian_sensing": true,
+  "no_test_training_or_selection": true,
+  "held_out_scenarios": 42,
+  "fresh_random_unique_paths": 24,
+  "fresh_random_scenarios": 48,
+  "trace_columns": [
+    "time_s",
+    "ref_x_mm",
+    "ref_y_mm",
+    "ref_z_mm",
+    "tip_x_mm",
+    "tip_y_mm",
+    "tip_z_mm",
+    "requested_s1_psi",
+    "requested_s2_psi",
+    "requested_s3_psi",
+    "requested_s4_psi",
+    "applied_s1_psi",
+    "applied_s2_psi",
+    "applied_s3_psi",
+    "applied_s4_psi",
+    "measured_s1_psi",
+    "measured_s2_psi",
+    "measured_s3_psi",
+    "measured_s4_psi",
+    "faulted",
+    "command_delta_squared",
+    "bend_deg",
+    "out_of_plane_deg"
+  ],
+  "summary": {
+    "held-out": {
+      "learned": {
+        "episodes": 42,
+        "completed": 42,
+        "mean_rmse_mm": 0.15773375288977926,
+        "pooled_rmse_mm": 0.19154468304515693,
+        "mean_steady_rmse_mm": 0.06639312940384892,
+        "worst_rmse_mm": 0.3718611302405977,
+        "worst_sample_error_mm": 2.818945859248044,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "initial": {
+        "episodes": 42,
+        "completed": 42,
+        "mean_rmse_mm": 0.23662726861015443,
+        "pooled_rmse_mm": 0.2773216234155698,
+        "mean_steady_rmse_mm": 0.1866360197887668,
+        "worst_rmse_mm": 0.47130890979162626,
+        "worst_sample_error_mm": 2.8189458677846275,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "pid": {
+        "episodes": 42,
+        "completed": 42,
+        "mean_rmse_mm": 0.4643405754032919,
+        "pooled_rmse_mm": 0.4989584240282722,
+        "mean_steady_rmse_mm": 0.45296067831321873,
+        "worst_rmse_mm": 0.7289879394674239,
+        "worst_sample_error_mm": 2.8189458733310095,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "neutral": {
+        "episodes": 42,
+        "completed": 42,
+        "mean_rmse_mm": 1.7893374355535279,
+        "pooled_rmse_mm": 1.8604974113673387,
+        "mean_steady_rmse_mm": 1.8173472499442986,
+        "worst_rmse_mm": 2.4685824891333636,
+        "worst_sample_error_mm": 2.9776226107066885,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      }
+    },
+    "fresh-random": {
+      "learned": {
+        "episodes": 48,
+        "completed": 48,
+        "mean_rmse_mm": 0.09614613232871487,
+        "pooled_rmse_mm": 0.10980741552884435,
+        "mean_steady_rmse_mm": 0.05810560778983012,
+        "worst_rmse_mm": 0.22977729079267684,
+        "worst_sample_error_mm": 1.7759275744900964,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "initial": {
+        "episodes": 48,
+        "completed": 48,
+        "mean_rmse_mm": 0.1966952525021736,
+        "pooled_rmse_mm": 0.20350051826238907,
+        "mean_steady_rmse_mm": 0.17914991156130644,
+        "worst_rmse_mm": 0.2999027891816659,
+        "worst_sample_error_mm": 1.775927577893081,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "pid": {
+        "episodes": 48,
+        "completed": 48,
+        "mean_rmse_mm": 0.35804272703211915,
+        "pooled_rmse_mm": 0.3683399932572964,
+        "mean_steady_rmse_mm": 0.35626306327785234,
+        "worst_rmse_mm": 0.4896800631636912,
+        "worst_sample_error_mm": 1.775927538516758,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      },
+      "neutral": {
+        "episodes": 48,
+        "completed": 48,
+        "mean_rmse_mm": 1.1475378529180216,
+        "pooled_rmse_mm": 1.1889607619275013,
+        "mean_steady_rmse_mm": 1.160011157448185,
+        "worst_rmse_mm": 1.624983348765569,
+        "worst_sample_error_mm": 2.685975311263249,
+        "faults": 0,
+        "command_bound_violations": 0,
+        "command_slew_violations": 0
+      }
+    }
+  },
+  "interpretation": "Different plant from sealed-S1 digital twin. Same measured mechanics; no sealed reservoir, identity regulators and zero transport delay. No hardware or universal-reference claim."
+}

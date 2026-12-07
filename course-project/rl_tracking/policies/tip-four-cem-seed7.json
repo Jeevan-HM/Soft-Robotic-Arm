@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "algorithm": "cartesian_cross_entropy_episode_policy_search",
+  "parameter_names": [
+    "gain_x",
+    "gain_y",
+    "gain_z",
+    "velocity_seconds",
+    "acceleration_seconds_squared",
+    "feedback_gain",
+    "integral_gain_per_second",
+    "damping_seconds",
+    "preview_horizon_seconds"
+  ],
+  "parameters": [
+    0.9832092640240494,
+    1.0232862122169046,
+    1.0491334932495855,
+    0.2102430230404207,
+    -0.09198400681522784,
+    0.30070968004590093,
+    0.06003446057422524,
+    0.0,
+    0.5582308908946705
+  ],
+  "jacobian_m_per_psi": [
+    [
+      0.0018102327726200842,
+      -2.3670530411734087e-22,
+      -0.0018102327726200842,
+      -3.3277144396071424e-19
+    ],
+    [
+      2.8469114655033834e-22,
+      0.0018102327726200844,
+      2.8469114655072353e-22,
+      -0.0018102327726200842
+    ],
+    [
+      -0.000491600812501436,
+      -0.0004916008125014915,
+      -0.000491600812501436,
+      -0.0004916008125014915
+    ]
+  ],
+  "neutral_psi": [
+    4.5,
+    4.5,
+    4.5,
+    4.5
+  ],
+  "integral_limit_m_s": 0.006,
+  "preview_offsets_s": [
+    0.05,
+    0.2,
+    0.5,
+    0.8,
+    1.2
+  ],
+  "metadata": {
+    "action_mode": "segments_four",
+    "reservoir_column": null,
+    "training_seed": 7,
+    "generation": 10,
+    "training_steps": 1920000,
+    "validation_cost": 0.03764057958463577,
+    "source_manifest_sha256": "c92b19306944d5a1936c2de21ce149049d618151f9734e770d33a693020dadad",
+    "test_used_for_selection": false,
+    "training_families": [
+      "sine",
+      "multisine",
+      "constant"
+    ],
+    "amplitude_axis_limits_mm": [
+      1.5,
+      2.5,
+      0.6
+    ],
+    "plant": "coursework four-active model; identity regulators; zero transport delay; pneumatic lag retained",
+    "initial_parameters": [
+      1.0,
+      1.0,
+      1.0,
+      0.1,
+      0.02,
+      0.3,
+      0.05,
+      0.05,
+      0.5
+    ]
+  }
+}

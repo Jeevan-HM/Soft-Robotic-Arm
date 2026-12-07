@@ -1,5 +1,5 @@
 """
-SoftArmSim — MuJoCo digital twin of the fabric pneumatic soft arm.
+SoftArmSim — articulated MuJoCo model of the fabric pneumatic soft arm.
 
 Architecture: one sealed five-pouch Segment-1 reservoir plus three actively
 regulated columns (Segments 2--4), across five floor levels.
@@ -7,8 +7,12 @@ regulated columns (Segments 2--4), across five floor levels.
     P[s, k] = pressure [psi] in column s (0=East, 1=North, 2=West, 3=South)
               at floor level k (0=top, 4=bottom).
 
-Columns are at azimuths [0, 90, 180, 270] deg.  Pressurising column s at
-azimuth phi_s elongates that side of the arm, bending the tip toward phi_s.
+Columns are at azimuths [0, 90, 180, 270] deg.  Pressurising column s bends
+the modelled tip toward phi_s (see the unverified-direction note in model.py).
+
+Limitation: the sealed-pouch "sensor" is leaked charge plus a linear function
+of current bend; only the leak feeds back into force. For two-way gas/body
+coupling use the (unfitted) ``DynamicArmSim``.
 
 Usage
 -----

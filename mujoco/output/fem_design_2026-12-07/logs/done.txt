@@ -1,0 +1,155 @@
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+baseline__line_S2_9psi: 900 steps in 601 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+baseline__line_S2_5psi: 900 steps in 601 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+baseline__circle_5psi: 900 steps in 601 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+baseline__figure_eight_5psi: 900 steps in 602 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+soft_E0.5__line_S2_9psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+soft_E0.5__circle_5psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+soft_E0.5__line_S2_5psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+stiff_E2__line_S2_5psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+short_L0.8__line_S2_9psi: 700 steps in 531 s, rest tip [  0.    0.  248.8] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+stiff_E2__line_S2_9psi: 700 steps in 531 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+stiff_E2__circle_5psi: 700 steps in 531 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+short_L0.8__line_S2_5psi: 700 steps in 531 s, rest tip [  0.    0.  248.8] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+long_L1.2__line_S2_5psi: 700 steps in 504 s, rest tip [  0.    0.  367.2] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+long_L1.2__circle_5psi: 700 steps in 504 s, rest tip [  0.    0.  367.2] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+short_L0.8__circle_5psi: 700 steps in 504 s, rest tip [  0.    0.  248.8] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+long_L1.2__line_S2_9psi: 700 steps in 505 s, rest tip [  0.    0.  367.2] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+heavy_tip_x3__line_S2_9psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+heavy_tip_x3__line_S2_5psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+fast_valve_tau0.3__line_S2_5psi: 700 steps in 496 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+heavy_tip_x3__circle_5psi: 700 steps in 497 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+fast_valve_tau0.3__line_S2_9psi: 700 steps in 506 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+fast_valve_tau0.3__circle_5psi: 700 steps in 506 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+slow_valve_tau1.2__line_S2_5psi: 700 steps in 506 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+slow_valve_tau1.2__line_S2_9psi: 700 steps in 506 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+slow_valve_tau1.2__circle_5psi: 700 steps in 495 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+damped_x10__line_S2_5psi: 700 steps in 495 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+damped_x10__line_S2_9psi: 700 steps in 495 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+damped_x10__circle_5psi: 700 steps in 495 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+nu0.49__line_S2_5psi: 700 steps in 398 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+nu0.49__circle_5psi: 700 steps in 398 s, rest tip [ -0.   0. 308.] mm
+---------------------------------------
+Checking SOFA_ROOT and SOFAPYTHON3_ROOT
+Using environment variable SOFA_ROOT: /Users/g1/Developer/Soft-Robot-Arm/soft-arm-sofa/SOFA
+---------------------------------------
+nu0.49__line_S2_9psi: 700 steps in 398 s, rest tip [ -0.   0. 308.] mm

@@ -37,17 +37,19 @@ from stable_baselines3 import PPO                                      # noqa: E
 from stable_baselines3.common.callbacks import BaseCallback            # noqa: E402
 from stable_baselines3.common.vec_env import SubprocVecEnv             # noqa: E402
 
-from rl_env import (SoftArmTrackEnv, collect_episode, run_episode,     # noqa: E402
-                    validation_conditions)
+from rl_env import (NO_DELAY, RESIDUAL_WEIGHT, SoftArmTrackEnv, collect_episode,       # noqa: E402
+                    run_episode, validation_conditions)
 from rl_features import NumpyPolicy                                    # noqa: E402
 
 
 class EnvFactory:
-    def __init__(self, duration_s, residual=False):
-        self.duration_s, self.residual = duration_s, residual
+    def __init__(self, duration_s, residual=False, delay=None, residual_weight=RESIDUAL_WEIGHT):
+        self.duration_s, self.residual, self.delay = duration_s, residual, delay
+        self.residual_weight = residual_weight
 
     def __call__(self):
-        return SoftArmTrackEnv(self.duration_s, randomize=True, residual=self.residual)
+        return SoftArmTrackEnv(self.duration_s, randomize=True, residual=self.residual,
+                               delay=self.delay, residual_weight=self.residual_weight)
 
 
 def export_layers(policy):
@@ -171,6 +173,11 @@ def main():
     p.add_argument("--nominal-tolerance", type=float, default=1.03,
                    help="stage 2: a checkpoint counts only if its nominal validation cost is at "
                         "most this multiple of CEM's")
+    p.add_argument("--no-delay", action="store_true",
+                   help="train and select for the course plant: no actuator delay in training "
+                        "episodes or in the validation set")
+    p.add_argument("--residual-weight", type=float, default=RESIDUAL_WEIGHT,
+                   help="stage 2: training penalty per unit squared correction")
     args = p.parse_args()
     if args.smoke:
         args.duration, args.dagger_iters, args.episodes, args.bc_epochs = 2.0, 2, 4, 3
@@ -190,7 +197,8 @@ def main():
         progress.flush()
         print(json.dumps(entry), flush=True)
 
-    conditions = validation_conditions()
+    conditions = validation_conditions(include_delay=not args.no_delay)
+    delay = NO_DELAY if args.no_delay else None
     if args.smoke:
         conditions = [conditions[0], conditions[1]]
     pool = mp.get_context("spawn").Pool(args.workers)
@@ -206,7 +214,8 @@ def main():
 
     n_envs = args.workers
     n_steps = int(round(args.duration/0.01))
-    model = PPO("MlpPolicy", SubprocVecEnv([EnvFactory(args.duration, args.residual)]*n_envs,
+    model = PPO("MlpPolicy", SubprocVecEnv([EnvFactory(args.duration, args.residual, delay,
+                                                      args.residual_weight)]*n_envs,
                                            start_method="spawn"),
                 learning_rate=args.lr, n_steps=n_steps, batch_size=max(64, n_steps*n_envs//8),
                 n_epochs=5, gamma=0.98, gae_lambda=0.95, clip_range=0.1, ent_coef=0.0,
@@ -225,6 +234,7 @@ def main():
         nominal_cap = args.nominal_tolerance*teacher["groups"]["nominal"]["cost"]
         (out/"stage2.json").write_text(json.dumps({
             "residual": True, "nominal_tolerance": args.nominal_tolerance,
+            "no_delay": args.no_delay, "residual_weight": args.residual_weight,
             "nominal_cost_cap": nominal_cap}, indent=1))
         set_actor_trainable(model.policy, False)
         model.learn(args.warmup_steps, reset_num_timesteps=True)
@@ -275,7 +285,7 @@ def main():
         beta = 1.0 if iteration == 0 else 0.5**iteration
         tasks = [{"seed": args.seed*1_000_003 + iteration*100_000 + j, "layers": layers,
                   "beta": beta, "action_noise": 0.05, "duration_s": args.duration,
-                  "randomize": True} for j in range(args.episodes)]
+                  "randomize": True, "delay": delay} for j in range(args.episodes)]
         episodes = pool.map(collect_episode, tasks)
         data_obs += [e["obs"] for e in episodes]
         data_act += [e["act"] for e in episodes]

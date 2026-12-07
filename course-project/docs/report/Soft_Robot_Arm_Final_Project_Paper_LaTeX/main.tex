@@ -1,0 +1,572 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.72in,top=0.69in,bottom=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,adjustbox}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{balance}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+\setlength{\columnsep}{0.23in}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{11pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 3pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\graphicspath{{figures/}}
+\hypersetup{
+ pdftitle={Planar Tip Tracking of a Pneumatic Soft Arm with Residual Reinforcement Learning},
+ pdfauthor={Jeevan Hebbal Manjunath}
+}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\definecolor{armblue}{HTML}{15638E}
+\definecolor{pressor}{HTML}{BD5326}
+
+\title{\bfseries Planar Tip Tracking of a Pneumatic Soft Arm\\
+with Residual Reinforcement Learning}
+\author{Jeevan Hebbal Manjunath\\[-1pt]\small RAS 556 Final Project Report}
+\date{\small December 5, 2026}
+
+\begin{document}
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{abstract}
+We study planar tip tracking for a pneumatic soft arm under pressure constraints and
+actuator delay. The controller combines a simulator-derived pressure allocation with
+a structured feedback law and residual policies trained with Proximal Policy
+Optimization (PPO). In the nominal benchmark, the no-delay residual policy reduced
+mean post-startup root-mean-square error (RMSE) from 0.255 to 0.213\,mm. It improved
+on the structured baseline in all 33 paired undelayed runs. At 100\,ms of delay and
+6\,mm/s, the delay-trained policy achieved 0.366\,mm versus 2.662\,mm for the baseline
+tuned at zero delay. Pressure commands reached their bounds much more often for
+the baseline. Local linearization quantifies delay sensitivity near rest. Each PPO
+variant uses one training seed, and the reported comparisons use a shared benchmark.
+\end{abstract}
+\vspace{0.55em}
+\end{@twocolumnfalse}
+]
+
+\input{introduction}
+
+\input{identification}
+
+\section{Controller Design}
+\label{sec:design}
+
+\subsection{Pressure allocation}
+At the $k$th control tick let $\vect{y}_k$ denote the measured tip position, tip velocity and
+four column-average pressures. The neutral pressure is $\vect{c}_0=4.5\,\mathrm{psi}\,\vect{1}_4$.
+Given the static Jacobian $J_{xy}$, let $\vect{u}_k$ be a requested displacement in the
+units of the static model. The minimum-norm pressure offset solves
+$\min_{\vect{q}}\norm{\vect{q}}^2$ subject to $J_{xy}\vect{q}=\vect{u}_k$.
+The Lagrange multiplier condition gives $\vect{q}=J_{xy}^{\mathsf T}
+(J_{xy}J_{xy}^{\mathsf T})^{-1}\vect{u}_k=J_{xy}^{+}\vect{u}_k$. The actuator command is
+\begin{equation}
+ \vect{c}_k = \clip\bigl(\vect{c}_0+J_{xy}^+\vect{u}_k,\,0,\,9\bigr).
+ \label{eq:allocate}
+\end{equation}
+For the symmetric planar map with slope $\kappa$, $J_{xy}J_{xy}^{\mathsf T}=2\kappa^2 I_2$.
+Thus the $x$ effort adds $u_x/(2\kappa)$ psi to column 1 and subtracts it from column 3.
+The $y$ effort acts on columns 2 and 4. A pair reaches its pressure limits at
+$|u_i|=9\kappa\approx16.3$\,mm of pressure-implied displacement. Figure~\ref{fig:architecture} shows how allocation fits into the final control loop. The final benchmark uses
+the pressure clamp and reports slew as a metric. The midterm-stage commands also passed through
+an explicit slew limiter.
+
+\subsection{Planar feedback and CEM tuning}
+In the final planar task, $T=10$\,ms, $\vect r_k=\vect r(t_k+T)$ and
+$\vect e_k=\vect r_k-\vect p_k$. Reference velocity is the central difference about
+$t_k+T$ with an 80\,ms half-window. The outer loop is
+\begin{equation}
+ \vect{u}_{d,k}=G\vect{r}_k+L\dot{\vect{r}}_k
+ +K_p\vect{e}_k+K_i\vect{I}_k-K_d\vect{v}_k .
+ \label{eq:outer}
+\end{equation}
+To motivate the feedforward terms, suppose the static map is accurate and the dominant
+actuator response is $\tau\dot{\vect p}+\vect p\simeq\vect u$. The inverse at a smooth
+reference gives $\vect u\simeq\vect r+\tau\dot{\vect r}$. Equation~\eqref{eq:outer}
+lets $G=\operatorname{diag}(g_x,g_y)$ and $L$ adjust this approximation. Tip feedback
+corrects tracking error and damps measured motion.
+
+For the integral, write $\bar{\vect u}_{k-1}=J_{xy}(\vect c_{k-1}-\vect c_0)$.
+Integration is blocked when the previous clipping reduced effort in the direction of the current error.
+\begin{equation}
+ \begin{aligned}
+ m_{i,k}&=\mathbf 1\big[
+       (u_{i,k-1}-\bar u_{i,k-1}) e_{i,k}\le 10^{-12}\big],\\
+ I_{i,k}&=\clip(I_{i,k-1}+T m_{i,k}e_{i,k},-I_{\max},I_{\max}),
+ \end{aligned}
+\end{equation}
+where $I_{\max}=0.012$\,m\,s. With measured column pressures $\vect P_k$, the inner loop
+uses the pressure-equivalent displacement $\vect f_k$:
+\begin{equation}
+ \begin{aligned}
+ \vect f_k &=(1-\alpha)\vect f_{k-1}
+              +\alpha J_{xy}(\vect P_k-\vect c_0),\\
+ \vect u_k &= \vect u_{d,k}+\beta(\vect u_{d,k}-\vect f_k),
+ \qquad \alpha=\frac{T}{T+0.025~\mathrm{s}}.
+ \end{aligned}
+ \label{eq:pressure-feedback}
+\end{equation}
+For nominal, unsaturated actuation, let $\vect q=J_{xy}(\vect P_{\mathrm{int}}-\vect c_0)$
+use the internal pressure. With zero delay, $\tau\dot{\vect q}=\vect u-\vect q$.
+Taking $\vect f\simeq\vect q$ omits the effect of the measurement filter and sensor
+coupling. Substitution gives
+\begin{equation}
+ \tau\dot{\vect q}=(1+\beta)(\vect u_d-\vect q),\qquad
+ \frac{Q_i(s)}{U_{d,i}(s)}=\frac{1}{1+\tau s/(1+\beta)} .
+ \label{eq:lag-reduction}
+\end{equation}
+At $\beta=5.967$ this approximation reduces the lag from 0.600 to 0.086\,s. It predicts
+faster pressure response, while the full delayed system requires separate stability analysis.
+
+PID sets $G=0$, $L=K_d$ and $\beta=0$. In PID+FF, $G=I_2$ and the other constraints
+are the same. In the seven-gain CEM law all entries of
+$(g_x,g_y,L,K_p,K_i,K_d,\beta)$ are free. Each search evaluates a rollout-level
+objective with RMSE and penalties on RMS slew, RMS departure from 4.5\,psi and fractional
+saturation. The weights are 0.0015, 0.025 and 0.04 for the three penalties.
+The CEM search~\cite{cem} ranks bounded Gaussian samples on five training cases
+of the nominal simulator.
+For the planar CEM baseline, the lowest-cost quarter of the 24 candidates forms the elite set
+$\mathcal E$. The next sampling mean is $0.2\mu+0.8\,\mathrm{mean}(\mathcal E)$.
+The standard deviation uses the same blend with a componentwise floor. The five separate
+validation cases select the retained vector over 16 generations.
+The reported parameters are
+\[
+ (0.959,\ 0.997,\ 0.477,\ 2.401,\ 0.583,\ 0.246,\ 5.967).
+\]
+The velocity coefficients $L,K_d$ have units of seconds and $K_i$ has units of
+$\mathrm{s}^{-1}$.
+
+\begin{figure*}[t]
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\begin{tikzpicture}[
+ >=Stealth, node distance=8mm and 9mm, font=\small,
+ box/.style={draw, rounded corners=2pt, minimum height=11mm, align=center, inner sep=4pt}
+]
+ \node[box] (ref) {Reference\\[-1pt]\scriptsize position, velocity, preview};
+ \node[box, draw=armblue, fill=armblue!8, right=of ref] (ctrl)
+ {Controller\\[-1pt]\scriptsize PID, CEM, or PPO};
+ \node[box, right=of ctrl] (alloc) {Pressure allocation\\[-1pt]\scriptsize $J_{xy}^{+}$ and 0--9 psi clip};
+ \node[box, dashed, right=of alloc] (delay) {Command delay\\[-1pt]\scriptsize $z^{-n}$};
+ \node[box, right=of delay] (plant) {Arm dynamics\\[-1pt]\scriptsize pneumatics and MuJoCo};
+ \draw[->] (ref) -- (ctrl);
+ \draw[->] (ctrl) -- node[above] {$\vect u_k$} (alloc);
+ \draw[->] (alloc) -- node[above] {$\vect c_k$} (delay);
+ \draw[->] (delay) -- (plant);
+ \draw[->,armblue,thick] (plant.south) -- ++(0,-6mm) -|
+   node[pos=.28,below,black] {\scriptsize measured tip position, velocity and column-average pressures}
+   (ctrl.south);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Final planar control loop. The PPO variants share the pressure allocator.
+The optional delay acts on issued commands before the pneumatic dynamics.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Direct and residual PPO policies}
+All learning takes place in the simulator. Following Johannink et al.~\cite{residual},
+the residual policy adds a learned correction to the baseline. The actor receives the next-tick reference,
+reference velocity, error, tip position and velocity, and the integral and pressure-filter
+states of a shadow CEM controller. It also receives preview errors at 50, 100 and 200\,ms
+beyond the next tick and a buffer of issued actions. The stage-1 input has 36 entries,
+including eight past two-component actions. In the residual variants, the history covers
+24 ticks and the actor also receives five lagged tip-position differences and the current
+teacher action, yielding 80 entries. This history is updated with the issued action at each
+step. The actual delay is hidden from the policy.
+
+Each actor has two 256-unit tanh layers and a linear output layer. The deterministic
+stage-1 action is the clipped mean. For residual control let
+$\vect a_{\rm CEM}=\clip(\vect u_{\rm CEM}/(9\kappa),-1,1)$ and let $\vect\delta_k$ be
+the bounded actor correction. The issued action and allocated effort are
+\begin{equation}
+ \vect a_k=\clip(\vect a_{\rm CEM}+\vect\delta_k,-1,1),
+ \qquad \vect u_k=9\kappa\,\vect a_k .
+ \label{eq:residual}
+\end{equation}
+With a zero residual the controller issues the CEM command. The shadow controller uses
+its own clipped command for anti-windup. Its state still responds to feedback from the
+plant driven by the residual policy.
+
+The step reward uses the scalar planar error in mm after the transition,
+$E_{k+1}$, plus $S_k$, the RMS rate of change across pressure commands, $U_k$, their
+RMS departure from 4.5\,psi, and $B_k$, the fraction of commands at a limit:
+\begin{equation}
+ \begin{aligned}
+ R_k=-\big(&E_{k+1}+0.0015 S_k+0.025 U_k+0.04 B_k\\
+           &+\lambda_\delta\norm{\vect\delta_k}^2
+            +50\,\mathbf1_{\rm fail}\big).
+ \end{aligned}
+\end{equation}
+The failure indicator is one on a terminal failure, including a tracking error above
+40\,mm or an invalid simulator result. Reaching the time limit truncates the episode. The discounted sum of step rewards differs from CEM's whole-rollout
+objective. Stable-Baselines3~\cite{sb3} implements PPO~\cite{ppo} with the clipped
+surrogate
+\begin{equation}
+ \mathcal L=\mathbb E_k\!
+ \left[\min\left(w_k\hat A_k,\,
+        \clip(w_k,1-\epsilon,1+\epsilon)\hat A_k\right)\right],
+\end{equation}
+Here $w_k$ is the ratio of new to old policy densities at the sampled Gaussian
+action before clipping. The estimated advantage is $\hat A_k$ and $\epsilon=0.10$. The discount is $\gamma=0.98$, the generalized
+advantage estimation decay is $\lambda_{\mathrm{GAE}}=0.95$, and the KL stopping target is 0.015.
+
+Stage 1 initializes with DAgger~\cite{dagger} from mixed student and CEM rollouts.
+PPO then improves the policy by interacting with the simulator. The residual policies
+initialize a separate actor head to zero so its initial deterministic mean gives
+CEM, while sampled actions still explore. All three runs warm up the critic
+for about 200,000 transitions before PPO actor updates. The learning rate is
+$3\times10^{-5}$ for Stage 1 and $10^{-4}$ for the residual runs. Training episodes last 8\,s
+and use random multisines, chirps or waypoint references, with randomized plant
+settings, noise and optional pushes.
+
+\begin{table}[t]
+\centering
+\caption{PPO training schedules. Steps are the requested actor-training budgets after
+critic warm-up. Stage 1 has a direct action and no residual penalty.}
+\label{tab:ppo}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & Delay & Steps & $\lambda_\delta$\\
+\midrule
+Stage 1 & 60\%, 0--120\,ms & 3.0M & --\\
+Stage 2 & 70\%, 0--150\,ms & 20.0M & 0.5\\
+No-delay & 0\,ms throughout & 10.0M & 0.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stage 2 initially used a nominal cost cap of 1.03 times CEM's. Before its benchmark
+evaluation, the report policy was reselected from 98 saved checkpoints by minimum mean
+validation cost across 18 episodes with zero failures, dropping the nominal cap. This
+selected step 14,540,800 with score 0.473, compared with 0.935 for the original
+cap-constrained selection and 1.073 for CEM. The selected no-delay policy met its
+nominal cap of 1.00 times CEM's and obtained a validation score of 0.390 against
+CEM's 0.409 on the separate ten-episode no-delay validation set. The minimum over
+98 checkpoints on the same 18 episodes can give an optimistic estimate of Stage 2
+performance on new cases. An earlier no-delay benchmark informed the choice of
+$\lambda_\delta=0.1$. The final comparison is therefore a shared simulation
+benchmark. All three reported actors used seed 0.
+
+\section{Testing and Results}
+\label{sec:results}
+
+\subsection{Midterm-stage 3D tracking}
+The October 2026 midterm evaluation used a nine-gain CEM preview law
+with position, velocity and acceleration feedforward at a 0.558\,s horizon.
+It tracked 3D tip offsets through the $J_{xyz}$ allocator. The preview law
+and a separately tuned Cartesian PID shared the 0--9\,psi bounds and fill
+and vent limits of 6 and 8\,psi/s. The 42 held-out and 48 fresh-random
+simulations used zero delay, ideal tip sensing and axis amplitudes limited
+to $(1.5,2.5,0.6)$\,mm. Table~\ref{tab:midterm} reports full-run 3D RMSE and
+Figure~\ref{fig:midterm} shows a waypoint trial. The final benchmark uses
+larger planar paths and a post-startup error window.
+
+\begin{table}[t]
+\centering
+\caption{Midterm-stage full-episode 3D tracking RMSE in mm, averaged over
+scenarios. All frozen CEM runs completed without a pressure or slew violation.}
+\label{tab:midterm}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Controller & Held-out (42) & Fresh (48)\\
+\midrule
+Neutral pressure & 1.789 & 1.148\\
+Cartesian PID & 0.464 & 0.358\\
+Initial preview law & 0.237 & 0.197\\
+CEM-tuned preview law & \textbf{0.158} & \textbf{0.096}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{midterm_waypoint.pdf}
+\caption{One 30\,s randomized irregular-waypoint trial from the midterm-stage
+suite. The upper panel shows the lateral $y$ component. The lower panel
+shows the full 3D error and marks the 3\,s startup cutoff used for the
+secondary metric. Full-run RMSE was 0.112\,mm for CEM and 0.402\,mm for PID.}
+\label{fig:midterm}
+\end{figure}
+
+\subsection{Planar CEM baseline}
+A separate frozen planar CEM comparison evaluated three new path families (rose,
+pentagon and Fourier), at two speeds (7.5 and 12.5\,mm/s), with two push directions
+at the slower speed. The 12 conditions used 8\,mm scaled paths, a 20\,s horizon and evaluation seed 3.
+The slow-path pushes were 0.05\,N at $270^\circ$ and $45^\circ$ from 10.0 to 10.5\,s. The common hand-designed starting law, PID, PID+FF and the tuned CEM
+law were evaluated under the same protocol. Table~\ref{tab:submitted} reports the
+result. The lower error of CEM came with higher command slew.
+
+\begin{table}[t]
+\centering
+\caption{Frozen planar CEM test on 12 new conditions. Error means are reported
+after the first 2\,s. Slew is RMS command rate, averaged over runs.}
+\label{tab:submitted}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Controller & \shortstack[r]{RMSE after 2\,s\\(mm)} & Slew (psi/s)\\
+\midrule
+PID & 1.663 & 5.73\\
+PID+FF & 1.412 & 6.03\\
+Initial seven-gain law & 0.946 & 7.96\\
+CEM-tuned seven-gain law & \textbf{0.365} & 17.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Switching individual CEM terms off at the baseline gains on the six
+development cases raised post-startup RMSE from 0.193\,mm to 1.851\,mm without
+position feedforward, 1.195\,mm without pressure feedback and 0.962\,mm without
+velocity lead. These fixed-gain ablations measure the contribution of each term
+in that controller. They do not establish the performance of a separately retuned
+architecture with the term removed.
+
+\subsection{Final PPO benchmark}
+The final comparison uses 8\,mm scaled Lissajous, lima\c{c}on and Fourier paths at
+6 and 11\,mm/s in 20\,s simulations. Paths were unseen in policy training. Each
+controller ran 48 simulations across 11 conditions, counting the three tip-noise
+seeds separately. These conditions include nominal actuation, four applied delays,
+three tip-noise seeds, a tip push, increased lag and reduced actuator gain. Each
+condition was evaluated on all three paths. Nominal, 50\,ms and tip-noise conditions
+include both speeds. The remaining conditions use 6\,mm/s. Delay is quantized in
+10\,ms command steps, so the requested 25 and 75\,ms settings apply 20 and 80\,ms.
+Tip-noise runs add position noise with 0.1\,mm standard deviation while supplying
+unperturbed simulated tip velocity. This isolates position noise from the noise that
+would propagate through a velocity estimate. The push is 0.05\,N at $135^\circ$ from
+10.0 to 10.5\,s. The lag time constant increases to 1.0\,s or the actuator gain drops
+to 0.85 of nominal, in separate conditions.
+
+With positions in metres, the post-startup error is reported in mm as
+\begin{equation}
+ \mathrm{RMSE}_{>2\mathrm{s}}
+ =10^3\sqrt{\frac{1}{N}\sum_{k:\,t_k>2\,\mathrm{s}}
+                \norm{\vect r(t_k)-\vect p_k}^2}.
+ \label{eq:tracking-rmse}
+\end{equation}
+Here $N=1{,}800$ samples per run after the first 200 samples are excluded.
+Table~\ref{tab:final} groups runs by actuation or disturbance setting and pools the
+three tip-noise seeds into one column. Each cell averages the per-run RMSEs in
+its group. Figure~\ref{fig:delay} shows means at each speed separately.
+Push peak is the largest separation from the unpushed trajectory after the
+push begins, averaged over three paths. To quantify saturation, the fraction of
+issued column-command samples at a pressure limit over the full 20\,s is
+\begin{equation}
+ f_{\mathrm{lim}}=\frac{1}{4N_f}\sum_{k=1}^{N_f}\sum_{j=1}^4
+       \mathbf 1_{\mathcal B}(c_{j,k}),
+ \label{eq:bound-occupancy}
+\end{equation}
+Here $N_f=2{,}000$ and $\mathcal B$ contains commands within $10^{-9}$\,psi
+of 0 or 9\,psi. Table~\ref{tab:final} averages this fraction over the three
+runs at 100\,ms. All 288 scored runs had finite tip positions.
+
+\begin{table*}[t]
+\centering
+\caption{Mean tracking RMSE after 2\,s (mm) and full-run percentage of issued
+column-command samples at a pressure limit at 100\,ms. Run counts are per
+controller. Bold denotes the lowest RMSE in each group.}
+\label{tab:final}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Applied delay (ms)} & & & & &\\
+\cmidrule(lr){3-6}
+Controller & Nominal & 20 & 50 & 80 & 100 & Tip noise & Push & Lag 1.0\,s & Gain $\times0.85$ & \shortstack[r]{At limit (\%)\\100\,ms}\\
+Runs per controller &6&3&6&3&3&18&3&3&3&3\\
+\midrule
+PID                 &1.553&1.306&1.725&1.454&1.738&1.552&1.457&1.582&1.466&0.62\\
+PID+FF              &1.305&0.953&1.498&1.107&1.214&1.304&1.063&1.359&1.026&0.7\\
+CEM                 &0.255&0.125&0.985&2.055&2.662&0.257&0.323&0.192&0.130&82.6\\
+PPO stage 1         &0.280&0.144&0.629&1.776&2.475&0.282&0.333&0.211&0.145&35.8\\
+PPO stage 2         &0.348&0.182&\textbf{0.567}&\textbf{0.293}&\textbf{0.366}&0.348&0.455&0.339&0.237&0.4\\
+PPO no-delay        &\textbf{0.213}&\textbf{0.099}&1.281&2.297&2.898&\textbf{0.217}&\textbf{0.301}&\textbf{0.153}&\textbf{0.110}&79.9\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{final_delay.pdf}
+\caption{Final delay benchmark split by speed. Symbols are means over three paths and bars hold
+the minimum and maximum across those paths. Symbols are offset slightly in $x$ within each
+applied delay. Fast cases were run at 0 and 50\,ms.}
+\label{fig:delay}
+\end{figure*}
+
+The no-delay residual policy led all five undelayed groups and the 20\,ms group
+(Table~\ref{tab:final}). Its 0.213\,mm nominal mean is 16.6\% below CEM's 0.255\,mm.
+It beat CEM on 6/6 nominal runs, 18/18 tip-noise runs and 3/3 in each of the push,
+lag and gain groups, for 33/33 paired undelayed runs. These are descriptive wins
+on repeated uses of three paths and one policy training seed.
+
+Stage 2 led at 50, 80 and 100\,ms. At 100\,ms it reduced mean error by 86\% relative
+to CEM on the slow paths. The comparison pairs delay-trained Stage 2 with CEM
+tuned at zero delay. It measures the performance of the complete designs under
+the tested conditions. A structured baseline retuned under delay would be
+needed to isolate the contribution of the residual policy.
+
+At 50\,ms, Stage 2 averaged 0.225\,mm at 6\,mm/s and 0.909\,mm at 11\,mm/s.
+Its worst fast path reached 1.145\,mm. Figure~\ref{fig:delay} shows the results
+separately by speed.
+
+The Stage 1 imitation-only actor obtained 0.985\,mm at 50\,ms. PPO fine-tuning
+lowered that value to 0.629\,mm, while nominal error increased from 0.254 to
+0.280\,mm. For the residual actors, Stage 2 lowered nominal slew from CEM's
+14.7 to 11.6\,psi/s and noise-condition slew from 67.7 to 37.0\,psi/s. Its push
+separation increased from 2.15 to 2.73\,mm. The no-delay policy yielded 16.7\,psi/s
+nominal slew, 45.3\,psi/s with tip noise and 2.08\,mm push separation.
+Figure~\ref{fig:error-slew} compares the controllers on common metrics despite
+their different training objectives. On nominal runs, Stage 2 used the lowest
+slew among CEM and the PPO policies. Both PID laws used lower slew overall.
+The no-delay PPO had the lowest nominal error and highest nominal slew.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{final_delayed_trace.pdf}
+\caption{Final simulation on the lima\c{c}on path at 6\,mm/s and 100\,ms delay. The
+first 2\,s are omitted. Stage 2 reached 0.298\,mm per-run RMSE and a 1.295\,mm
+peak, compared with 2.705 and 4.436\,mm for CEM and 2.924 and 5.310\,mm for the
+no-delay policy.}
+\label{fig:trace}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{nominal_error_slew.pdf}
+\caption{Nominal tracking error and pressure-command slew. Each point is
+averaged over the same six runs. The error axis is logarithmic. RMSE excludes
+the first 2\,s, and RMS slew uses the full trajectory.}
+\label{fig:error-slew}
+\end{figure}
+
+\subsection{Local stability and observed delay sensitivity}
+Central differences of the full simulator step at 4.5\,psi and zero delay give
+a local state-space model with 15 positions, 15 velocities and 20 pouch pressures.
+Sensor noise is disabled. Appending the eight measurements returned by the step
+gives a 58-state model $s_{k+1}=A_s s_k+B_s\Delta\vect c_k$, with
+$\vect y_k=C_s s_k$ selecting those measurements. The variables are deviations from
+rest. Finite differences of each complete controller at its approximate
+zero-reference operating point give
+\begin{equation}
+ \xi_{k+1}=A_c\xi_k+B_c\vect y_k,\quad
+ \Delta\vect c_k=C_c\xi_k+D_c\vect y_k .
+\end{equation}
+For zero delay the coupled linear update is
+\begin{equation}
+ A_{\rm cl}=
+ \begin{bmatrix}
+ A_s+B_sD_cC_s & B_sC_c\\
+ B_c C_s       & A_c
+ \end{bmatrix}.
+\end{equation}
+A delay of $n$ ticks adds $4n$ command buffer states. The delay sweep records the
+last stable point before the first $\rho(A_{\rm cl})\ge 1$ in 10\,ms increments.
+The frequency-domain calculation breaks the $x$ loop at the plant input
+with the $y$ loop closed. The gain margin and peak sensitivity refer to this
+scalar return ratio $L_x$. We estimate sensitivity over sampled frequencies
+from $S_x=(1+L_x)^{-1}$. With phase margin $\phi_m$ converted to radians,
+$d_\phi=\phi_m/\omega_c$ estimates pure delay in the $x$ loop. The tick sweep
+instead delays all four commands together, so the two delay measures describe
+different perturbations.
+
+\begin{table*}[t]
+\centering
+\caption{Local stability at rest. The zero-delay spectral radius is $\rho_0$.
+The joint command-delay sweep gives the last stable $d_{\max}$.
+The remaining columns are scalar $x$-loop estimates with the $y$ loop closed.}
+\label{tab:stability}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Controller & $\rho_0$ & $d_{\max}$ (ms) & $d_\phi$ (ms) & $\omega_c$ (rad/s)
+ & $\phi_m$ (deg) & Gain margin (dB) & $|S_x|_{\max}$ (dB)\\
+\midrule
+PID           &0.9993&110&119& 6.1&41.6&9.9&6.9\\
+PID+FF        &0.9999&140&143& 6.5&53.0&34.3&4.8\\
+CEM           &0.9982& 40& 41&15.8&37.3&33.9&4.4\\
+PPO stage 1   &0.9983& 50& 52&15.3&45.4&27.5&2.7\\
+PPO stage 2   &0.9984&140&149& 9.3&79.6&15.7&3.2\\
+PPO no-delay  &0.9986& 20& 33&20.2&38.0&13.4&6.3\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The six computed zero-delay models have $\rho_0<1$ (Table~\ref{tab:stability}).
+Their dominant poles are slow integral-related modes with decay time constants
+of 5.7--104\,s. The proximity of $\rho_0$ to one indicates slow nominal decay.
+The separate margins quantify sensitivity to perturbations. The stage-1
+equilibrium is approximate and missed the strict stopping test. PID and no-delay
+PPO exceed $|S_x|_{\max}=2$ (about 6\,dB), the upper end of the usual scalar-loop
+design range~\cite{pidtextbook,pidmargins}. The stage-2 model combines lower crossover with a
+larger phase margin than CEM, consistent with better delay tolerance.
+
+At 50\,ms, CEM and no-delay PPO averaged 58.5\% and 62.4\% of issued pressure
+samples at a bound, respectively. At 100\,ms, these fractions rose to 82.6\%
+and 79.9\%, while Stage 2 and the two PID laws averaged less than 1\%.
+Stage 2 averaged 0.7\% at 50\,ms and 0.4\% at 100\,ms.
+On the 100\,ms lima\c{c}on path in Figure~\ref{fig:trace}, CEM's and no-delay PPO's
+oscillations coincided with saturation in 83.0\% and 77.8\% of column-command
+samples, respectively. The linear sweep
+estimates where small perturbations around rest grow. It cannot determine
+the amplitude or persistence of the saturated oscillations on a moving path.
+
+\section{Lessons and Future Work}
+\label{sec:lessons}
+
+The planar fixed-gain ablations showed the strongest contributions from position
+feedforward, pressure feedback and velocity lead. The inner loop
+made pressure changes faster in the nominal approximation. CEM's higher crossover
+coincided with a smaller estimated delay margin.
+
+Delay changes which objective matters. The no-delay policy makes the best use of
+an undelayed simulator, with a higher crossover and a smaller estimated delay
+margin. The delay-trained residual had higher nominal error and larger push deviation than CEM,
+with lower slew and better delayed tracking. The penalty and selection rule also differed
+between residual variants, so the comparison does not isolate the effect of delay exposure. The best policy in
+this study therefore depends on the anticipated speed and delay range.
+
+Future evaluation should lock the residual penalty and selection rule before
+opening new trajectories, repeat each policy with multiple training seeds, and
+test the two speeds across the same delay grid. It should combine disturbances
+such as noise and delay in a single run and test operating points beyond the
+neutral linearization. The priority for evaluating the delay claim is a matched
+comparison with gains retuned on delayed plants or a structured delay predictor.
+Holding the delay exposure, pressure limits and scoring rules fixed would help
+separate the effect of the learned residual from the effect of delay-aware
+training.
+
+\balance
+\section{Conclusion}
+A structured control law with a measured simulator allocation provides a strong
+starting point for pressure-limited soft-arm tracking. Residual PPO improved
+nominal planar RMSE to 0.213\,mm when tuned for zero delay and attained
+0.366\,mm at 100\,ms delay when trained for delayed actuation. At 100\,ms, CEM
+and no-delay PPO exhibited sustained oscillations on the lima\c{c}on path and
+averaged about 80\% of issued column commands at a pressure bound across the
+three paths, compared with 0.4\% for the delay-trained residual. The local stability
+analysis and the speed-separated benchmark explain when each design is useful.
+The results establish a simulation comparison. The strength of the estimated
+improvements will depend on replication across training seeds and new test
+trajectories.
+
+\clearpage
+\balance
+\begin{thebibliography}{99}
+\raggedright
+\interlinepenalty=10000
+\input{lit-bib}
+\end{thebibliography}
+\end{document}

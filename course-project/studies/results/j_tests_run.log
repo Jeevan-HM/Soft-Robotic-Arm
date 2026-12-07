@@ -1,0 +1,8 @@
+T0 done [[ 1.81023277e+00 -2.36705304e-19 -1.81023277e+00 -3.32771444e-16]
+ [ 2.84691147e-19  1.81023277e+00  2.84691147e-19 -1.81023277e+00]]
+T1 done
+T2 done
+T3 done
+T4 done {'tau_p_s': 0.6000000000000005, 'fit_rmse_psi': 0.0001531362141301775, 'time_to_63pct_s': 0.6} {'static': {'rmse_mm': 0.213693358200524}, 'first_order': {'tau_s': 0.21999999999999997, 'rmse_mm': 0.03514711652254876}, 'second_order': {'wn_rad_s': 9.0, 'zeta': 1.0000000000000002, 'rmse_mm': 0.021105349487179775}}
+T5 done {'A_static_J_on_command': {'rmse_mm': 4.701166913420511, 'fit_percent': -63.95677227148644, 'peak_err_mm': 11.99307236233996, 'signal_rms_mm': 4.055004203748391}, 'B_J_on_lagged_pressure': {'rmse_mm': 1.155759202664729, 'fit_percent': 59.69201862392464, 'peak_err_mm': 2.9410104542947666, 'signal_rms_mm': 4.055004203748391}, 'C_B_plus_fitted_tip_lag': {'rmse_mm': 0.2460409467663856, 'fit_percent': 91.41913481878774, 'peak_err_mm': 0.6639748510086996, 'signal_rms_mm': 4.055004203748391}, 'D_B_plus_fitted_2nd_order': {'rmse_mm': 0.14610285337174425, 'fit_percent': 94.90455184858425, 'peak_err_mm': 0.39180074386165376, 'signal_rms_mm': 4.055004203748391}}
+saved studies/results/j_tests runtime 28.12314796447754

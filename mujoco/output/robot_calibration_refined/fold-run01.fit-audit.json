@@ -1,0 +1,252 @@
+{
+  "split": {
+    "training_trials": 18,
+    "reserved_trials": 7,
+    "held_combined_repeat": "Run-01"
+  },
+  "diagnostic_note": "Mechanical feature-basis diagnostics only. Unsupported setups are evaluated with the native prior-model fallback in metrics.json, not with an unregistered basis here.",
+  "conditional_training": [
+    {
+      "file": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+      "tip_rmse_mm": 1.875771496377406,
+      "samples": 645,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+      "tip_rmse_mm": 1.0330209690153285,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+      "tip_rmse_mm": 1.6549213735853456,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+      "tip_rmse_mm": 0.7692128966617826,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+      "tip_rmse_mm": 1.4533708081063281,
+      "samples": 644,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+      "tip_rmse_mm": 1.0968330100326622,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+      "tip_rmse_mm": 1.3761803486754993,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+      "tip_rmse_mm": 2.772696003591581,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+      "tip_rmse_mm": 2.102375986611267,
+      "samples": 645,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+      "tip_rmse_mm": 1.52254244786171,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+      "tip_rmse_mm": 1.5866035455883833,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+      "tip_rmse_mm": 1.8055764979042739,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+      "tip_rmse_mm": 1.8011308977594347,
+      "samples": 780,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "tip_rmse_mm": 1.8571038133211362,
+      "samples": 797,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+      "tip_rmse_mm": 1.4303853624316158,
+      "samples": 797,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "tip_rmse_mm": 1.4240429515800466,
+      "samples": 797,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+      "tip_rmse_mm": 1.8400918475028107,
+      "samples": 797,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "tip_rmse_mm": 1.9213101773609185,
+      "samples": 797,
+      "setup_supported": true
+    }
+  ],
+  "conditional_reserved": [
+    {
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "tip_rmse_mm": 3.4013955108032015,
+      "samples": 646,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "tip_rmse_mm": 7.590064035879233,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "tip_rmse_mm": 2.3920058801794353,
+      "samples": 399,
+      "setup_supported": true
+    },
+    {
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "tip_rmse_mm": 2.2539720468097086,
+      "samples": 398,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+      "tip_rmse_mm": 23.42301694799277,
+      "samples": 797,
+      "setup_supported": false
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+      "tip_rmse_mm": 2.0700947657753845,
+      "samples": 797,
+      "setup_supported": true
+    },
+    {
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+      "tip_rmse_mm": 1.857602358200175,
+      "samples": 797,
+      "setup_supported": true
+    }
+  ],
+  "ablations": {
+    "without_interactions": [
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+        "tip_rmse_mm": 4.388939981916211,
+        "samples": 646,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+        "tip_rmse_mm": 9.424364175634613,
+        "samples": 399,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+        "tip_rmse_mm": 2.4374271614856258,
+        "samples": 399,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+        "tip_rmse_mm": 2.1109187498977984,
+        "samples": 398,
+        "setup_supported": true
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+        "tip_rmse_mm": 18.462393049568554,
+        "samples": 797,
+        "setup_supported": false
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+        "tip_rmse_mm": 2.237567614414688,
+        "samples": 797,
+        "setup_supported": true
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+        "tip_rmse_mm": 3.558277662318645,
+        "samples": 797,
+        "setup_supported": true
+      }
+    ],
+    "without_creep": [
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+        "tip_rmse_mm": 3.315707708853769,
+        "samples": 646,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+        "tip_rmse_mm": 7.888329874587235,
+        "samples": 399,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+        "tip_rmse_mm": 2.505391630846235,
+        "samples": 399,
+        "setup_supported": true
+      },
+      {
+        "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+        "tip_rmse_mm": 2.296319419026066,
+        "samples": 398,
+        "setup_supported": true
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+        "tip_rmse_mm": 23.115574022607124,
+        "samples": 797,
+        "setup_supported": false
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+        "tip_rmse_mm": 2.3207679465291093,
+        "samples": 797,
+        "setup_supported": true
+      },
+      {
+        "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+        "tip_rmse_mm": 2.7588007698701085,
+        "samples": 797,
+        "setup_supported": true
+      }
+    ]
+  }
+}

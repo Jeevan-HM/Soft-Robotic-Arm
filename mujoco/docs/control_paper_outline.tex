@@ -1,0 +1,299 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Reservoir-Aware Control of Periodic Motion in a Pneumatic Soft Robotic Arm},
+  pdfauthor={Jeevan Hebbal Manjunath, Wen Sin Lor, Suyi Li, and Wenlong Zhang}
+}
+
+\renewcommand{\arraystretch}{1.12}
+
+\title{Reservoir-Aware Control of Periodic Motion in a Pneumatic Soft Robotic Arm}
+
+% Replace this block with ``Anonymous Authors'' for a double-anonymous review.
+\author{Jeevan~Hebbal~Manjunath, Wen~Sin~Lor, Suyi~Li, and Wenlong~Zhang%
+\thanks{Jeevan Hebbal Manjunath and Wenlong Zhang are with Arizona State
+University, Tempe, Arizona, USA.}%
+\thanks{Wen Sin Lor and Suyi Li are with Virginia Tech, Blacksburg,
+Virginia, USA.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Soft pneumatic manipulators are difficult to control because actuator delay, material compliance, and pressure history jointly shape their motion. This
+paper develops a reservoir-aware controller for periodic motion of a fabric pneumatic arm with one sealed five-pouch column and three active columns. The
+controller incorporates measured reservoir pressure into a constrained dynamic
+control model. Physical-robot experiments compare the proposed method with
+open-loop, PID, and reservoir-blind control across trajectories, frequencies,
+charge levels, and repeatable disturbances. A calibrated MuJoCo model supports
+controller development but is not the primary contribution. The final paper
+will quantify tracking accuracy, phase lag, control effort, constraint
+satisfaction, and recovery time, establishing whether reservoir feedback
+provides a repeatable control benefit.
+\end{abstract}
+
+\begin{IEEEkeywords}
+soft robotics, pneumatic actuation, model-based control, periodic motion,
+trajectory tracking, reservoir dynamics
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\subsection{Motivation and Gap}
+
+Explain why dynamic control of pneumatic soft arms remains difficult: pressure
+commands are delayed, deformation is history dependent, and passive pneumatic
+states change during motion. Existing controllers often treat these internal
+states as constant or absorb them into a black-box model. The central gap is a
+controlled hardware study showing whether direct reservoir-state feedback
+improves periodic tracking and disturbance recovery.
+
+\subsection{Research Question}
+
+Ask whether feedback from a sealed pneumatic reservoir improves control of the
+physical arm over open-loop, PID, and otherwise identical reservoir-blind
+control. Simulation supports controller development and safety testing; the
+main claims must be established using repeated robot experiments.
+
+\subsection{Contributions}
+
+The introduction should end with three explicit contributions:
+\begin{enumerate}
+  \item a constrained reservoir-aware control formulation for periodic motion;
+  \item a matched ablation that isolates the value of reservoir pressure state;
+  \item a repeatable hardware evaluation across trajectories, frequencies,
+  charge levels, and disturbances, with uncertainty and effect sizes.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Control of Pneumatic Soft Manipulators}
+
+Compare kinematic control, PID and pressure feedback, model-based predictive
+control, and learning-based methods. Identify which studies demonstrate
+dynamic trajectory tracking on hardware and how they address delay,
+hysteresis, and changing pneumatic state.
+
+\subsection{Embodied and Reservoir Dynamics}
+
+Review morphological computation and physical reservoir computing in soft
+robots, including the Nakajima work discussed by the team. Distinguish using a
+physical body for computation from the narrower claim tested here: whether a
+measured pneumatic reservoir state improves closed-loop control.
+
+\subsection{Simulation-Assisted Controller Design}
+
+Position reduced-order and rigid-body simulators as design tools between
+quasi-static models and finite-element simulation. The novelty should remain
+the control method and experimental evidence, not the use of MuJoCo itself.
+
+\section{Robotic Platform and Problem Formulation}
+
+\subsection{Physical System and Instrumentation}
+
+Describe the four radial pouch columns, five pouch levels, hanging
+configuration, regulators, pressure sensors, motion capture, payload, update
+rates, coordinate frames, and pressure safety limits. Segment~1 is charged and
+sealed; Segments~2--4 receive active pressure commands.
+
+\subsection{State, Inputs, and Outputs}
+
+Define the command vector as
+$\mathbf{u}=[p_2,p_3,p_4]^\top$. The measured output includes tip position and
+the active and reservoir pressures. Clearly state which quantities are
+measured, estimated, or available only inside the model.
+
+\subsection{Control Objective}
+
+Given a periodic tip reference $\mathbf{r}_k$, define a constrained tracking
+objective such as
+\begin{equation}
+J=\sum_{k=0}^{N-1}\left(
+\lVert\mathbf{p}_k-\mathbf{r}_k\rVert_Q^2+
+\lVert\Delta\mathbf{u}_k\rVert_R^2\right),
+\end{equation}
+subject to pressure, pressure-rate, and sampling-time constraints. State
+whether the goal is time-indexed trajectory tracking or phase-independent
+orbital stabilization.
+
+\section{Reservoir-Aware Control Framework}
+
+\subsection{Dynamic Prediction and State Estimation}
+
+Summarize the calibrated dynamics needed by the controller: transport delay,
+first-order pressure response, compliance, and reservoir pressure evolution.
+Explain how robot measurements synchronize or correct the internal prediction
+state. Detailed simulator construction belongs in an appendix or supplement.
+
+\subsection{Control Law}
+
+Use constrained model predictive control as the primary candidate unless a
+different method provides a clearer theoretical contribution. Define the
+horizon, cost, command parameterization, update rate, warm start, and latency
+compensation. State the property that will be established analytically or
+empirically, such as recursive feasibility, bounded tracking error, or robust
+constraint satisfaction.
+
+\subsection{Matched Baselines and Ablation}
+
+Compare against open-loop periodic commands, tip-space PID, and a
+reservoir-blind version of the proposed controller. The reservoir-blind
+controller must use the same optimizer, horizon, cost, and measurements except
+for the five reservoir pressure states; this matched comparison is essential
+to the paper's central claim.
+
+\section{Experimental Methodology}
+
+\subsection{Hypotheses}
+
+\begin{itemize}
+  \item \textbf{H1:} Reservoir-aware control reduces physical tip-tracking
+  error and phase lag relative to open-loop and PID control.
+  \item \textbf{H2:} Reservoir-aware control degrades less than matched
+  reservoir-blind control as charge level and trajectory frequency change.
+  \item \textbf{H3:} Reservoir-aware control returns to the target orbit faster
+  after a disturbance without increasing pressure-limit violations.
+\end{itemize}
+
+\subsection{Experiment Matrix}
+
+\begin{table*}[t]
+\caption{Journal-level experimental plan and expected evidence.}
+\label{tab:experiment-plan}
+\centering
+\begin{tabularx}{\textwidth}{@{}p{0.12\textwidth}p{0.28\textwidth}p{0.25\textwidth}X@{}}
+\toprule
+Phase & Physical experiment & Primary measurements & Expected evidence \\
+\midrule
+1. Baseline and repeatability &
+Test open-loop and PID control across charge levels, frequencies, and repeated
+experimental sessions. &
+Tip RMSE, phase lag, pressure effort, saturation, and between-trial variation. &
+Establish a reproducible operating range and meaningful baseline performance. \\
+
+2. Main tracking study &
+Compare all controllers on circular and figure-eight trajectories, including
+held-out frequencies. &
+Lateral and 3-D RMSE, phase lag, control effort, and computation time. &
+Test whether the proposed controller gives a statistically and practically
+meaningful tracking improvement. \\
+
+3. Reservoir ablation &
+Compare matched reservoir-aware and reservoir-blind controllers at 1, 2, and
+3~psi reservoir charge. &
+Change in tracking error, phase, effort, and sensitivity to charge. &
+Isolate the causal value of reservoir-state feedback from the underlying model
+and optimizer. \\
+
+4. Robustness and recovery &
+Apply a repeatable impulse, payload change, or brief command interruption at a
+fixed phase of the orbit. &
+Peak orbit error, recovery time, constraint violations, and success rate. &
+Determine whether reservoir feedback improves disturbance rejection and safe
+return to periodic motion. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Protocol and Conditions}
+
+Use one finalized arm and one primary reservoir topology. Test reservoir
+charges of 1--3~psi, at least two trajectories, and multiple frequencies that
+include both calibrated and held-out conditions. Run at least five independent
+trials per controller--condition pair, increasing this number if pilot data
+show high variability. Randomize controller order, repeat experiments across
+multiple days, and keep controller-tuning data separate from the final test
+set. Use identical references, initial conditions, safety limits, and data
+processing for every controller.
+
+\subsection{Metrics and Statistical Analysis}
+
+Predefine lateral tip RMSE as the primary endpoint. Secondary metrics are 3-D
+RMSE, phase lag, pressure effort and slew, saturation duration, computation
+time, peak perturbation error, and recovery time. Report trial-level confidence
+intervals and effect sizes. Use paired comparisons or a mixed-effects model
+that accounts for controller, charge, frequency, experimental day, and repeated
+trials. Time samples within one run must not be treated as independent trials.
+
+\section{Results}
+
+\subsection{Implementation and Supporting Model Accuracy}
+
+Report real-time controller frequency, optimization time, estimator behavior,
+and pressure-constraint satisfaction. Include only the model prediction results
+needed to establish that the controller receives useful short-horizon
+predictions; detailed simulator benchmarking is supplementary.
+
+\subsection{Periodic Trajectory Tracking}
+
+Present representative physical trajectories and trial-level aggregate results
+for all controllers. Report absolute performance, uncertainty, and improvement
+relative to each baseline rather than only showing selected successful runs.
+
+\subsection{Reservoir-State Ablation}
+
+Show the matched aware-versus-blind comparison across charge and frequency.
+Relate performance changes to measured reservoir-pressure variation to explain
+when the additional state is informative.
+
+\subsection{Disturbance Recovery and Operating Limits}
+
+Report return-to-orbit behavior, failures, pressure saturation, and cases where
+the controller leaves its validated range. A negative or mixed reservoir
+result should be reported as a boundary of usefulness rather than hidden.
+
+\section{Discussion}
+
+Interpret the control mechanism rather than repeating the result tables.
+Explain whether improvement comes from memory of deformation, better state
+estimation, compensation for charge drift, or another effect. Compare the
+findings with prior soft-arm control and physical reservoir work. Discuss
+generalization to other pneumatic robots and identify limitations: one robot
+morphology, empirical pressure dynamics, motion-capture feedback, bounded
+frequency and pressure ranges, material aging, and unmodeled contact.
+
+\section{Reproducibility and Supplementary Material}
+
+Archive controller parameters, calibration data, trial definitions, analysis
+scripts, and raw pressure and motion-capture logs. Prepare a supplementary
+video showing representative tracking, matched baseline trials, disturbances,
+and failure cases. Record software versions and random seeds where applicable.
+
+\section{Conclusion}
+
+Answer H1--H3 directly, report the main physical-robot effect sizes, and state
+the practical implication for controlling pneumatic soft arms. Do not make a
+physical reservoir computing claim unless the matched ablation supports a
+distinct and repeatable benefit.
+
+\section*{Target Journal and Submission Positioning}
+
+\textbf{Primary high-impact target: IEEE Transactions on Robotics (T-RO).}
+Its scope explicitly includes soft robots, control, modeling, identification,
+and experimental studies. A competitive submission must demonstrate a control
+advance beyond a routine application of MPC, provide a matched reservoir
+ablation, and establish a generalizable insight through extensive hardware
+evidence. T-RO currently permits up to 18 pages for first submission and uses
+double-anonymous review; remove author-identifying information before
+submission.
+
+\textbf{Strong specialized alternative: IEEE Transactions on Soft Robotics
+(T-SRO).} Its scope directly includes modeling and control of soft robots, and
+full research papers are limited to 12 IEEE two-column pages. This is likely
+the best topical fit if the contribution is important within soft robotics but
+not broad enough to establish a major general robotics advance.
+
+\textbf{Controls-focused alternative: IEEE Transactions on Control Systems
+Technology (TCST).} This is a strong match if the final paper emphasizes a
+new, practically implemented control method that bridges analysis, simulation,
+and hardware. Full papers are limited to 16 IEEE two-column pages.
+
+This planning section should be removed from the submitted manuscript.
+
+\end{document}

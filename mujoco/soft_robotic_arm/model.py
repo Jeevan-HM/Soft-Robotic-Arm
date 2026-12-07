@@ -18,8 +18,11 @@ W --+-- E (col 0)   <-- square cross-section, viewed from above
   col 3: South (-y, phi=270 deg)
 
 Each column has 5 floor levels (pouches) stacked vertically.
-Pressurising a column elongates that side -> arm bends toward that
-column's direction.
+NOTE: this model applies a torque that bends the tip TOWARD the pressurised
+column's azimuth, while also extending the arm. A side that elongates would
+normally bend the arm AWAY from itself, so "azimuth" may really be the bend
+direction rather than the pouch location. This has not been verified on the
+robot; confirm with a single-column test. The fitted behaviour is unchanged.
 
 The calibrated runtime seals column 0 as the five-pouch reservoir and accepts
 three pressure commands for columns 1--3.  The full 4 x 5 pressure matrix is

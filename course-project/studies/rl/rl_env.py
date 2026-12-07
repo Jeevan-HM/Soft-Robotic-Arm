@@ -36,6 +36,7 @@ VALIDATION_SEED = 900_000
 RESIDUAL_WEIGHT = 0.5         # stage 2: cost per unit squared correction, keeps it near zero
 STAGE1_DELAY = (0.6, 0.12)    # (probability, max s) of a random actuator delay
 STAGE2_DELAY = (0.7, 0.15)
+NO_DELAY = (0.0, 0.0)          # --no-delay: the course plant, which has no actuator delay
 
 
 def sample_condition(rng, randomize=True, delay=STAGE1_DELAY):
@@ -68,15 +69,16 @@ def sample_condition(rng, randomize=True, delay=STAGE1_DELAY):
     return condition
 
 
-def validation_conditions():
-    """Fixed model-selection set (training-style signals, new seeds; not the test set)."""
+def validation_conditions(include_delay=True):
+    """Fixed model-selection set (training-style signals, new seeds; not the test set).
+    include_delay=False drops the delayed episodes (no-delay training)."""
     out = []
     for i in range(6):
         base = {"kind": KINDS[i % 3], "ref_seed": VALIDATION_SEED+i, "sim_seed": VALIDATION_SEED+i,
                 "push": i % 2 == 1, "plant": {}, "tip_noise": None}
         out.append({**base, "label": f"nominal_{i}"})
         if i < 4:
-            for delay in (0.05, 0.1):
+            for delay in ((0.05, 0.1) if include_delay else ()):
                 out.append({**base, "plant": {"overrides": {"actuator_delay_s": delay}},
                             "label": f"delay{int(delay*1000)}ms_{i}"})
             out.append({**base, "tip_noise": {"pos_std_m": 1e-4, "vel_std_m_s": 0.0},
@@ -87,9 +89,13 @@ def validation_conditions():
 class SoftArmTrackEnv(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, duration_s=8.0, randomize=True, residual=False):
-        """residual=True (stage 2): the action is a correction added to the CEM action."""
+    def __init__(self, duration_s=8.0, randomize=True, residual=False, delay=None,
+                 residual_weight=RESIDUAL_WEIGHT):
+        """residual=True (stage 2): the action is a correction added to the CEM action.
+        delay: (probability, max s) of a random actuator delay; None = the stage default."""
         self.duration_s, self.randomize, self.residual = float(duration_s), randomize, residual
+        self.delay = delay if delay is not None else (STAGE2_DELAY if residual else STAGE1_DELAY)
+        self.residual_weight = float(residual_weight)
         self.obs_dim = RES_OBS_DIM if residual else OBS_DIM
         self.observation_space = spaces.Box(-50.0, 50.0, (self.obs_dim,), np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, (2,), np.float32)
@@ -121,8 +127,7 @@ class SoftArmTrackEnv(gym.Env):
         super().reset(seed=seed)
         self._close_sim()
         condition = (options or {}).get("condition")
-        self.condition = condition or sample_condition(
-            self.np_random, self.randomize, STAGE2_DELAY if self.residual else STAGE1_DELAY)
+        self.condition = condition or sample_condition(self.np_random, self.randomize, self.delay)
         space = study_lib.nb()
         self.reference = space["GeneralTrainingReference"](self.condition["kind"],
                                                            self.condition["ref_seed"],
@@ -159,7 +164,10 @@ class SoftArmTrackEnv(gym.Env):
             obs = self.sim.step(np.repeat(command[:, None], 5, axis=1))
             tip = np.asarray(obs["tip_pos"], dtype=float)[:2]
             error_mm = float(1000.0*np.linalg.norm(np.asarray(self.reference(time_s+DT))-tip))
-            failed = not np.isfinite(error_mm) or error_mm > FAIL_MM
+            if np.isfinite(error_mm):
+                failed = error_mm > FAIL_MM
+            else:
+                obs, error_mm, failed = self.last_obs, FAIL_MM, True
         except Exception:                      # simulator blow-up counts as a failure
             obs, error_mm, failed = self.last_obs, FAIL_MM, True
         slew = 0.0 if self.previous_command is None else \
@@ -167,7 +175,7 @@ class SoftArmTrackEnv(gym.Env):
         effort = float(np.sqrt(np.mean((command-4.5)**2)))
         saturation = float(np.mean((command <= 1e-9) | (command >= 9-1e-9)))
         cost = error_mm + SLEW_WEIGHT*slew + EFFORT_WEIGHT*effort + SATURATION_WEIGHT*saturation
-        reward_cost = cost + RESIDUAL_WEIGHT*correction   # reported cost stays the CEM cost
+        reward_cost = cost + self.residual_weight*correction   # reported cost stays the CEM cost
         self.previous_command, self.last_obs = command, obs
         self.index += 1
         reward = -reward_cost - (FAIL_PENALTY if failed else 0.0)
@@ -196,7 +204,8 @@ def collect_episode(task):
            "action_noise" (Gaussian std on executed actions), "duration_s", "randomize"}
     """
     rng = np.random.default_rng(task["seed"])
-    env = SoftArmTrackEnv(task.get("duration_s", 8.0), task.get("randomize", True))
+    env = SoftArmTrackEnv(task.get("duration_s", 8.0), task.get("randomize", True),
+                          delay=task.get("delay"))
     policy = _make_policy(task.get("layers"))
     observations, labels = [], []
     observation, info = env.reset(seed=int(task["seed"]))

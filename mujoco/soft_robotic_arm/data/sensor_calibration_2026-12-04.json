@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-04",
+ "reference": "SMC ITV1050 regulator (display confirmed 2.0 psi at a 2 psi command, regulator 1)",
+ "model": "sensor_psi = offset_psi + gain * true_psi, fitted on 2, 3, 5 psi holds of 5 s",
+ "pi_conversion": "DAC = psi/20*4095 (ITV F1=0, F2=20)",
+ "channels": [
+  {
+   "regulator": 1,
+   "name": "S1 pouch 1",
+   "gain": 1.1001,
+   "offset_psi": -0.357,
+   "max_fit_residual_psi": 0.002,
+   "valid": true
+  },
+  {
+   "regulator": 2,
+   "name": "S1 pouch 2",
+   "gain": 1.0766,
+   "offset_psi": 1.083,
+   "max_fit_residual_psi": 0.005,
+   "valid": true
+  },
+  {
+   "regulator": 3,
+   "name": "S1 pouch 3",
+   "gain": 1.0574,
+   "offset_psi": 0.402,
+   "max_fit_residual_psi": 0.005,
+   "valid": true
+  },
+  {
+   "regulator": 4,
+   "name": "S1 pouch 4",
+   "gain": 0.2582,
+   "offset_psi": 0.259,
+   "max_fit_residual_psi": 0.052,
+   "valid": false
+  },
+  {
+   "regulator": 5,
+   "name": "S1 pouch 5",
+   "gain": 1.048,
+   "offset_psi": 0.853,
+   "max_fit_residual_psi": 0.034,
+   "valid": true
+  },
+  {
+   "regulator": 6,
+   "name": "S2",
+   "gain": 1.0676,
+   "offset_psi": 0.092,
+   "max_fit_residual_psi": 0.061,
+   "valid": true
+  },
+  {
+   "regulator": 7,
+   "name": "S3",
+   "gain": 1.0408,
+   "offset_psi": 0.271,
+   "max_fit_residual_psi": 0.012,
+   "valid": true
+  },
+  {
+   "regulator": 8,
+   "name": "S4",
+   "gain": 1.1247,
+   "offset_psi": -0.879,
+   "max_fit_residual_psi": 0.125,
+   "valid": true
+  }
+ ]
+}

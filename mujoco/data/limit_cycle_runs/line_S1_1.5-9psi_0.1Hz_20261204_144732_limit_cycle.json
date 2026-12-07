@@ -1,0 +1,81 @@
+{
+  "log": "line_S1_1.5-9psi_0.1Hz_20261204_144732.csv",
+  "frequency_hz": 0.1,
+  "drive_start_s": 5.149071,
+  "complete_cycles": 19,
+  "rest_tip_jitter_rms_mm": 0.1448503168053828,
+  "tip_closure_mm_per_cycle": [
+    13.8116,
+    0.7607,
+    0.3263,
+    0.2743,
+    0.2834,
+    0.216,
+    0.2811,
+    0.6567,
+    0.8536,
+    0.3313,
+    0.3312,
+    0.1793,
+    0.1603,
+    0.2192,
+    0.2044,
+    0.0585,
+    0.0665,
+    0.048
+  ],
+  "pressure_closure_psi_per_cycle": [
+    11.183,
+    0.15255,
+    0.14591,
+    0.15249,
+    0.11836,
+    0.14884,
+    0.1544,
+    0.16954,
+    0.14808,
+    0.13322,
+    0.15023,
+    0.11237,
+    0.16571,
+    0.16944,
+    0.1314,
+    0.16185,
+    0.16122,
+    0.14041
+  ],
+  "tip_settled_after_cycle": 10,
+  "pressure_settled_after_cycle": 2,
+  "thresholds": {
+    "tip_mm": 0.4048114197849937,
+    "pressure_psi": 0.9193488435941094,
+    "fraction_of_orbit": 0.05
+  },
+  "tip_closure_over_orbit_last3": 0.008211091196572968,
+  "pressure_closure_over_orbit_last3": 0.008802529131114652,
+  "last_cycles_tip_closure_mm": 0.06647886970537531,
+  "last_cycles_pressure_closure_psi": 0.1618518995478743,
+  "orbit_centre_drift_mm_per_cycle": 0.11044871031077207,
+  "tip_orbit_mm": {
+    "major_pp": 8.096228395699873,
+    "minor_pp": 0.37976079944839336,
+    "axis_ratio": 0.046905890111758046
+  },
+  "pressure_orbit_psi": {
+    "major_pp": 18.386976871882187,
+    "minor_pp": 0.5005103198001686,
+    "axis_ratio": 0.02722091419854675
+  },
+  "pressure_channels": [
+    "S1 pouch 1",
+    "S1 pouch 2",
+    "S1 pouch 3",
+    "S1 pouch 4",
+    "S1 pouch 5",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "perturbation": null,
+  "verdict": "stable periodic orbit"
+}

@@ -1,0 +1,91 @@
+\section{Simulator Characterization}
+\label{sec:identification}
+
+We use MuJoCo 3.15.0 with \texttt{soft-robotic-arm} 0.4.2 to model a
+0.296\,m hanging arm with 15 mechanical degrees of freedom.
+Four column commands are broadcast to five pouches each. Ten 1\,ms physics
+steps make up one 10\,ms control interval. The open-loop tests use unit command
+gain, zero bias, zero delay and disabled additive sensor noise. We estimate
+the pressure-to-tip map and check the configured pneumatic response.
+
+\subsection{Static pressure allocation}
+Let $\vect{c}_0=4.5\,\mathrm{psi}\,\vect{1}_4$ be the common bias and
+$\vect{p}_\infty(\vect{c})\in\mathbb{R}^2$ the settled planar tip position at
+constant command $\vect{c}$. For each column $j$ and sign, we reset the
+simulator, held $\vect{c}_0$ for 10\,s and then held
+$\vect{c}_0\pm h\vect{b}_j$ for 10\,s, where $h=0.5$\,psi and
+$\vect{b}_j$ is coordinate vector $j$. The central-difference estimate is
+\begin{equation}
+  \widehat{J}_{xy}\vect{b}_j=\frac{\vect{p}_j^+-\vect{p}_j^-}{2h},
+  \quad \vect{p}_j^{\pm}=\vect{p}_\infty(\vect{c}_0\pm h\vect{b}_j).
+  \label{eq:id-static}
+\end{equation}
+The on-axis gains had equal magnitude and the off-axis terms were at
+numerical roundoff. The planar controllers use
+\begin{equation}
+  J_{xy}=\kappa\begin{bmatrix}1&0&-1&0\\0&1&0&-1\end{bmatrix},
+  \quad \kappa=1.81023\,\mathrm{mm/psi}.
+  \label{eq:id-jacobian}
+\end{equation}
+Common-mode pressure gives $J_{xy}\mathbf{1}_4=0$. The midterm map $J_{xyz}$
+retained the axial row of $-0.49160$\,mm/psi per column. On 30 further settled
+commands with independent column offsets in $[-3,3]$\,psi, the planar map gave
+0.0029\,mm RMS error and a 0.0062\,mm maximum Euclidean error.
+
+\subsection{Pneumatic response}
+From a separate neutral reset we stepped columns 1 and 3 by $+1.5$ and
+$-1.5$\,psi simultaneously and recorded 8\,s of chamber pressure. Let $P_j[k]$
+denote the mean internal pressure of the five pouches in column $j$, and set
+$z_j[k]=P_j[k]-c_j$ for the constant command after the step. Fitting
+$z_j[k+1]=\rho z_j[k]$ by least squares jointly to the fill and vent traces
+gave $\rho=0.983458$ per 10\,ms sample. The simulator integrates its
+first-order pressure state by forward Euler, so with $T=10$\,ms and
+$\Delta t=1$\,ms the response gives
+\begin{equation}
+  \tau=\frac{\Delta t}{1-\rho^{\Delta t/T}}=0.6000\,\mathrm{s}.
+  \label{eq:id-tau}
+\end{equation}
+The estimate recovers the configured time constant, verifying the
+simulator's pneumatic response.
+
+
+\subsection{Dynamic model validation}
+To identify the mechanical response, we applied separate paired $\pm1.5$\,psi
+steps along $x$ and $y$. The fit maps $\vect q=J_{xy}(\vect P-\vect{c}_0)$ to
+planar tip displacement, with $\vect P$ the measured internal simulator pressure. Grid search minimized the pooled
+squared error over both step traces. A first-order tip model
+$\tau_m\dot{\vect p}+\vect p=\vect q$ gave $\tau_m=0.220$\,s. For the
+second-order form
+\begin{equation}
+ \ddot{\vect p}+2\zeta\omega_n\dot{\vect p}+\omega_n^2\vect p
+  =\omega_n^2\vect q,
+\end{equation}
+the grid search used steps of 1\,rad/s in $\omega_n$ and 0.2 in $\zeta$.
+The fit gave $\omega_n=9$\,rad/s and $\zeta=1.0$. These are effective
+simulator response parameters.
+
+For validation, a separate 25\,s command used four multisine components per
+axis from 0.08 to 0.70\,Hz, with peak paired command amplitude 2.8\,psi.
+Table~\ref{tab:idvalidation} gives prediction RMSE pooled over times and
+planar components after the first second. Pneumatic lag explained much of the
+dynamic error. Adding tip dynamics reduced it further. The controllers use
+the static map for allocation. The full simulator supplies the plant dynamics
+for training, testing and the separate rest-point linearization.
+
+\begin{table}[t]
+\centering
+\caption{Prediction on the simulation identification validation multisine.
+The error is pooled by component, in mm.}
+\label{tab:idvalidation}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Planar prediction model & RMSE (mm)\\
+\midrule
+Static map on command & 4.701\\
+Static map after pneumatic lag & 1.156\\
+Pneumatic and first-order tip lags & 0.246\\
+Pneumatic lag and second-order tip model & \textbf{0.146}\\
+\bottomrule
+\end{tabular}
+\end{table}

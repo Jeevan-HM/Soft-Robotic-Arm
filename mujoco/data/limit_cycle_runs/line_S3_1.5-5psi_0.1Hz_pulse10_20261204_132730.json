@@ -1,0 +1,60 @@
+{
+  "name": "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730",
+  "status": "completed",
+  "csv": "line_S3_1.5-5psi_0.1Hz_pulse10_20261204_132730.csv",
+  "pattern": "line_S3",
+  "pattern_channels": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    [
+      0,
+      1
+    ],
+    null
+  ],
+  "channel_names": [
+    "S1 pouch 1",
+    "S1 pouch 2",
+    "S1 pouch 3",
+    "S1 pouch 4",
+    "S1 pouch 5",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "hardware_channels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "p_min_psi": 1.5,
+  "p_max_psi": 5.0,
+  "wave": "sine",
+  "frequency_hz": 0.1,
+  "cycles": 20,
+  "ramp_s": 10.0,
+  "rate_hz": 50.0,
+  "loop_overruns": 0,
+  "command_retries": 0,
+  "perturbation": {
+    "cycle": 10,
+    "kind": "pulse",
+    "segment": 2,
+    "psi": 2.0,
+    "duration_s": 2.0,
+    "offset_frac": 0.65
+  },
+  "tip_only": true,
+  "max_pressure_age_s": 1.5,
+  "sensor_cal": "/Users/g1/Developer/Soft-Robot-Arm/mujoco/soft_robotic_arm/data/sensor_calibration_2026-12-04.json",
+  "commands_sent": 10154
+}

@@ -1,0 +1,50 @@
+{
+  "algorithm": "general_planar_cross_entropy_policy_search",
+  "parameters": [
+    0.9594914757364872,
+    0.9967148526240908,
+    0.4768526684561184,
+    2.401216951686087,
+    0.5830760863534512,
+    0.24609695719934505,
+    5.966712640687534
+  ],
+  "parameter_names": [
+    "gain_x",
+    "gain_y",
+    "velocity_lead_s",
+    "position_gain",
+    "integral_gain_s_inv",
+    "velocity_damping_s",
+    "pressure_feedback"
+  ],
+  "jacobian_xy_m_per_psi": [
+    [
+      0.0018102327726200842,
+      0.0,
+      -0.0018102327726200842,
+      0.0
+    ],
+    [
+      0.0,
+      0.0018102327726200844,
+      0.0,
+      -0.0018102327726200842
+    ]
+  ],
+  "neutral_psi": [
+    4.5,
+    4.5,
+    4.5,
+    4.5
+  ],
+  "derivative_window_s": 0.08,
+  "training_seed": 20261113,
+  "training_families": [
+    "random multisine",
+    "random chirp",
+    "open random waypoints"
+  ],
+  "validation_seed_offset": 10000,
+  "test_references_used_for_selection": false
+}

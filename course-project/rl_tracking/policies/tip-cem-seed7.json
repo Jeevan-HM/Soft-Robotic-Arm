@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "algorithm": "cartesian_cross_entropy_episode_policy_search",
+  "parameter_names": [
+    "gain_x",
+    "gain_y",
+    "gain_z",
+    "velocity_seconds",
+    "acceleration_seconds_squared",
+    "feedback_gain",
+    "integral_gain_per_second",
+    "damping_seconds",
+    "preview_horizon_seconds"
+  ],
+  "parameters": [
+    1.004149644462432,
+    0.9953002940930575,
+    1.0362273716301937,
+    0.8996349798568957,
+    0.07037911488807587,
+    0.29439945743844226,
+    0.04873469104822551,
+    0.059488712155517175,
+    0.5903087810217524
+  ],
+  "jacobian_m_per_psi": [
+    [
+      1.593938976309395e-07,
+      -0.0019832529004105985,
+      1.639887478705436e-07
+    ],
+    [
+      0.0020247342509944295,
+      -1.653578345897546e-08,
+      -0.002105266444176662
+    ],
+    [
+      -0.0005503707846991057,
+      -0.0005394760039503232,
+      -0.00057021988648151
+    ]
+  ],
+  "neutral_psi": [
+    4.5,
+    1.8,
+    4.5
+  ],
+  "integral_limit_m_s": 0.006,
+  "preview_offsets_s": [
+    0.05,
+    0.2,
+    0.5,
+    0.8,
+    1.2
+  ],
+  "metadata": {
+    "training_seed": 7,
+    "generation": 10,
+    "training_steps": 1920000,
+    "validation_cost": 0.08530559975015785,
+    "source_manifest_sha256": "b677d007fb8e99f79395013d837ceff775a5283cb2b36a89a1a9fafe693cfe91",
+    "test_used_for_selection": false,
+    "training_families": [
+      "sine",
+      "multisine",
+      "constant"
+    ],
+    "amplitude_axis_limits_mm": [
+      1.5,
+      2.5,
+      0.6
+    ],
+    "base_frequency_hz": [
+      0.03,
+      0.12
+    ],
+    "domain_randomization": "mass/stiffness \u00b110%, pneumatic lag/delay \u00b115%, sealed precharge1.8\u20132.2psi"
+  }
+}

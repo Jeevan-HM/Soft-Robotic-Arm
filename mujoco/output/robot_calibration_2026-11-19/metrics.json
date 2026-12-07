@@ -1,0 +1,3794 @@
+{
+  "aggregate": {
+    "mujoco_command": {
+      "single_validation": {
+        "trials": 4,
+        "samples": 1842,
+        "tip_rmse_3d_mm": 6.504898392035849,
+        "orientation_rmse_deg": 2.3963463318553675,
+        "pressure_rmse_psi": 0.418422841296579
+      },
+      "combined_holdout": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 11.520101258930078,
+        "orientation_rmse_deg": 5.580137268117103,
+        "pressure_rmse_psi": 0.7892492759634134
+      }
+    },
+    "mujoco_measured": {
+      "single_validation": {
+        "trials": 4,
+        "samples": 1842,
+        "tip_rmse_3d_mm": 3.8226957439418956,
+        "orientation_rmse_deg": 1.458578153068807,
+        "pressure_rmse_psi": 0.07348773922153988
+      },
+      "combined_holdout": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 13.916903475340577,
+        "orientation_rmse_deg": 5.284335709118822,
+        "pressure_rmse_psi": 0.07609730183244366
+      }
+    },
+    "sofa_command": {
+      "single_validation": {
+        "trials": 4,
+        "samples": 1842,
+        "tip_rmse_3d_mm": 6.51305470453622,
+        "orientation_rmse_deg": 2.399874333016795,
+        "pressure_rmse_psi": 0.418422841296579
+      },
+      "combined_holdout": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 11.519890266295132,
+        "orientation_rmse_deg": 5.579727755938585,
+        "pressure_rmse_psi": 0.7892492759634134
+      }
+    },
+    "sofa_measured": {
+      "single_validation": {
+        "trials": 4,
+        "samples": 1842,
+        "tip_rmse_3d_mm": 3.82800892061958,
+        "orientation_rmse_deg": 1.4617708274186354,
+        "pressure_rmse_psi": 0.07348773922153988
+      },
+      "combined_holdout": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 13.914282928967571,
+        "orientation_rmse_deg": 5.283478750077222,
+        "pressure_rmse_psi": 0.07609730183244366
+      }
+    },
+    "previous_command": {
+      "combined_holdout": {
+        "trials": 9,
+        "samples": 7156,
+        "tip_rmse_3d_mm": 42.00042785875753,
+        "orientation_rmse_deg": 12.901463231246165,
+        "pressure_rmse_psi": 0.0
+      }
+    }
+  },
+  "native_engine_agreement": {
+    "command": {
+      "max_tip_difference_mm": 0.33493173951390853,
+      "max_rotation_vector_difference_deg": 0.14062797783406178
+    },
+    "measured": {
+      "max_tip_difference_mm": 0.25280865988154244,
+      "max_rotation_vector_difference_deg": 0.09351898607891518
+    }
+  },
+  "calibration": {
+    "schema_version": 1,
+    "regulators": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "B",
+      "C",
+      "D"
+    ],
+    "model": "identified six-mode tip-pose response; native mass-spring dynamics; estimated interior backbone",
+    "calibration_date": "2026-11-19",
+    "timestep_s": 0.005,
+    "command_max_psi": 10.0,
+    "pressure_zero_psi": [
+      0.0638,
+      0.7247,
+      0.04035,
+      0.3328,
+      0.7767,
+      0.83815,
+      0.8371999999999999,
+      0.0701
+    ],
+    "pressure_gain": [
+      0.8464637376694573,
+      0.9100946893154972,
+      0.8814504400714487,
+      0.8924631660688,
+      0.9143043647812135,
+      0.8322833332228721,
+      1.090189197642273,
+      0.8287665835382501
+    ],
+    "pressure_delay_s": [
+      0.36512214271980953,
+      0.6601071620111154,
+      0.7904207658164151,
+      0.7389993756315448,
+      0.5860801780763074,
+      0.9681962897215894,
+      1.331284227141594,
+      1.2255445855551796
+    ],
+    "pressure_tau_fill_s": [
+      0.1797589878192381,
+      0.22055523943308997,
+      0.2169885565422086,
+      0.31154044901819766,
+      0.2228169322207553,
+      1.5061806996924774,
+      1.0807525483600586,
+      0.9283850731282955
+    ],
+    "pressure_tau_vent_s": [
+      0.1797589878192381,
+      0.22055523943308997,
+      0.2169885565422086,
+      0.31154044901819766,
+      0.2228169322207553,
+      1.5061806996924774,
+      1.0807525483600586,
+      0.9283850731282955
+    ],
+    "pressure_power": [
+      0.3500000020268944,
+      0.3500000020268944,
+      0.3500000020268944,
+      0.3500000020268944,
+      0.3500000020268944,
+      0.8005897492903443,
+      0.7011446723026056,
+      0.3773245972655794
+    ],
+    "pressure_softening_psi": 0.15,
+    "pressure_deadband_psi": 0.1,
+    "modal_omega_rad_s": 30.000000000000004,
+    "compliance": [
+      [
+        0.001094895786113213,
+        -0.0053790431857419,
+        -0.0017421465373986043,
+        -0.03274693919210918,
+        0.015620341510269161,
+        -0.007182827686748443
+      ],
+      [
+        -0.0018775280942813755,
+        -0.006610070040044924,
+        -0.001988632339700312,
+        -0.048856280448742864,
+        0.006389322777329935,
+        0.0038424943611321967
+      ],
+      [
+        -0.0011925359508670299,
+        -0.003963780208617941,
+        -0.0011747754834250015,
+        -0.032511921520721014,
+        0.008221799180571617,
+        -0.00021146701971448453
+      ],
+      [
+        0.0007679826699477526,
+        -0.0002683052175492034,
+        -0.0016946110615526384,
+        -0.007362188451067438,
+        -0.011913453854441326,
+        0.002077139498839441
+      ],
+      [
+        -0.002175097999087978,
+        -0.00198364625309847,
+        -0.0003510497876278622,
+        -0.01599588131685693,
+        0.008097708985852395,
+        0.0011551795744476638
+      ],
+      [
+        0.006705780807392386,
+        0.000609305787383132,
+        -0.0032221442615641333,
+        0.0008549598362727262,
+        -0.05346441994665606,
+        0.0034358871585989112
+      ],
+      [
+        0.0002450157558521949,
+        0.009270216195216837,
+        -0.004574695173099371,
+        0.0778284628248347,
+        0.00327588591497594,
+        0.0007398744276198325
+      ],
+      [
+        -0.020716355862335483,
+        -0.002653889765365015,
+        -0.006450667029261779,
+        0.0005460778504058104,
+        0.15926172335940753,
+        -0.013433175959373407
+      ]
+    ],
+    "rest_tip_m": [
+      0.0709548591560892,
+      -0.008160553800790572,
+      -0.2992686489519012
+    ],
+    "source": {
+      "training": [
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_1_20261113_144541.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.046074,
+            10.046074
+          ],
+          "base_to_tip_distance_m": 0.3087904666160798,
+          "sha256": "b2b9434cc96475b7246f37e5d5a7518114da0d81e1d19b1b1a3cebe769c4cbf6"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_2_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.043984,
+            10.043984
+          ],
+          "base_to_tip_distance_m": 0.3282816336314592,
+          "sha256": "5302f261fcc222c7a45387c8077c5c845acb510696fd59cde37a12b0c52e4ee3"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_3_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.04367,
+            10.04367
+          ],
+          "base_to_tip_distance_m": 0.332885244351141,
+          "sha256": "75eecd27959ffd3ad49ea902de2dcda2715b867dfb0e808e7e4822a7faff76c4"
+        },
+        {
+          "path": "data/experiments/Run-01/soft_arm_stage_4_20261113_144541.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.045919,
+            10.045919
+          ],
+          "base_to_tip_distance_m": 0.31705004100505974,
+          "sha256": "d935a751063feddb74b2590cdb33131e09761e02f42970afd793adda50e5331e"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_1_20261113_145511.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.048558,
+            10.048558
+          ],
+          "base_to_tip_distance_m": 0.3104081933775347,
+          "sha256": "f4c5b83c5e209d97e313363253d2a69ea22abe817f17d45b7af9eb98fe169b3a"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_2_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.044708,
+            10.044708
+          ],
+          "base_to_tip_distance_m": 0.3284805130101828,
+          "sha256": "3b867f84d1c1d0e9bcbdbf8cf7a7693160d95b059e608652469756e5a7d081c9"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_3_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.078928,
+            10.078928
+          ],
+          "base_to_tip_distance_m": 0.33387154944022296,
+          "sha256": "826818940788f35a19042c8f8fdc4d5b451edf9dc029162de8049716771d98dc"
+        },
+        {
+          "path": "data/experiments/Run-03/soft_arm_stage_4_20261113_145511.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.043578,
+            10.043578
+          ],
+          "base_to_tip_distance_m": 0.3176670856019888,
+          "sha256": "ed309905b9eff83391668d611ea0347836b79f468fc7b826080f597e61a69273"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_1_20261113_145822.csv",
+          "rows": 846,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.048636,
+            10.048636
+          ],
+          "base_to_tip_distance_m": 0.3107362339030377,
+          "sha256": "5542aea222a116aa628560a3e754ab08e7662f81527c7f97b0cb7314bdbb95ca"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_2_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.047234,
+            10.047234
+          ],
+          "base_to_tip_distance_m": 0.3287438264625111,
+          "sha256": "c58658d0e12a55f00741758f2af977138aa03794efd002d557bf871ab4e2ad9e"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_3_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.079615,
+            10.079615
+          ],
+          "base_to_tip_distance_m": 0.3339941515661711,
+          "sha256": "22d4eccd695c6ecc40144d878537f75a59c8e24f646479fbf355122fb2337321"
+        },
+        {
+          "path": "data/experiments/Run-04/soft_arm_stage_4_20261113_145822.csv",
+          "rows": 601,
+          "stale_or_invalid_pose_rows": 0,
+          "stale_or_invalid_pressure_rows": 0,
+          "duplicate_log_timestamps": 0,
+          "position_heading": "m",
+          "position_scale_to_m": 1.0,
+          "mislabeled_metres": false,
+          "baseline_window_s": [
+            8.075306,
+            10.075306
+          ],
+          "base_to_tip_distance_m": 0.318272024346017,
+          "sha256": "ec07ac95b0292bf8bc0db917277da97bfca9e83a437b5af204d74ee739262451"
+        }
+      ],
+      "validation": "Run-02 single-actuator stages and all complete combined-actuation holdout trials",
+      "coordinate_frame": "RB003 minus RB002, rotated by baseline RB001 quaternion, then proper Y-up to Z-up rotation",
+      "fit_script_sha256": "371c080549776d08e1ab3fb8b538a65d34044faf1890d300c8c1e95f95ecd1a6"
+    },
+    "fit": {
+      "success": true,
+      "objective_mse_mm2_per_axis": 2.172998152696273,
+      "translation_first": true,
+      "orientation_fitted_after_pressure_features": true,
+      "modal_omega_bounds_rad_s": [
+        0.5,
+        30.0
+      ],
+      "pressure_power_bounds": [
+        0.35,
+        1.5
+      ]
+    },
+    "limitations": [
+      "Eight active regulators; do not substitute for historical sealed-A PRC plumbing.",
+      "Actuator calibration covers zero and 10 psi commands; intermediate setpoints are interpolations.",
+      "November training stages have no exhaust recovery interval; vent tau equals fill tau as an explicit unvalidated assumption.",
+      "Combined-actuator coupling and exhaust hysteresis are not identifiable from single-actuator training alone.",
+      "Native modes predict tip pose. Displayed backbone is interpolated, not a calibrated FEM strain/contact solution.",
+      "Modal mass normalisation and stiffness are effective response parameters, not identified material properties."
+    ]
+  },
+  "excluded": [
+    {
+      "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_125943.csv",
+      "reason": "baseline-only recording; no positive actuation",
+      "rows": 80,
+      "stale_or_invalid_pose_rows": 0,
+      "stale_or_invalid_pressure_rows": 0,
+      "duplicate_log_timestamps": 0,
+      "position_heading": "mm",
+      "position_scale_to_m": 1.0,
+      "mislabeled_metres": true,
+      "baseline_window_s": [
+        1.955076,
+        3.955076
+      ],
+      "base_to_tip_distance_m": 0.3135256609987662,
+      "sha256": "de5de2c4f7c595937aa8e78a2daa84bbe8f7ccd8a87aeb50247d81bdbe94e09c"
+    },
+    {
+      "path": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130010.csv",
+      "reason": "baseline-only recording; no positive actuation",
+      "rows": 31,
+      "stale_or_invalid_pose_rows": 0,
+      "stale_or_invalid_pressure_rows": 0,
+      "duplicate_log_timestamps": 0,
+      "position_heading": "mm",
+      "position_scale_to_m": 1.0,
+      "mislabeled_metres": true,
+      "baseline_window_s": [
+        -0.498788,
+        1.501212
+      ],
+      "base_to_tip_distance_m": 0.31339263110258586,
+      "sha256": "a36cceef41f461753ab0f39c4e2e6388346b3ab02f96861fae52d36bba9cb253"
+    },
+    {
+      "path": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134113.csv",
+      "reason": "baseline-only recording; no positive actuation",
+      "rows": 59,
+      "stale_or_invalid_pose_rows": 0,
+      "stale_or_invalid_pressure_rows": 0,
+      "duplicate_log_timestamps": 0,
+      "position_heading": "mm",
+      "position_scale_to_m": 1.0,
+      "mislabeled_metres": true,
+      "baseline_window_s": [
+        0.9020480000000002,
+        2.902048
+      ],
+      "base_to_tip_distance_m": 0.3294369553547746,
+      "sha256": "dbda84118cf0f319ca6c5ea5e0fd72a355b033eeb650dd5f209b61a0f6029c7e"
+    }
+  ],
+  "per_trial": [
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 1.7718427645918704,
+        "tip_rmse_xyz_mm": [
+          0.4222140360814641,
+          1.0945636836648778,
+          1.3278149090043903
+        ],
+        "tip_p95_error_mm": 2.549798083810531,
+        "tip_max_error_mm": 4.010656730321083,
+        "orientation_rmse_deg": 0.6147402295023154,
+        "pressure_rmse_psi": 0.16743699082708488
+      },
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 2.135849143558014,
+          "tip_rmse_xyz_mm": [
+            1.0433842279585255,
+            1.5771455866371915,
+            0.9928810177638203
+          ],
+          "tip_p95_error_mm": 2.135862045855454,
+          "tip_max_error_mm": 2.1358634794494042,
+          "orientation_rmse_deg": 0.6425179986097063,
+          "pressure_rmse_psi": 0.11830537756567601
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 2.130915716970238,
+          "tip_rmse_xyz_mm": [
+            0.7936008147929048,
+            1.7793767277549948,
+            0.8630283890549297
+          ],
+          "tip_p95_error_mm": 2.4472526519839257,
+          "tip_max_error_mm": 3.5469626373690506,
+          "orientation_rmse_deg": 0.7034353509333117,
+          "pressure_rmse_psi": 0.18530123217479794
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.7053517525277295,
+          "tip_rmse_xyz_mm": [
+            0.282484514614299,
+            1.4195455770813654,
+            0.9018411464561015
+          ],
+          "tip_p95_error_mm": 3.066659049527228,
+          "tip_max_error_mm": 4.010656730321083,
+          "orientation_rmse_deg": 0.6180496087706921,
+          "pressure_rmse_psi": 0.20684599577529236
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.4328168959790506,
+          "tip_rmse_xyz_mm": [
+            0.4095426666347414,
+            1.218438960459825,
+            0.6329656872551056
+          ],
+          "tip_p95_error_mm": 2.521754782466199,
+          "tip_max_error_mm": 2.854636223176367,
+          "orientation_rmse_deg": 0.5719800332527293,
+          "pressure_rmse_psi": 0.13464351304953345
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.6947224004211336,
+          "tip_rmse_xyz_mm": [
+            0.41638722316720106,
+            1.6318770182395803,
+            0.1888996882310148
+          ],
+          "tip_p95_error_mm": 2.420237659737392,
+          "tip_max_error_mm": 2.7158059980323017,
+          "orientation_rmse_deg": 0.6246157816672696,
+          "pressure_rmse_psi": 0.18595855010937407
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 1.7775314706595022,
+          "tip_rmse_xyz_mm": [
+            0.34955090180583337,
+            0.6982719454557759,
+            1.5968245321327794
+          ],
+          "tip_p95_error_mm": 2.8239747202290424,
+          "tip_max_error_mm": 3.4930135510387386,
+          "orientation_rmse_deg": 0.6040594273799669,
+          "pressure_rmse_psi": 0.15905805381577576
+        }
+      },
+      "quality": {
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044168,
+          10.044168
+        ],
+        "base_to_tip_distance_m": 0.31201731549946654,
+        "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.923020402966927,
+        "tip_rmse_xyz_mm": [
+          5.549705934017568,
+          4.330606603893499,
+          5.483329608915396
+        ],
+        "tip_p95_error_mm": 11.693214359668705,
+        "tip_max_error_mm": 12.797132929772584,
+        "orientation_rmse_deg": 3.3383648862297703,
+        "pressure_rmse_psi": 0.7065088780698358
+      },
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.923020402966927,
+          "tip_rmse_xyz_mm": [
+            5.549705934017568,
+            4.330606603893499,
+            5.483329608915396
+          ],
+          "tip_p95_error_mm": 11.693214359668705,
+          "tip_max_error_mm": 12.797132929772584,
+          "orientation_rmse_deg": 3.3383648862297703,
+          "pressure_rmse_psi": 0.7065088780698358
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.046986,
+          10.046986
+        ],
+        "base_to_tip_distance_m": 0.3299592050134154,
+        "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.67991492284332,
+        "tip_rmse_xyz_mm": [
+          3.671319224291085,
+          6.386425710658076,
+          4.590850124257423
+        ],
+        "tip_p95_error_mm": 15.908547226763284,
+        "tip_max_error_mm": 25.231348286466392,
+        "orientation_rmse_deg": 3.100160238376836,
+        "pressure_rmse_psi": 0.42674796830904177
+      },
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.67991492284332,
+          "tip_rmse_xyz_mm": [
+            3.671319224291085,
+            6.386425710658076,
+            4.590850124257423
+          ],
+          "tip_p95_error_mm": 15.908547226763284,
+          "tip_max_error_mm": 25.231348286466392,
+          "orientation_rmse_deg": 3.100160238376836,
+          "pressure_rmse_psi": 0.42674796830904177
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044715,
+          10.044715
+        ],
+        "base_to_tip_distance_m": 0.3352872071614956,
+        "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 5.948743825842673,
+        "tip_rmse_xyz_mm": [
+          3.922655788836574,
+          3.4923048766995684,
+          2.793587535050349
+        ],
+        "tip_p95_error_mm": 7.006677304861612,
+        "tip_max_error_mm": 9.64039851265997,
+        "orientation_rmse_deg": 2.2706337850226603,
+        "pressure_rmse_psi": 0.2860060740180171
+      },
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 5.948743825842673,
+          "tip_rmse_xyz_mm": [
+            3.922655788836574,
+            3.4923048766995684,
+            2.793587535050349
+          ],
+          "tip_p95_error_mm": 7.006677304861612,
+          "tip_max_error_mm": 9.64039851265997,
+          "orientation_rmse_deg": 2.2706337850226603,
+          "pressure_rmse_psi": 0.2860060740180171
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.047593,
+          10.047593
+        ],
+        "base_to_tip_distance_m": 0.3186021099228627,
+        "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 12.828031776276193,
+        "tip_rmse_xyz_mm": [
+          6.030118878604454,
+          7.36563030403566,
+          8.599043887975075
+        ],
+        "tip_p95_error_mm": 31.225476363771747,
+        "tip_max_error_mm": 32.75510873008677,
+        "orientation_rmse_deg": 5.4359431017260995,
+        "pressure_rmse_psi": 0.7745457537909292
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 25.03073620516979,
+          "tip_rmse_xyz_mm": [
+            11.867841950552224,
+            14.358342965937643,
+            16.71915278003104
+          ],
+          "tip_p95_error_mm": 32.646975214491796,
+          "tip_max_error_mm": 32.75510873008677,
+          "orientation_rmse_deg": 8.884079504630645,
+          "pressure_rmse_psi": 1.1043358932950482
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 3.7277669775739444,
+          "tip_rmse_xyz_mm": [
+            1.5125807021040167,
+            2.1705546484655933,
+            2.626221387609527
+          ],
+          "tip_p95_error_mm": 8.313727907705145,
+          "tip_max_error_mm": 19.17799544495571,
+          "orientation_rmse_deg": 3.6669289761075192,
+          "pressure_rmse_psi": 0.6307481947787726
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.018046,
+          10.018046
+        ],
+        "base_to_tip_distance_m": 0.3552749871305839,
+        "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+      "metrics": {
+        "samples": 780,
+        "tip_rmse_3d_mm": 12.576259006510286,
+        "tip_rmse_xyz_mm": [
+          5.935326466610526,
+          7.5517978869794495,
+          8.118161060720361
+        ],
+        "tip_p95_error_mm": 22.934346164739473,
+        "tip_max_error_mm": 24.15323297293788,
+        "orientation_rmse_deg": 7.1132140711621865,
+        "pressure_rmse_psi": 0.8215951799571896
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 18.411812728976468,
+          "tip_rmse_xyz_mm": [
+            10.19886864877167,
+            10.486732613120239,
+            11.18062455111174
+          ],
+          "tip_p95_error_mm": 24.047786093849098,
+          "tip_max_error_mm": 24.15323297293788,
+          "orientation_rmse_deg": 6.719383646323422,
+          "pressure_rmse_psi": 1.130484528299547
+        },
+        "hold_target": {
+          "samples": 584,
+          "tip_rmse_3d_mm": 9.872786423098752,
+          "tip_rmse_xyz_mm": [
+            3.4844570612360295,
+            6.26589787620456,
+            6.7874144229964735
+          ],
+          "tip_p95_error_mm": 10.872967490837928,
+          "tip_max_error_mm": 16.53886958950183,
+          "orientation_rmse_deg": 7.240590539937907,
+          "pressure_rmse_psi": 0.6874952880517237
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 17,
+        "stale_or_invalid_pressure_rows": 10,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016169,
+          10.016169
+        ],
+        "base_to_tip_distance_m": 0.3334755894960849,
+        "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 20.06425855659722,
+        "tip_rmse_xyz_mm": [
+          8.271154941255077,
+          11.944817565871546,
+          13.837767185560791
+        ],
+        "tip_p95_error_mm": 23.44721015447899,
+        "tip_max_error_mm": 27.59603306035145,
+        "orientation_rmse_deg": 10.407457835459658,
+        "pressure_rmse_psi": 0.772669482077768
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 13.178183196779319,
+          "tip_rmse_xyz_mm": [
+            6.66993649866393,
+            8.298930540653918,
+            7.765578623197969
+          ],
+          "tip_p95_error_mm": 26.1938403824217,
+          "tip_max_error_mm": 27.59603306035145,
+          "orientation_rmse_deg": 5.882647754920146,
+          "pressure_rmse_psi": 1.1172364970310056
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 21.845532800364253,
+          "tip_rmse_xyz_mm": [
+            8.730072041713187,
+            12.913119173118245,
+            15.305701509539965
+          ],
+          "tip_p95_error_mm": 23.4352930394011,
+          "tip_max_error_mm": 23.462015184505972,
+          "orientation_rmse_deg": 11.504503248977523,
+          "pressure_rmse_psi": 0.6201991520944024
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.02013,
+          10.02013
+        ],
+        "base_to_tip_distance_m": 0.33514823959538786,
+        "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 7.7903863282010475,
+        "tip_rmse_xyz_mm": [
+          1.2203517201662408,
+          5.887476185973737,
+          4.95363351301862
+        ],
+        "tip_p95_error_mm": 11.055310182762877,
+        "tip_max_error_mm": 20.813159747180688,
+        "orientation_rmse_deg": 4.886292030428461,
+        "pressure_rmse_psi": 0.8299074665569792
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 9.099183440712716,
+          "tip_rmse_xyz_mm": [
+            1.6943410154610419,
+            6.951043801510821,
+            5.6220403663211975
+          ],
+          "tip_p95_error_mm": 16.88509307933897,
+          "tip_max_error_mm": 20.572415652454808,
+          "orientation_rmse_deg": 4.357382869846438,
+          "pressure_rmse_psi": 1.1905411443654788
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 7.313081486332864,
+          "tip_rmse_xyz_mm": [
+            1.0191704501969998,
+            5.49629728613806,
+            4.715206099586859
+          ],
+          "tip_p95_error_mm": 7.210209019844429,
+          "tip_max_error_mm": 20.813159747180688,
+          "orientation_rmse_deg": 5.046809562508169,
+          "pressure_rmse_psi": 0.6716542679002651
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016545,
+          10.016545
+        ],
+        "base_to_tip_distance_m": 0.3366251688653792,
+        "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 7.006384815162456,
+        "tip_rmse_xyz_mm": [
+          1.23545872951514,
+          5.981876541522978,
+          3.4322329390326836
+        ],
+        "tip_p95_error_mm": 10.781773042849505,
+        "tip_max_error_mm": 21.230025688164304,
+        "orientation_rmse_deg": 5.259202340782555,
+        "pressure_rmse_psi": 0.8207110734004739
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.350409825383565,
+          "tip_rmse_xyz_mm": [
+            1.6339284535621017,
+            6.994767478952133,
+            4.258268424594213
+          ],
+          "tip_p95_error_mm": 17.296568612667794,
+          "tip_max_error_mm": 21.127504314931393,
+          "orientation_rmse_deg": 4.056676613361816,
+          "pressure_rmse_psi": 1.2206454328845964
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 6.508323454165923,
+          "tip_rmse_xyz_mm": [
+            1.0740022599992618,
+            5.612157248328762,
+            3.115844083004416
+          ],
+          "tip_p95_error_mm": 6.273530371760659,
+          "tip_max_error_mm": 21.230025688164304,
+          "orientation_rmse_deg": 5.595769029918399,
+          "pressure_rmse_psi": 0.6382138648777032
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016783,
+          10.016783
+        ],
+        "base_to_tip_distance_m": 0.33645584014588353,
+        "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 6.885027021268069,
+        "tip_rmse_xyz_mm": [
+          1.481182266256281,
+          5.717264128799787,
+          3.5387267567952434
+        ],
+        "tip_p95_error_mm": 10.946696687877713,
+        "tip_max_error_mm": 21.20865488953578,
+        "orientation_rmse_deg": 5.200416798265106,
+        "pressure_rmse_psi": 0.8090677097894872
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.320777279274829,
+          "tip_rmse_xyz_mm": [
+            1.1122243178670779,
+            7.018506913782627,
+            4.328839601928767
+          ],
+          "tip_p95_error_mm": 17.064919196068157,
+          "tip_max_error_mm": 20.752559572454324,
+          "orientation_rmse_deg": 4.069507629274338,
+          "pressure_rmse_psi": 1.209178686997416
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 6.346949076119627,
+          "tip_rmse_xyz_mm": [
+            1.5830206635001285,
+            5.223264205437979,
+            3.2396480046415177
+          ],
+          "tip_p95_error_mm": 6.484586401420976,
+          "tip_max_error_mm": 21.20865488953578,
+          "orientation_rmse_deg": 5.519350319316339,
+          "pressure_rmse_psi": 0.6254908335723844
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.023617,
+          10.023617
+        ],
+        "base_to_tip_distance_m": 0.3364826191115037,
+        "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 11.392515285737682,
+        "tip_rmse_xyz_mm": [
+          3.328634709630744,
+          3.35539465668087,
+          10.365853664967775
+        ],
+        "tip_p95_error_mm": 12.891433761005471,
+        "tip_max_error_mm": 13.56607841184263,
+        "orientation_rmse_deg": 2.8439757687905693,
+        "pressure_rmse_psi": 0.7552230287775794
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.2290995470792,
+          "tip_rmse_xyz_mm": [
+            2.4519093086815578,
+            4.63879265116919,
+            9.927860802795013
+          ],
+          "tip_p95_error_mm": 13.505259530800004,
+          "tip_max_error_mm": 13.56607841184263,
+          "orientation_rmse_deg": 3.9249918813949,
+          "pressure_rmse_psi": 1.0586251482766702
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 11.445304408425503,
+          "tip_rmse_xyz_mm": [
+            3.5682747460094997,
+            2.8129593013593874,
+            10.504745037715615
+          ],
+          "tip_p95_error_mm": 12.816148727485285,
+          "tip_max_error_mm": 12.911296109607393,
+          "orientation_rmse_deg": 2.38785192823161,
+          "pressure_rmse_psi": 0.625210355272995
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.017671,
+          10.017671
+        ],
+        "base_to_tip_distance_m": 0.34435413275655313,
+        "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.18683146707916,
+        "tip_rmse_xyz_mm": [
+          2.1980841567182723,
+          4.5704215939409645,
+          7.6601269505236065
+        ],
+        "tip_p95_error_mm": 10.432870171212693,
+        "tip_max_error_mm": 11.369065500516129,
+        "orientation_rmse_deg": 1.658459414357747,
+        "pressure_rmse_psi": 0.7596515054685874
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.474193174053418,
+          "tip_rmse_xyz_mm": [
+            3.22516821534888,
+            3.005098132341249,
+            7.237376952244232
+          ],
+          "tip_p95_error_mm": 11.253113581927362,
+          "tip_max_error_mm": 11.369065500516129,
+          "orientation_rmse_deg": 2.624017833997004,
+          "pressure_rmse_psi": 1.0897591874395827
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 9.407573162366214,
+          "tip_rmse_xyz_mm": [
+            1.7363823786719828,
+            4.975536840673131,
+            7.793038058896856
+          ],
+          "tip_p95_error_mm": 10.298587251910792,
+          "tip_max_error_mm": 10.361455267715073,
+          "orientation_rmse_deg": 1.184049988907912,
+          "pressure_rmse_psi": 0.6147932293179225
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.019581,
+          10.019581
+        ],
+        "base_to_tip_distance_m": 0.3446820985985904,
+        "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.914224793968705,
+        "tip_rmse_xyz_mm": [
+          2.2321729624308477,
+          4.699910416608364,
+          8.439200152087441
+        ],
+        "tip_p95_error_mm": 11.342611022834344,
+        "tip_max_error_mm": 12.430504997048194,
+        "orientation_rmse_deg": 1.6661081172132415,
+        "pressure_rmse_psi": 0.7556767859552976
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 9.262107040783512,
+          "tip_rmse_xyz_mm": [
+            3.5864011065188057,
+            2.9415927200155916,
+            8.016943694927852
+          ],
+          "tip_p95_error_mm": 12.284666400601772,
+          "tip_max_error_mm": 12.430504997048194,
+          "orientation_rmse_deg": 2.6885078525234243,
+          "pressure_rmse_psi": 1.0872411042091894
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 10.117810871264412,
+          "tip_rmse_xyz_mm": [
+            1.5533355399928424,
+            5.144998571440449,
+            8.57241128427394
+          ],
+          "tip_p95_error_mm": 11.187656989114403,
+          "tip_max_error_mm": 11.24712524055944,
+          "orientation_rmse_deg": 1.150636560490403,
+          "pressure_rmse_psi": 0.609730458968849
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.021031,
+          10.021031
+        ],
+        "base_to_tip_distance_m": 0.3444804949769206,
+        "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 2.7492491295157078,
+        "tip_rmse_xyz_mm": [
+          0.8580143711255528,
+          1.2187823242897171,
+          2.3101410695201836
+        ],
+        "tip_p95_error_mm": 4.308051720538169,
+        "tip_max_error_mm": 5.287059084391776,
+        "orientation_rmse_deg": 0.7337850776090467,
+        "pressure_rmse_psi": 0.10573211752937034
+      },
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 1.798515505950973,
+          "tip_rmse_xyz_mm": [
+            0.4137056411794669,
+            0.6957163567883204,
+            1.6060773388911123
+          ],
+          "tip_p95_error_mm": 1.7999057198720663,
+          "tip_max_error_mm": 1.8000602618600385,
+          "orientation_rmse_deg": 0.17920551750334668,
+          "pressure_rmse_psi": 0.02089828043165268
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 1.9226189437720236,
+          "tip_rmse_xyz_mm": [
+            0.41499048193445454,
+            1.1826048574364247,
+            1.457975395547756
+          ],
+          "tip_p95_error_mm": 2.283943825158329,
+          "tip_max_error_mm": 2.751687990278088,
+          "orientation_rmse_deg": 0.47822236684297215,
+          "pressure_rmse_psi": 0.15404188912940978
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.955955126855651,
+          "tip_rmse_xyz_mm": [
+            0.46041518952718086,
+            1.1757783848037127,
+            1.4937615276053695
+          ],
+          "tip_p95_error_mm": 2.9085703283999056,
+          "tip_max_error_mm": 3.2508562235481495,
+          "orientation_rmse_deg": 0.5970416120638078,
+          "pressure_rmse_psi": 0.1402303649069469
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.7232345864909737,
+          "tip_rmse_xyz_mm": [
+            0.4434467550988132,
+            1.240244556980627,
+            1.1111641887457402
+          ],
+          "tip_p95_error_mm": 1.9642379791501845,
+          "tip_max_error_mm": 2.252822166903224,
+          "orientation_rmse_deg": 0.6426375474815899,
+          "pressure_rmse_psi": 0.12932655944997015
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.4673259895020079,
+          "tip_rmse_xyz_mm": [
+            0.4428416318377056,
+            1.370951529881713,
+            0.2782602222639004
+          ],
+          "tip_p95_error_mm": 1.820024407646614,
+          "tip_max_error_mm": 2.146717540126213,
+          "orientation_rmse_deg": 0.5360087725011409,
+          "pressure_rmse_psi": 0.1614229476738493
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.209495436359854,
+          "tip_rmse_xyz_mm": [
+            1.036317751495463,
+            1.2039451011091336,
+            2.7888030886861555
+          ],
+          "tip_p95_error_mm": 4.497989516149324,
+          "tip_max_error_mm": 5.287059084391776,
+          "orientation_rmse_deg": 0.8218715696519302,
+          "pressure_rmse_psi": 0.06925919149221842
+        }
+      },
+      "quality": {
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044168,
+          10.044168
+        ],
+        "base_to_tip_distance_m": 0.31201731549946654,
+        "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 4.753800554189769,
+        "tip_rmse_xyz_mm": [
+          2.8985210026317136,
+          3.151473525736414,
+          2.0652869831818275
+        ],
+        "tip_p95_error_mm": 9.685750555594531,
+        "tip_max_error_mm": 12.340526792593659,
+        "orientation_rmse_deg": 1.9089021881691337,
+        "pressure_rmse_psi": 0.062483400533757005
+      },
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 4.753800554189769,
+          "tip_rmse_xyz_mm": [
+            2.8985210026317136,
+            3.151473525736414,
+            2.0652869831818275
+          ],
+          "tip_p95_error_mm": 9.685750555594531,
+          "tip_max_error_mm": 12.340526792593659,
+          "orientation_rmse_deg": 1.9089021881691337,
+          "pressure_rmse_psi": 0.062483400533757005
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.046986,
+          10.046986
+        ],
+        "base_to_tip_distance_m": 0.3299592050134154,
+        "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 5.316949403719731,
+        "tip_rmse_xyz_mm": [
+          0.8793340397794128,
+          4.745660018901226,
+          2.2305679978882607
+        ],
+        "tip_p95_error_mm": 12.978971010677093,
+        "tip_max_error_mm": 16.806986579916394,
+        "orientation_rmse_deg": 2.1537948366594537,
+        "pressure_rmse_psi": 0.0445240632628001
+      },
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 5.316949403719731,
+          "tip_rmse_xyz_mm": [
+            0.8793340397794128,
+            4.745660018901226,
+            2.2305679978882607
+          ],
+          "tip_p95_error_mm": 12.978971010677093,
+          "tip_max_error_mm": 16.806986579916394,
+          "orientation_rmse_deg": 2.1537948366594537,
+          "pressure_rmse_psi": 0.0445240632628001
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044715,
+          10.044715
+        ],
+        "base_to_tip_distance_m": 0.3352872071614956,
+        "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.0896273187683074,
+        "tip_rmse_xyz_mm": [
+          1.7680508696807815,
+          1.0433935037606554,
+          0.38970302779670857
+        ],
+        "tip_p95_error_mm": 3.2079082470129485,
+        "tip_max_error_mm": 3.4647380094416644,
+        "orientation_rmse_deg": 0.8177023315080353,
+        "pressure_rmse_psi": 0.03078002298079864
+      },
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.0896273187683074,
+          "tip_rmse_xyz_mm": [
+            1.7680508696807815,
+            1.0433935037606554,
+            0.38970302779670857
+          ],
+          "tip_p95_error_mm": 3.2079082470129485,
+          "tip_max_error_mm": 3.4647380094416644,
+          "orientation_rmse_deg": 0.8177023315080353,
+          "pressure_rmse_psi": 0.03078002298079864
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.047593,
+          10.047593
+        ],
+        "base_to_tip_distance_m": 0.3186021099228627,
+        "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 15.54852779898979,
+        "tip_rmse_xyz_mm": [
+          6.433435019198728,
+          9.071184896665542,
+          10.866518998290697
+        ],
+        "tip_p95_error_mm": 34.758209018225635,
+        "tip_max_error_mm": 36.56658714401141,
+        "orientation_rmse_deg": 5.997536787136856,
+        "pressure_rmse_psi": 0.04409672153417684
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 29.784660441422087,
+          "tip_rmse_xyz_mm": [
+            12.33218644716831,
+            17.600506292884962,
+            20.621962886136927
+          ],
+          "tip_p95_error_mm": 36.29425070674522,
+          "tip_max_error_mm": 36.56658714401141,
+          "orientation_rmse_deg": 10.077096881619998,
+          "pressure_rmse_psi": 0.06434357718331254
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 5.593466549296774,
+          "tip_rmse_xyz_mm": [
+            2.2998475082523093,
+            2.8453786834504737,
+            4.231003382727698
+          ],
+          "tip_p95_error_mm": 14.319107864144486,
+          "tip_max_error_mm": 22.527777502291357,
+          "orientation_rmse_deg": 3.818917331796357,
+          "pressure_rmse_psi": 0.035049865030917365
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.018046,
+          10.018046
+        ],
+        "base_to_tip_distance_m": 0.3552749871305839,
+        "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+      "metrics": {
+        "samples": 780,
+        "tip_rmse_3d_mm": 13.137126118658319,
+        "tip_rmse_xyz_mm": [
+          6.433092840975666,
+          7.819810536251176,
+          8.369585553302946
+        ],
+        "tip_p95_error_mm": 27.84218128529988,
+        "tip_max_error_mm": 29.405150016832838,
+        "orientation_rmse_deg": 6.566063035668084,
+        "pressure_rmse_psi": 0.04208923582622875
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 23.17308743498765,
+          "tip_rmse_xyz_mm": [
+            11.856997140622981,
+            12.944833077762633,
+            15.127289799091686
+          ],
+          "tip_p95_error_mm": 28.94907805109351,
+          "tip_max_error_mm": 29.405150016832838,
+          "orientation_rmse_deg": 7.344470904008338,
+          "pressure_rmse_psi": 0.06123858020363587
+        },
+        "hold_target": {
+          "samples": 584,
+          "tip_rmse_3d_mm": 7.091036709572503,
+          "tip_rmse_xyz_mm": [
+            2.8443438275669712,
+            5.043151950718283,
+            4.093791422270176
+          ],
+          "tip_p95_error_mm": 9.09888458880639,
+          "tip_max_error_mm": 17.314644385857537,
+          "orientation_rmse_deg": 6.283240072791219,
+          "pressure_rmse_psi": 0.033278115527037015
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 17,
+        "stale_or_invalid_pressure_rows": 10,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016169,
+          10.016169
+        ],
+        "base_to_tip_distance_m": 0.3334755894960849,
+        "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 18.010925305710813,
+        "tip_rmse_xyz_mm": [
+          7.988278532770438,
+          11.161780924625747,
+          11.661710125081742
+        ],
+        "tip_p95_error_mm": 21.282338886803064,
+        "tip_max_error_mm": 21.464361957976053,
+        "orientation_rmse_deg": 9.731239370457546,
+        "pressure_rmse_psi": 0.042928727826895045
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 12.818570330743977,
+          "tip_rmse_xyz_mm": [
+            6.944528958231546,
+            7.585450727143258,
+            7.651810252390936
+          ],
+          "tip_p95_error_mm": 17.100227867269666,
+          "tip_max_error_mm": 20.65981968860183,
+          "orientation_rmse_deg": 4.3411949282957325,
+          "pressure_rmse_psi": 0.062191626183489834
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 19.40614505141374,
+          "tip_rmse_xyz_mm": [
+            8.300336459652867,
+            12.101681678727001,
+            12.6985109741194
+          ],
+          "tip_p95_error_mm": 21.31544949854212,
+          "tip_max_error_mm": 21.464361957976053,
+          "orientation_rmse_deg": 10.928577225285673,
+          "pressure_rmse_psi": 0.0343875202580941
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.02013,
+          10.02013
+        ],
+        "base_to_tip_distance_m": 0.33514823959538786,
+        "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 10.393776203692166,
+        "tip_rmse_xyz_mm": [
+          3.727977542169828,
+          4.310665322299516,
+          8.69200389419145
+        ],
+        "tip_p95_error_mm": 15.889340920284505,
+        "tip_max_error_mm": 16.981774300259296,
+        "orientation_rmse_deg": 4.191472251911028,
+        "pressure_rmse_psi": 0.09799411431190219
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 12.899735124426112,
+          "tip_rmse_xyz_mm": [
+            1.9259891886910132,
+            6.3921406162431476,
+            11.037856235137907
+          ],
+          "tip_p95_error_mm": 16.79813308834958,
+          "tip_max_error_mm": 16.981774300259296,
+          "orientation_rmse_deg": 4.182676701768072,
+          "pressure_rmse_psi": 0.1439335339892433
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 9.43365965935411,
+          "tip_rmse_xyz_mm": [
+            4.149757056558401,
+            3.3640134360626615,
+            7.775401246370422
+          ],
+          "tip_p95_error_mm": 10.79974766342152,
+          "tip_max_error_mm": 16.141394498601915,
+          "orientation_rmse_deg": 4.194336695843917,
+          "pressure_rmse_psi": 0.07731952439011429
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016545,
+          10.016545
+        ],
+        "base_to_tip_distance_m": 0.3366251688653792,
+        "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.053489031891031,
+        "tip_rmse_xyz_mm": [
+          3.832395764052232,
+          4.3144776434751115,
+          6.975936426186746
+        ],
+        "tip_p95_error_mm": 14.81909186987711,
+        "tip_max_error_mm": 15.602003827423403,
+        "orientation_rmse_deg": 4.807680157668655,
+        "pressure_rmse_psi": 0.0982460880755338
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.562111329893032,
+          "tip_rmse_xyz_mm": [
+            2.1238054426409185,
+            6.172910048233608,
+            9.54290576203423
+          ],
+          "tip_p95_error_mm": 15.288051106825824,
+          "tip_max_error_mm": 15.602003827423403,
+          "orientation_rmse_deg": 3.8933102710861056,
+          "pressure_rmse_psi": 0.1450608901663965
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 8.068434409097234,
+          "tip_rmse_xyz_mm": [
+            4.2433615274381635,
+            3.5012204427832,
+            5.902115906384664
+          ],
+          "tip_p95_error_mm": 9.65884728332282,
+          "tip_max_error_mm": 15.083779980596988,
+          "orientation_rmse_deg": 5.070345077036348,
+          "pressure_rmse_psi": 0.07705602746412776
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016783,
+          10.016783
+        ],
+        "base_to_tip_distance_m": 0.33645584014588353,
+        "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.339156718719536,
+        "tip_rmse_xyz_mm": [
+          4.3663065446852025,
+          4.267858103694974,
+          7.066866532018882
+        ],
+        "tip_p95_error_mm": 15.06256148183146,
+        "tip_max_error_mm": 15.87075724193867,
+        "orientation_rmse_deg": 4.804694240502723,
+        "pressure_rmse_psi": 0.1004162424626299
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.93588639041385,
+          "tip_rmse_xyz_mm": [
+            2.6682603067947954,
+            6.517640963708378,
+            9.636707276255745
+          ],
+          "tip_p95_error_mm": 15.753841002536397,
+          "tip_max_error_mm": 15.87075724193867,
+          "orientation_rmse_deg": 3.9970529925498126,
+          "pressure_rmse_psi": 0.1505849883346102
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 8.318834130876564,
+          "tip_rmse_xyz_mm": [
+            4.791678208874339,
+            3.209552149393467,
+            5.995131044435926
+          ],
+          "tip_p95_error_mm": 9.820597943872706,
+          "tip_max_error_mm": 15.410928193385537,
+          "orientation_rmse_deg": 5.040176907895481,
+          "pressure_rmse_psi": 0.07730940007700372
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.023617,
+          10.023617
+        ],
+        "base_to_tip_distance_m": 0.3364826191115037,
+        "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 16.343934385422596,
+        "tip_rmse_xyz_mm": [
+          3.3308859283996086,
+          6.223773959425931,
+          14.740896439123377
+        ],
+        "tip_p95_error_mm": 19.459438225342208,
+        "tip_max_error_mm": 21.027323839695782,
+        "orientation_rmse_deg": 1.7398683481245132,
+        "pressure_rmse_psi": 0.07563995005022811
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 16.010501586472074,
+          "tip_rmse_xyz_mm": [
+            1.5909422782502258,
+            2.1357969605274554,
+            15.787445488776912
+          ],
+          "tip_p95_error_mm": 20.76540842292998,
+          "tip_max_error_mm": 21.027323839695782,
+          "orientation_rmse_deg": 1.9252759202222962,
+          "pressure_rmse_psi": 0.11320952499566854
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 16.45121324802515,
+          "tip_rmse_xyz_mm": [
+            3.726610110871996,
+            7.062592102953728,
+            14.383135513539472
+          ],
+          "tip_p95_error_mm": 17.953748075357332,
+          "tip_max_error_mm": 18.043397428630644,
+          "orientation_rmse_deg": 1.6749705563341521,
+          "pressure_rmse_psi": 0.058374311484286984
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.017671,
+          10.017671
+        ],
+        "base_to_tip_distance_m": 0.34435413275655313,
+        "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 14.785252656555384,
+        "tip_rmse_xyz_mm": [
+          1.942032384943058,
+          8.372765620991132,
+          12.030336744661785
+        ],
+        "tip_p95_error_mm": 17.434939874534496,
+        "tip_max_error_mm": 18.77135486179701,
+        "orientation_rmse_deg": 2.2700719007961383,
+        "pressure_rmse_psi": 0.07502383533839971
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 13.839203571480585,
+          "tip_rmse_xyz_mm": [
+            2.612762812475455,
+            3.0775127198996746,
+            13.237293584320097
+          ],
+          "tip_p95_error_mm": 18.5790864899852,
+          "tip_max_error_mm": 18.77135486179701,
+          "orientation_rmse_deg": 1.4950013873240209,
+          "pressure_rmse_psi": 0.11029934402963305
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 15.080953427712187,
+          "tip_rmse_xyz_mm": [
+            1.6658843509863992,
+            9.480334416753706,
+            11.609618639924303
+          ],
+          "tip_p95_error_mm": 16.290357394640058,
+          "tip_max_error_mm": 16.362139298917256,
+          "orientation_rmse_deg": 2.470813239074963,
+          "pressure_rmse_psi": 0.059131958385426744
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.019581,
+          10.019581
+        ],
+        "base_to_tip_distance_m": 0.3446820985985904,
+        "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+      }
+    },
+    {
+      "engine": "mujoco",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 15.523969479967683,
+        "tip_rmse_xyz_mm": [
+          1.9335221312532218,
+          8.558786806766122,
+          12.806337844178882
+        ],
+        "tip_p95_error_mm": 18.314386459133978,
+        "tip_max_error_mm": 19.689116626905292,
+        "orientation_rmse_deg": 2.4317651117821466,
+        "pressure_rmse_psi": 0.07605276044557964
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 14.614380279816135,
+          "tip_rmse_xyz_mm": [
+            2.8696926500465176,
+            3.1880486751638517,
+            13.970730857837529
+          ],
+          "tip_p95_error_mm": 19.47454137340958,
+          "tip_max_error_mm": 19.689116626905292,
+          "orientation_rmse_deg": 1.697459185176821,
+          "pressure_rmse_psi": 0.11360516437963764
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 15.809295065851135,
+          "tip_rmse_xyz_mm": [
+            1.5073332142112883,
+            9.68646847093646,
+            12.402986963712989
+          ],
+          "tip_p95_error_mm": 17.026580103411472,
+          "tip_max_error_mm": 17.102348442728555,
+          "orientation_rmse_deg": 2.6272274397423305,
+          "pressure_rmse_psi": 0.0588331305685482
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.021031,
+          10.021031
+        ],
+        "base_to_tip_distance_m": 0.3444804949769206,
+        "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 1.7717892393658272,
+        "tip_rmse_xyz_mm": [
+          0.4224853768992494,
+          1.0949364614933086,
+          1.3273497505674037
+        ],
+        "tip_p95_error_mm": 2.54959805163174,
+        "tip_max_error_mm": 4.010852795093121,
+        "orientation_rmse_deg": 0.6151211797305419,
+        "pressure_rmse_psi": 0.16743699082708488
+      },
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 2.1358635327443416,
+          "tip_rmse_xyz_mm": [
+            1.0433880575502363,
+            1.5771597827801105,
+            0.9928853969364634
+          ],
+          "tip_p95_error_mm": 2.1358771538583885,
+          "tip_max_error_mm": 2.135878667321463,
+          "orientation_rmse_deg": 0.6425230136459605,
+          "pressure_rmse_psi": 0.11830537756567601
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 2.129720005342463,
+          "tip_rmse_xyz_mm": [
+            0.791558280274886,
+            1.7797253575297678,
+            0.8612319326695375
+          ],
+          "tip_p95_error_mm": 2.4456587675847774,
+          "tip_max_error_mm": 3.561626489544772,
+          "orientation_rmse_deg": 0.7051722148116806,
+          "pressure_rmse_psi": 0.18530123217479794
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.7068241348584214,
+          "tip_rmse_xyz_mm": [
+            0.28081962582488385,
+            1.4224640723021882,
+            0.9005470160387229
+          ],
+          "tip_p95_error_mm": 3.0666485285930243,
+          "tip_max_error_mm": 4.010852795093121,
+          "orientation_rmse_deg": 0.6204688678056457,
+          "pressure_rmse_psi": 0.20684599577529236
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.4331349439981875,
+          "tip_rmse_xyz_mm": [
+            0.4122993950586484,
+            1.2182719460932374,
+            0.6322170844774417
+          ],
+          "tip_p95_error_mm": 2.521405934353798,
+          "tip_max_error_mm": 2.8536057163826962,
+          "orientation_rmse_deg": 0.5723793262602656,
+          "pressure_rmse_psi": 0.13464351304953345
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.6916799206416984,
+          "tip_rmse_xyz_mm": [
+            0.4178541393009861,
+            1.628350158625657,
+            0.18882434449809243
+          ],
+          "tip_p95_error_mm": 2.4199685320597406,
+          "tip_max_error_mm": 2.702953305733844,
+          "orientation_rmse_deg": 0.6230469096138438,
+          "pressure_rmse_psi": 0.18595855010937407
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 1.7778643388708,
+          "tip_rmse_xyz_mm": [
+            0.35023547425243223,
+            0.6995051436464405,
+            1.5965053316590754
+          ],
+          "tip_p95_error_mm": 2.823985443869116,
+          "tip_max_error_mm": 3.5081396251391586,
+          "orientation_rmse_deg": 0.6041915579486622,
+          "pressure_rmse_psi": 0.15905805381577576
+        }
+      },
+      "quality": {
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044168,
+          10.044168
+        ],
+        "base_to_tip_distance_m": 0.31201731549946654,
+        "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.932070198535873,
+        "tip_rmse_xyz_mm": [
+          5.560501524528733,
+          4.330465473552509,
+          5.4872369740750155
+        ],
+        "tip_p95_error_mm": 11.757969289566795,
+        "tip_max_error_mm": 12.818147700642088,
+        "orientation_rmse_deg": 3.342078406946591,
+        "pressure_rmse_psi": 0.7065088780698358
+      },
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.932070198535873,
+          "tip_rmse_xyz_mm": [
+            5.560501524528733,
+            4.330465473552509,
+            5.4872369740750155
+          ],
+          "tip_p95_error_mm": 11.757969289566795,
+          "tip_max_error_mm": 12.818147700642088,
+          "orientation_rmse_deg": 3.342078406946591,
+          "pressure_rmse_psi": 0.7065088780698358
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.046986,
+          10.046986
+        ],
+        "base_to_tip_distance_m": 0.3299592050134154,
+        "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 8.699957119531247,
+        "tip_rmse_xyz_mm": [
+          3.671149263908627,
+          6.407498900668166,
+          4.599551587026917
+        ],
+        "tip_p95_error_mm": 16.02890892041813,
+        "tip_max_error_mm": 25.223506640371397,
+        "orientation_rmse_deg": 3.109453422265404,
+        "pressure_rmse_psi": 0.42674796830904177
+      },
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 8.699957119531247,
+          "tip_rmse_xyz_mm": [
+            3.671149263908627,
+            6.407498900668166,
+            4.599551587026917
+          ],
+          "tip_p95_error_mm": 16.02890892041813,
+          "tip_max_error_mm": 25.223506640371397,
+          "orientation_rmse_deg": 3.109453422265404,
+          "pressure_rmse_psi": 0.42674796830904177
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044715,
+          10.044715
+        ],
+        "base_to_tip_distance_m": 0.3352872071614956,
+        "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 5.947106275052991,
+        "tip_rmse_xyz_mm": [
+          3.9196982857988547,
+          3.4913021647110964,
+          2.795504889955264
+        ],
+        "tip_p95_error_mm": 7.004604929268687,
+        "tip_max_error_mm": 9.644847847392374,
+        "orientation_rmse_deg": 2.2694951117125823,
+        "pressure_rmse_psi": 0.2860060740180171
+      },
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 5.947106275052991,
+          "tip_rmse_xyz_mm": [
+            3.9196982857988547,
+            3.4913021647110964,
+            2.795504889955264
+          ],
+          "tip_p95_error_mm": 7.004604929268687,
+          "tip_max_error_mm": 9.644847847392374,
+          "orientation_rmse_deg": 2.2694951117125823,
+          "pressure_rmse_psi": 0.2860060740180171
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.047593,
+          10.047593
+        ],
+        "base_to_tip_distance_m": 0.3186021099228627,
+        "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 12.82271574674847,
+        "tip_rmse_xyz_mm": [
+          6.0256678233077,
+          7.362943841539066,
+          8.596535604033019
+        ],
+        "tip_p95_error_mm": 31.179788039055527,
+        "tip_max_error_mm": 32.72874764636848,
+        "orientation_rmse_deg": 5.434276827315749,
+        "pressure_rmse_psi": 0.7745457537909292
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 25.005083003994812,
+          "tip_rmse_xyz_mm": [
+            11.855203580933841,
+            14.341254067464199,
+            16.704393310256
+          ],
+          "tip_p95_error_mm": 32.62025387103494,
+          "tip_max_error_mm": 32.72874764636848,
+          "orientation_rmse_deg": 8.876605665372857,
+          "pressure_rmse_psi": 1.1043358932950482
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 3.7595240514109967,
+          "tip_rmse_xyz_mm": [
+            1.5213539234674347,
+            2.1951722146686556,
+            2.6458878057534307
+          ],
+          "tip_p95_error_mm": 8.424840396893817,
+          "tip_max_error_mm": 19.308602790923036,
+          "orientation_rmse_deg": 3.6695555728994984,
+          "pressure_rmse_psi": 0.6307481947787726
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.018046,
+          10.018046
+        ],
+        "base_to_tip_distance_m": 0.3552749871305839,
+        "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+      "metrics": {
+        "samples": 780,
+        "tip_rmse_3d_mm": 12.573356961058296,
+        "tip_rmse_xyz_mm": [
+          5.932927875767684,
+          7.551265048769902,
+          8.115914505116349
+        ],
+        "tip_p95_error_mm": 22.913491617132507,
+        "tip_max_error_mm": 24.130351516499587,
+        "orientation_rmse_deg": 7.112551846764247,
+        "pressure_rmse_psi": 0.8215951799571896
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 18.393494032081836,
+          "tip_rmse_xyz_mm": [
+            10.18772261197211,
+            10.4765699017562,
+            11.1701572855246
+          ],
+          "tip_p95_error_mm": 24.025127767903484,
+          "tip_max_error_mm": 24.130351516499587,
+          "orientation_rmse_deg": 6.716776337622715,
+          "pressure_rmse_psi": 1.130484528299547
+        },
+        "hold_target": {
+          "samples": 584,
+          "tip_rmse_3d_mm": 9.879307284997257,
+          "tip_rmse_xyz_mm": [
+            3.4899401033159787,
+            6.270743887486777,
+            6.789609827097129
+          ],
+          "tip_p95_error_mm": 10.87374028408482,
+          "tip_max_error_mm": 16.669770695585022,
+          "orientation_rmse_deg": 7.24053357017653,
+          "pressure_rmse_psi": 0.6874952880517237
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 17,
+        "stale_or_invalid_pressure_rows": 10,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016169,
+          10.016169
+        ],
+        "base_to_tip_distance_m": 0.3334755894960849,
+        "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 20.065627298443257,
+        "tip_rmse_xyz_mm": [
+          8.27185487738488,
+          11.9466234961175,
+          13.83777448904009
+        ],
+        "tip_p95_error_mm": 23.446927572648914,
+        "tip_max_error_mm": 27.597676484892364,
+        "orientation_rmse_deg": 10.407604177867817,
+        "pressure_rmse_psi": 0.772669482077768
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 13.185042871457176,
+          "tip_rmse_xyz_mm": [
+            6.6680347240814815,
+            8.304741561536051,
+            7.772640223032523
+          ],
+          "tip_p95_error_mm": 26.20859737038404,
+          "tip_max_error_mm": 27.597676484892364,
+          "orientation_rmse_deg": 5.889503148464776,
+          "pressure_rmse_psi": 1.1172364970310056
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 21.84585010393954,
+          "tip_rmse_xyz_mm": [
+            8.731425168818998,
+            12.914116241414106,
+            15.304541253770195
+          ],
+          "tip_p95_error_mm": 23.43473781216035,
+          "tip_max_error_mm": 23.461498873827427,
+          "orientation_rmse_deg": 11.503534914033832,
+          "pressure_rmse_psi": 0.6201991520944024
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.02013,
+          10.02013
+        ],
+        "base_to_tip_distance_m": 0.33514823959538786,
+        "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 7.794367280242299,
+        "tip_rmse_xyz_mm": [
+          1.220726207281322,
+          5.891184454061513,
+          4.955394490289568
+        ],
+        "tip_p95_error_mm": 10.966801664016605,
+        "tip_max_error_mm": 20.873246041205658,
+        "orientation_rmse_deg": 4.885960501066523,
+        "pressure_rmse_psi": 0.8299074665569792
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 9.090578979850456,
+          "tip_rmse_xyz_mm": [
+            1.6943941427464078,
+            6.9490342889940395,
+            5.610577254464175
+          ],
+          "tip_p95_error_mm": 16.823037596951416,
+          "tip_max_error_mm": 20.540661353276846,
+          "orientation_rmse_deg": 4.354977381284077,
+          "pressure_rmse_psi": 1.1905411443654788
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 7.322190854248158,
+          "tip_rmse_xyz_mm": [
+            1.0197362264926877,
+            5.5023918645515595,
+            4.722107654779868
+          ],
+          "tip_p95_error_mm": 7.2102085362631785,
+          "tip_max_error_mm": 20.873246041205658,
+          "orientation_rmse_deg": 5.047061038016279,
+          "pressure_rmse_psi": 0.6716542679002651
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016545,
+          10.016545
+        ],
+        "base_to_tip_distance_m": 0.3366251688653792,
+        "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 7.011554347807673,
+        "tip_rmse_xyz_mm": [
+          1.235793576785733,
+          5.98594566960247,
+          3.4355731761095205
+        ],
+        "tip_p95_error_mm": 10.918398701484412,
+        "tip_max_error_mm": 21.289982539547946,
+        "orientation_rmse_deg": 5.259026018397584,
+        "pressure_rmse_psi": 0.8207110734004739
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.344402451474924,
+          "tip_rmse_xyz_mm": [
+            1.6339698106118243,
+            6.993382370907433,
+            4.2487407480888955
+          ],
+          "tip_p95_error_mm": 17.234424573246482,
+          "tip_max_error_mm": 21.096840307404683,
+          "orientation_rmse_deg": 4.055177658048494,
+          "pressure_rmse_psi": 1.2206454328845964
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 6.518211473572861,
+          "tip_rmse_xyz_mm": [
+            1.0744925012002071,
+            5.618470253499821,
+            3.124954190003284
+          ],
+          "tip_p95_error_mm": 6.2735320398194805,
+          "tip_max_error_mm": 21.289982539547946,
+          "orientation_rmse_deg": 5.595903594655229,
+          "pressure_rmse_psi": 0.6382138648777032
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016783,
+          10.016783
+        ],
+        "base_to_tip_distance_m": 0.33645584014588353,
+        "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 6.890426813490403,
+        "tip_rmse_xyz_mm": [
+          1.4815423955822398,
+          5.7216438910475835,
+          3.5420057857374845
+        ],
+        "tip_p95_error_mm": 11.049202351432374,
+        "tip_max_error_mm": 21.26879919124937,
+        "orientation_rmse_deg": 5.200232826764756,
+        "pressure_rmse_psi": 0.8090677097894872
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.31410461060761,
+          "tip_rmse_xyz_mm": [
+            1.112115956086736,
+            7.01659478826849,
+            4.319135463676431
+          ],
+          "tip_p95_error_mm": 16.978073142763122,
+          "tip_max_error_mm": 20.722064847482034,
+          "orientation_rmse_deg": 4.067830191149243,
+          "pressure_rmse_psi": 1.209178686997416
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 6.357562823684857,
+          "tip_rmse_xyz_mm": [
+            1.5834923281603295,
+            5.230456906747918,
+            3.2486116496759294
+          ],
+          "tip_p95_error_mm": 6.557462955485695,
+          "tip_max_error_mm": 21.26879919124937,
+          "orientation_rmse_deg": 5.519523716271222,
+          "pressure_rmse_psi": 0.6254908335723844
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.023617,
+          10.023617
+        ],
+        "base_to_tip_distance_m": 0.3364826191115037,
+        "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 11.390043834448587,
+        "tip_rmse_xyz_mm": [
+          3.3259132336238832,
+          3.355151695457276,
+          10.364089772552914
+        ],
+        "tip_p95_error_mm": 12.891433549671294,
+        "tip_max_error_mm": 13.537774178041934,
+        "orientation_rmse_deg": 2.8431485673199295,
+        "pressure_rmse_psi": 0.7552230287775794
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.215370394120518,
+          "tip_rmse_xyz_mm": [
+            2.4533818214613823,
+            4.637826326385779,
+            9.912417348039828
+          ],
+          "tip_p95_error_mm": 13.48115604425519,
+          "tip_max_error_mm": 13.537774178041934,
+          "orientation_rmse_deg": 3.9249953017417787,
+          "pressure_rmse_psi": 1.0586251482766702
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 11.446432504252732,
+          "tip_rmse_xyz_mm": [
+            3.5645774920127407,
+            2.8130946230555645,
+            10.50719291816732
+          ],
+          "tip_p95_error_mm": 12.816151360970954,
+          "tip_max_error_mm": 12.911295092308176,
+          "orientation_rmse_deg": 2.3865434134701067,
+          "pressure_rmse_psi": 0.625210355272995
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.017671,
+          10.017671
+        ],
+        "base_to_tip_distance_m": 0.34435413275655313,
+        "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.185941110754598,
+        "tip_rmse_xyz_mm": [
+          2.196102793987665,
+          4.570481387006729,
+          7.6595917971858
+        ],
+        "tip_p95_error_mm": 10.416677856723195,
+        "tip_max_error_mm": 11.346713307443958,
+        "orientation_rmse_deg": 1.6577168995354992,
+        "pressure_rmse_psi": 0.7596515054685874
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 8.462063033981268,
+          "tip_rmse_xyz_mm": [
+            3.228515317723442,
+            3.0050652234981037,
+            7.221688350851187
+          ],
+          "tip_p95_error_mm": 11.229336357831382,
+          "tip_max_error_mm": 11.346713307443958,
+          "orientation_rmse_deg": 2.6244713806611726,
+          "pressure_rmse_psi": 1.0897591874395827
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 9.409980771920871,
+          "tip_rmse_xyz_mm": [
+            1.7310208755546412,
+            4.975616159361923,
+            7.797085910198184
+          ],
+          "tip_p95_error_mm": 10.298585087748034,
+          "tip_max_error_mm": 10.36145431868171,
+          "orientation_rmse_deg": 1.1823420550205355,
+          "pressure_rmse_psi": 0.6147932293179225
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.019581,
+          10.019581
+        ],
+        "base_to_tip_distance_m": 0.3446820985985904,
+        "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "command",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.912862257149651,
+        "tip_rmse_xyz_mm": [
+          2.23002677416104,
+          4.699983802357862,
+          8.43812603445343
+        ],
+        "tip_p95_error_mm": 11.326370028241335,
+        "tip_max_error_mm": 12.407900252559154,
+        "orientation_rmse_deg": 1.6653359124169957,
+        "pressure_rmse_psi": 0.7556767859552976
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 9.249865050484198,
+          "tip_rmse_xyz_mm": [
+            3.5898254791596487,
+            2.9416493751496726,
+            8.001240868454513
+          ],
+          "tip_p95_error_mm": 12.263852397901795,
+          "tip_max_error_mm": 12.407900252559154,
+          "orientation_rmse_deg": 2.689050764007353,
+          "pressure_rmse_psi": 1.0872411042091894
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 10.119692611751976,
+          "tip_rmse_xyz_mm": [
+            1.546653553667354,
+            5.145076907305534,
+            8.575792963871445
+          ],
+          "tip_p95_error_mm": 11.187659346284292,
+          "tip_max_error_mm": 11.247128040007373,
+          "orientation_rmse_deg": 1.1487388031888253,
+          "pressure_rmse_psi": 0.609730458968849
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.021031,
+          10.021031
+        ],
+        "base_to_tip_distance_m": 0.3444804949769206,
+        "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_1_20261113_150058.csv",
+      "metrics": {
+        "samples": 646,
+        "tip_rmse_3d_mm": 2.749382567863961,
+        "tip_rmse_xyz_mm": [
+          0.8575902180855016,
+          1.221560913730659,
+          2.3089894881449347
+        ],
+        "tip_p95_error_mm": 4.300184564493849,
+        "tip_max_error_mm": 5.287456604602093,
+        "orientation_rmse_deg": 0.7347809039081086,
+        "pressure_rmse_psi": 0.10573211752937034
+      },
+      "phases": {
+        "fill_segment_1_regulator_1": {
+          "samples": 2,
+          "tip_rmse_3d_mm": 1.7986879559101403,
+          "tip_rmse_xyz_mm": [
+            0.413750986296419,
+            0.6960239931867802,
+            1.606125488554138
+          ],
+          "tip_p95_error_mm": 1.8000353414909323,
+          "tip_max_error_mm": 1.8001851202902077,
+          "orientation_rmse_deg": 0.17929231380693497,
+          "pressure_rmse_psi": 0.02089828043165268
+        },
+        "fill_segment_1_regulator_2": {
+          "samples": 61,
+          "tip_rmse_3d_mm": 1.9275368766072323,
+          "tip_rmse_xyz_mm": [
+            0.4173196210327119,
+            1.1931574709118642,
+            1.4552037638039155
+          ],
+          "tip_p95_error_mm": 2.3451840188826187,
+          "tip_max_error_mm": 2.802300946081944,
+          "orientation_rmse_deg": 0.4861374073970035,
+          "pressure_rmse_psi": 0.15404188912940978
+        },
+        "fill_segment_1_regulator_3": {
+          "samples": 62,
+          "tip_rmse_3d_mm": 1.9622216634514145,
+          "tip_rmse_xyz_mm": [
+            0.46362871516836446,
+            1.1875002970286905,
+            1.491712209357468
+          ],
+          "tip_p95_error_mm": 2.936494256125646,
+          "tip_max_error_mm": 3.277545148996405,
+          "orientation_rmse_deg": 0.6035291979548537,
+          "pressure_rmse_psi": 0.1402303649069469
+        },
+        "fill_segment_1_regulator_4": {
+          "samples": 60,
+          "tip_rmse_3d_mm": 1.7219096593853391,
+          "tip_rmse_xyz_mm": [
+            0.44356342956647693,
+            1.2406203060531635,
+            1.1086413375137671
+          ],
+          "tip_p95_error_mm": 1.9643154233972873,
+          "tip_max_error_mm": 2.25281624209169,
+          "orientation_rmse_deg": 0.643387768177807,
+          "pressure_rmse_psi": 0.12932655944997015
+        },
+        "fill_segment_1_regulator_5": {
+          "samples": 63,
+          "tip_rmse_3d_mm": 1.4668067820772341,
+          "tip_rmse_xyz_mm": [
+            0.44757910320888367,
+            1.3688944212216023,
+            0.2780703973221101
+          ],
+          "tip_p95_error_mm": 1.8200171773296558,
+          "tip_max_error_mm": 2.146824023781537,
+          "orientation_rmse_deg": 0.5352178934994438,
+          "pressure_rmse_psi": 0.1614229476738493
+        },
+        "hold_segment_1_all_pouches": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 3.208777191575398,
+          "tip_rmse_xyz_mm": [
+            1.035050802820655,
+            1.205438213624787,
+            2.787801932327313
+          ],
+          "tip_p95_error_mm": 4.4968181488470025,
+          "tip_max_error_mm": 5.287456604602093,
+          "orientation_rmse_deg": 0.8218587941315801,
+          "pressure_rmse_psi": 0.06925919149221842
+        }
+      },
+      "quality": {
+        "rows": 846,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044168,
+          10.044168
+        ],
+        "base_to_tip_distance_m": 0.31201731549946654,
+        "sha256": "44b812cd13974bba90f686d8d95f91d2d19f39fc6cd891ce9900ed4d3d81b311"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_2_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 4.749381938457636,
+        "tip_rmse_xyz_mm": [
+          2.899997548428862,
+          3.147999513626747,
+          2.05833478293983
+        ],
+        "tip_p95_error_mm": 9.657083892708922,
+        "tip_max_error_mm": 12.105636773086564,
+        "orientation_rmse_deg": 1.909067654875907,
+        "pressure_rmse_psi": 0.062483400533757005
+      },
+      "phases": {
+        "hold_segment_2": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 4.749381938457636,
+          "tip_rmse_xyz_mm": [
+            2.899997548428862,
+            3.147999513626747,
+            2.05833478293983
+          ],
+          "tip_p95_error_mm": 9.657083892708922,
+          "tip_max_error_mm": 12.105636773086564,
+          "orientation_rmse_deg": 1.909067654875907,
+          "pressure_rmse_psi": 0.062483400533757005
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.046986,
+          10.046986
+        ],
+        "base_to_tip_distance_m": 0.3299592050134154,
+        "sha256": "08ca9e9d1c972d3b7048590a37546c8b9a3f879514b27de9d23e8e506c1f5ce8"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_3_20261113_150058.csv",
+      "metrics": {
+        "samples": 399,
+        "tip_rmse_3d_mm": 5.340583329360623,
+        "tip_rmse_xyz_mm": [
+          0.8779763212479725,
+          4.767146225401278,
+          2.2417191489601924
+        ],
+        "tip_p95_error_mm": 13.044845622848763,
+        "tip_max_error_mm": 16.90945849869138,
+        "orientation_rmse_deg": 2.164130024806767,
+        "pressure_rmse_psi": 0.0445240632628001
+      },
+      "phases": {
+        "hold_segment_3": {
+          "samples": 399,
+          "tip_rmse_3d_mm": 5.340583329360623,
+          "tip_rmse_xyz_mm": [
+            0.8779763212479725,
+            4.767146225401278,
+            2.2417191489601924
+          ],
+          "tip_p95_error_mm": 13.044845622848763,
+          "tip_max_error_mm": 16.90945849869138,
+          "orientation_rmse_deg": 2.164130024806767,
+          "pressure_rmse_psi": 0.0445240632628001
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.044715,
+          10.044715
+        ],
+        "base_to_tip_distance_m": 0.3352872071614956,
+        "sha256": "c7c786dd2c3666af7cece39966ef9d55f1ce81fe2e5fdac04dfd642e8addf567"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "single_validation",
+      "file": "data/experiments/Run-02/soft_arm_stage_4_20261113_150058.csv",
+      "metrics": {
+        "samples": 398,
+        "tip_rmse_3d_mm": 2.0840027446426714,
+        "tip_rmse_xyz_mm": [
+          1.7614850967098596,
+          1.0429196119823405,
+          0.3905846600800548
+        ],
+        "tip_p95_error_mm": 3.205144975170334,
+        "tip_max_error_mm": 3.3947637984671952,
+        "orientation_rmse_deg": 0.8148882594667926,
+        "pressure_rmse_psi": 0.03078002298079864
+      },
+      "phases": {
+        "hold_segment_4": {
+          "samples": 398,
+          "tip_rmse_3d_mm": 2.0840027446426714,
+          "tip_rmse_xyz_mm": [
+            1.7614850967098596,
+            1.0429196119823405,
+            0.3905846600800548
+          ],
+          "tip_p95_error_mm": 3.205144975170334,
+          "tip_max_error_mm": 3.3947637984671952,
+          "orientation_rmse_deg": 0.8148882594667926,
+          "pressure_rmse_psi": 0.03078002298079864
+        }
+      },
+      "quality": {
+        "rows": 601,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "m",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": false,
+        "baseline_window_s": [
+          8.047593,
+          10.047593
+        ],
+        "base_to_tip_distance_m": 0.3186021099228627,
+        "sha256": "607bc144949778db391f95f6544d21ce1a8bb50b5baa344bdb1f43df36a3379a"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-01/Holdout_Position_1_BC_20261118_130112.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 15.542560765486295,
+        "tip_rmse_xyz_mm": [
+          6.4295701379025125,
+          9.066792785497295,
+          10.863935363185865
+        ],
+        "tip_p95_error_mm": 34.7329042200481,
+        "tip_max_error_mm": 36.52966865310855,
+        "orientation_rmse_deg": 5.995629100974976,
+        "pressure_rmse_psi": 0.04409672153417684
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 29.755040602196154,
+          "tip_rmse_xyz_mm": [
+            12.318336821615857,
+            17.579018832373382,
+            20.605802970974626
+          ],
+          "tip_p95_error_mm": 36.26515151758269,
+          "tip_max_error_mm": 36.52966865310855,
+          "orientation_rmse_deg": 10.068152832709147,
+          "pressure_rmse_psi": 0.06434357718331254
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 5.622808917078674,
+          "tip_rmse_xyz_mm": [
+            2.3096991787686907,
+            2.870027546442134,
+            4.2478478909016975
+          ],
+          "tip_p95_error_mm": 14.390216649693349,
+          "tip_max_error_mm": 22.666655426370628,
+          "orientation_rmse_deg": 3.8226365054452454,
+          "pressure_rmse_psi": 0.035049865030917365
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.018046,
+          10.018046
+        ],
+        "base_to_tip_distance_m": 0.3552749871305839,
+        "sha256": "956685602a3bda3b6d721d34c207437ed09d0eb48f08c67eb33746f2b76e85fe"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-02/Holdout_Position_1_BC_20261118_133748.csv",
+      "metrics": {
+        "samples": 780,
+        "tip_rmse_3d_mm": 13.131057153255771,
+        "tip_rmse_xyz_mm": [
+          6.429646975386423,
+          7.816019856563535,
+          8.366249777276458
+        ],
+        "tip_p95_error_mm": 27.81336354003187,
+        "tip_max_error_mm": 29.372033174122407,
+        "orientation_rmse_deg": 6.564652350421306,
+        "pressure_rmse_psi": 0.04208923582622875
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 23.146591358810777,
+          "tip_rmse_xyz_mm": [
+            11.843424640170985,
+            12.926485889804937,
+            15.11303896855422
+          ],
+          "tip_p95_error_mm": 28.920370364029882,
+          "tip_max_error_mm": 29.372033174122407,
+          "orientation_rmse_deg": 7.33803975680109,
+          "pressure_rmse_psi": 0.06123858020363587
+        },
+        "hold_target": {
+          "samples": 584,
+          "tip_rmse_3d_mm": 7.105052802454178,
+          "tip_rmse_xyz_mm": [
+            2.8529023809644305,
+            5.051091440539615,
+            4.102340623309686
+          ],
+          "tip_p95_error_mm": 9.196970103939993,
+          "tip_max_error_mm": 17.453785722253265,
+          "orientation_rmse_deg": 6.283793161135173,
+          "pressure_rmse_psi": 0.033278115527037015
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 17,
+        "stale_or_invalid_pressure_rows": 10,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016169,
+          10.016169
+        ],
+        "base_to_tip_distance_m": 0.3334755894960849,
+        "sha256": "3b9ae3a59a48895859596bcc6a2408e10cad07157eba20342398f58128dd3085"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-01/Run-03/Holdout_Position_1_BC_20261118_134124.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 18.007806495729014,
+        "tip_rmse_xyz_mm": [
+          7.9863986794432416,
+          11.159900009955399,
+          11.659981247343616
+        ],
+        "tip_p95_error_mm": 21.28192769975798,
+        "tip_max_error_mm": 21.46163856239253,
+        "orientation_rmse_deg": 9.730507410414724,
+        "pressure_rmse_psi": 0.042928727826895045
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 12.805431499283932,
+          "tip_rmse_xyz_mm": [
+            6.936380138327448,
+            7.575858199150025,
+            7.646703800059275
+          ],
+          "tip_p95_error_mm": 17.113963016577028,
+          "tip_max_error_mm": 20.657480082150766,
+          "orientation_rmse_deg": 4.3443790732032825,
+          "pressure_rmse_psi": 0.062191626183489834
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 19.40513567684498,
+          "tip_rmse_xyz_mm": [
+            8.300159671601895,
+            12.101340906996416,
+            12.69740872443392
+          ],
+          "tip_p95_error_mm": 21.312186021069426,
+          "tip_max_error_mm": 21.46163856239253,
+          "orientation_rmse_deg": 10.92730021320882,
+          "pressure_rmse_psi": 0.0343875202580941
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.02013,
+          10.02013
+        ],
+        "base_to_tip_distance_m": 0.33514823959538786,
+        "sha256": "d8f704d44ccca7c5d964f3aad6408de64c91c367739df9b5ea37e74b6a14b953"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-01/Holdout_Position_2_A1_A2_C_20261118_134301.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 10.393604572053128,
+        "tip_rmse_xyz_mm": [
+          3.728067136241863,
+          4.3125730804341575,
+          8.690813819993595
+        ],
+        "tip_p95_error_mm": 15.948260887867116,
+        "tip_max_error_mm": 16.954114746952854,
+        "orientation_rmse_deg": 4.190672243646335,
+        "pressure_rmse_psi": 0.09799411431190219
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 12.88029602084816,
+          "tip_rmse_xyz_mm": [
+            1.926100086921428,
+            6.379204068454308,
+            11.022609468399683
+          ],
+          "tip_p95_error_mm": 16.774733190785742,
+          "tip_max_error_mm": 16.954114746952854,
+          "orientation_rmse_deg": 4.177483838458965,
+          "pressure_rmse_psi": 0.1439335339892433
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 9.442067402563477,
+          "tip_rmse_xyz_mm": [
+            4.14984700745514,
+            3.3752457156716797,
+            7.780689108819822
+          ],
+          "tip_p95_error_mm": 10.857506037925358,
+          "tip_max_error_mm": 16.252044745324362,
+          "orientation_rmse_deg": 4.1949643217548385,
+          "pressure_rmse_psi": 0.07731952439011429
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016545,
+          10.016545
+        ],
+        "base_to_tip_distance_m": 0.3366251688653792,
+        "sha256": "040f2e4f6bdffa706f316cd54dd1fbc86f1aa51c61258b43c503a57a7342b453"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-02/Holdout_Position_2_A1_A2_C_20261118_134412.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.053259157418335,
+        "tip_rmse_xyz_mm": [
+          3.832454555932445,
+          4.316173532443296,
+          6.974556579878574
+        ],
+        "tip_p95_error_mm": 14.808922588842403,
+        "tip_max_error_mm": 15.568874430901714,
+        "orientation_rmse_deg": 4.806966014144324,
+        "pressure_rmse_psi": 0.0982460880755338
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.542652573276285,
+          "tip_rmse_xyz_mm": [
+            2.1238851603741815,
+            6.160080642154615,
+            9.527609707321977
+          ],
+          "tip_p95_error_mm": 15.258026601414214,
+          "tip_max_error_mm": 15.568874430901714,
+          "orientation_rmse_deg": 3.888862342036196,
+          "pressure_rmse_psi": 0.1450608901663965
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 8.077173751320972,
+          "tip_rmse_xyz_mm": [
+            4.243418929835596,
+            3.5113466607022503,
+            5.9080094975648585
+          ],
+          "tip_p95_error_mm": 9.689851659960446,
+          "tip_max_error_mm": 15.18715361125001,
+          "orientation_rmse_deg": 5.070560356607086,
+          "pressure_rmse_psi": 0.07705602746412776
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.016783,
+          10.016783
+        ],
+        "base_to_tip_distance_m": 0.33645584014588353,
+        "sha256": "b6531dc0e5aeba500ea2b9efcdfced9a20c984832f46c145c747a305691fb175"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-02/Run-03/Holdout_Position_2_A1_A2_C_20261118_134532.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 9.339033784337479,
+        "tip_rmse_xyz_mm": [
+          4.366377497824023,
+          4.269733742396208,
+          7.065527109886148
+        ],
+        "tip_p95_error_mm": 15.051217100698459,
+        "tip_max_error_mm": 15.84489536779713,
+        "orientation_rmse_deg": 4.803986773001076,
+        "pressure_rmse_psi": 0.1004162424626299
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 11.91662279867301,
+          "tip_rmse_xyz_mm": [
+            2.668334796027775,
+            6.504842968140252,
+            9.621481502450496
+          ],
+          "tip_p95_error_mm": 15.722249130180575,
+          "tip_max_error_mm": 15.84489536779713,
+          "orientation_rmse_deg": 3.992518988477199,
+          "pressure_rmse_psi": 0.1505849883346102
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 8.32765302766492,
+          "tip_rmse_xyz_mm": [
+            4.791750421112778,
+            3.2213061049773164,
+            6.001009900756548
+          ],
+          "tip_p95_error_mm": 9.859318753299455,
+          "tip_max_error_mm": 15.52432986399483,
+          "orientation_rmse_deg": 5.040454566137831,
+          "pressure_rmse_psi": 0.07730940007700372
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.023617,
+          10.023617
+        ],
+        "base_to_tip_distance_m": 0.3364826191115037,
+        "sha256": "8c2be20d71aa5f34aae40693dbd40eaa3ee8e03365a7c31275b78267d598c150"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-01/Holdout_Position_3_A5_BD_20261118_134659.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 16.341702950909184,
+        "tip_rmse_xyz_mm": [
+          3.3291908457217074,
+          6.223956135600507,
+          14.738728360026094
+        ],
+        "tip_p95_error_mm": 19.438396949514058,
+        "tip_max_error_mm": 20.982322978918297,
+        "orientation_rmse_deg": 1.7391961490843135,
+        "pressure_rmse_psi": 0.07563995005022811
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 15.994444412873005,
+          "tip_rmse_xyz_mm": [
+            1.5901843302166045,
+            2.1389539302624487,
+            15.770809806621628
+          ],
+          "tip_p95_error_mm": 20.7317936368735,
+          "tip_max_error_mm": 20.982322978918297,
+          "orientation_rmse_deg": 1.9252806544393437,
+          "pressure_rmse_psi": 0.11320952499566854
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 16.45336722389476,
+          "tip_rmse_xyz_mm": [
+            3.7247064494169004,
+            7.062493420829573,
+            14.386140606526313
+          ],
+          "tip_p95_error_mm": 17.95384940751583,
+          "tip_max_error_mm": 18.04398732885322,
+          "orientation_rmse_deg": 1.6740427462991672,
+          "pressure_rmse_psi": 0.058374311484286984
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.017671,
+          10.017671
+        ],
+        "base_to_tip_distance_m": 0.34435413275655313,
+        "sha256": "a9569cb63863153ef18f543276112e43326d8990ca76a045eb82191d7d8d4335"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-02/Holdout_Position_3_A5_BD_20261118_134816.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 14.783289818940784,
+        "tip_rmse_xyz_mm": [
+          1.940303639924869,
+          8.372936232114466,
+          12.028084573556903
+        ],
+        "tip_p95_error_mm": 17.41555772218968,
+        "tip_max_error_mm": 18.73824545347592,
+        "orientation_rmse_deg": 2.2696973760499084,
+        "pressure_rmse_psi": 0.07502383533839971
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 13.824226052565772,
+          "tip_rmse_xyz_mm": [
+            2.614567036842008,
+            3.081493888315717,
+            13.22035024417168
+          ],
+          "tip_p95_error_mm": 18.550439510632785,
+          "tip_max_error_mm": 18.73824545347592,
+          "orientation_rmse_deg": 1.4958552765932427,
+          "pressure_rmse_psi": 0.11029934402963305
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 15.082881451249946,
+          "tip_rmse_xyz_mm": [
+            1.6622859401162673,
+            9.480112490801831,
+            11.612819876649025
+          ],
+          "tip_p95_error_mm": 16.290068436450053,
+          "tip_max_error_mm": 16.361971184172873,
+          "orientation_rmse_deg": 2.4701883411434724,
+          "pressure_rmse_psi": 0.059131958385426744
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.019581,
+          10.019581
+        ],
+        "base_to_tip_distance_m": 0.3446820985985904,
+        "sha256": "3cac0f6217ecda0c19e0767859a51ad5cf38c20634d3069fd7968e63f7d334e1"
+      }
+    },
+    {
+      "engine": "sofa",
+      "input": "measured",
+      "group": "combined_holdout",
+      "file": "scripts/kai-ra/Holdout Results/Position-03/Run-03/Holdout_Position_3_A5_BD_20261118_135024.csv",
+      "metrics": {
+        "samples": 797,
+        "tip_rmse_3d_mm": 15.52203806183695,
+        "tip_rmse_xyz_mm": [
+          1.931768182324266,
+          8.558974751885948,
+          12.804135600635195
+        ],
+        "tip_p95_error_mm": 18.286266025808366,
+        "tip_max_error_mm": 19.657617790194056,
+        "orientation_rmse_deg": 2.4314255948897485,
+        "pressure_rmse_psi": 0.07605276044557964
+      },
+      "phases": {
+        "exhaust": {
+          "samples": 196,
+          "tip_rmse_3d_mm": 14.599332770602803,
+          "tip_rmse_xyz_mm": [
+            2.871352158942246,
+            3.1919673884834547,
+            13.953752123246016
+          ],
+          "tip_p95_error_mm": 19.436267329769056,
+          "tip_max_error_mm": 19.657617790194056,
+          "orientation_rmse_deg": 1.6982360445855942,
+          "pressure_rmse_psi": 0.11360516437963764
+        },
+        "hold_target": {
+          "samples": 601,
+          "tip_rmse_3d_mm": 15.811314114883102,
+          "tip_rmse_xyz_mm": [
+            1.5033149571039859,
+            9.686267820428894,
+            12.406204652921573
+          ],
+          "tip_p95_error_mm": 17.026508783858226,
+          "tip_max_error_mm": 17.102143759554092,
+          "orientation_rmse_deg": 2.6266469320657855,
+          "pressure_rmse_psi": 0.0588331305685482
+        }
+      },
+      "quality": {
+        "rows": 1000,
+        "stale_or_invalid_pose_rows": 0,
+        "stale_or_invalid_pressure_rows": 0,
+        "duplicate_log_timestamps": 0,
+        "position_heading": "mm",
+        "position_scale_to_m": 1.0,
+        "mislabeled_metres": true,
+        "baseline_window_s": [
+          8.021031,
+          10.021031
+        ],
+        "base_to_tip_distance_m": 0.3444804949769206,
+        "sha256": "3b646749ebcbb597b1ef40cbece8e30a1ded76e0eb146ea5880e3763aa8a4345"
+      }
+    }
+  ],
+  "metric": "sample-weighted baseline-registered 3D position RMSE; geodesic orientation RMSE; no test-trajectory fitting",
+  "artifact_status": "Historical development comparison; superseded by calibration-only data roles. Not independent physical validation.",
+  "current_data_role": "calibration_only",
+  "current_independent_robot_test_runs": 0
+}
